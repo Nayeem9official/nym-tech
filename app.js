@@ -99,14 +99,52 @@
       "nav.contact": "যোগাযোগ",
       "nav.cta": "কথা বলি",
 
+      "home.discover.pill": "NYM TECH ঘুরে দেখুন",
+      "home.discover.title": "আপনার প্রয়োজনীয় সবকিছু, এক ক্লিকেই।",
+      "home.discover.sub": "প্রথমবার এসেছেন? আমাদের কাজ, সার্ভিস ও পদ্ধতি জানতে নিচের যেকোনো পেজ বেছে নিন।",
+      "home.discover.about": "আমাদের সম্পর্কে জানুন",
+      "home.card.about": "আমরা কারা এবং কী আমাদের অনুপ্রাণিত করে",
+      "home.card.services": "আমরা কী তৈরি করতে পারি দেখুন",
+      "home.card.portfolio": "নির্বাচিত ডিজিটাল কাজ দেখুন",
+      "home.card.pricing": "শুরুর জন্য প্যাকেজ বেছে নিন",
+      "home.card.process": "আমরা কীভাবে কাজ করি জানুন",
+      "home.card.contact": "কথোপকথন শুরু করুন",
+      "home.services.pill": "আমরা যা করি",
+      "home.services.title": "আপনার প্রয়োজন অনুযায়ী ডিজিটাল সমাধান।",
+      "home.services.sub": "অনলাইন পরিচিতি থেকে কাস্টম ওয়েব সিস্টেম—ব্যবহারিক সমাধানগুলো দেখুন।",
+      "home.services.s1": "আপনার ব্র্যান্ড, পণ্য ও সার্ভিসের জন্য পেশাদার অনলাইন ঠিকানা।",
+      "home.services.s2": "পণ্য প্রদর্শন করুন এবং ক্রেতাদের অর্ডার করা সহজ করুন।",
+      "home.services.s3": "আপনার কাজের ধরন অনুযায়ী তৈরি প্রয়োজনভিত্তিক টুল ও সিস্টেম।",
+      "home.learn": "সার্ভিস দেখুন →",
+      "home.services.all": "সব সার্ভিস দেখুন",
+      "home.projects.pill": "নির্বাচিত কাজ",
+      "home.projects.title": "আইডিয়া থেকে কার্যকর ডিজিটাল পণ্য।",
+      "home.projects.sub": "ব্যবহারিক ডিজিটাল অভিজ্ঞতার প্রতি আমাদের মনোযোগের কিছু উদাহরণ।",
+      "home.projects.all": "সব প্রজেক্ট দেখুন",
+      "home.project.open": "প্রজেক্টের বিস্তারিত দেখুন ↗",
+      "home.process.pill": "পরিষ্কার কর্মপদ্ধতি",
+      "home.process.title": "প্রথম আলোচনা থেকে চূড়ান্ত প্রকাশ পর্যন্ত।",
+      "home.process.sub": "প্রতিটি ধাপে আপনি আপডেট থাকবেন। আমরা পরিকল্পনা করি, তৈরি করি, পরীক্ষা করি এবং বুঝিয়ে হস্তান্তর করি।",
+      "home.process.cta": "কাজের ধাপ দেখুন",
+      "home.cta.pill": "কোনো আইডিয়া আছে?",
+      "home.cta.title": "চলুন অর্থবহ কিছু তৈরি করি।",
+      "home.cta.sub": "আপনার পরিকল্পনার কথা জানান। সঠিক ডিজিটাল সমাধান খুঁজে পেতে আমরা সাহায্য করব।",
+      "home.cta.button": "কথা শুরু করুন →",
+      "explorer.pill": "আরও ঘুরে দেখুন",
+      "explorer.title": "এবার কোথায় যেতে চান?",
+      "explorer.sub": "সব পেজ এখানেই রয়েছে—আপনার প্রয়োজনীয় তথ্য বেছে নিন।",
+      "explorer.home": "হোমপেজে ফিরে যান",
+
+
       "hero.tag": "ডিজিটাল এজেন্সি",
       "hero.title1": "আমরা রূপান্তর করি",
       "hero.title2": "আপনার আইডিয়াকে",
       "hero.title3": "বাস্তবতায়",
       "hero.im": "আমি N4YEEM —",
-      "hero.desc": "কোনো আইডিয়া আছে? চলুন 그것কে বাস্তবায়ন করি — পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানের মাধ্যমে।",
+      "hero.desc": "কোনো আইডিয়া আছে? চলুন সেটিকে বাস্তবায়ন করি — পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানের মাধ্যমে।",
       "hero.cta1": "যোগাযোগ করুন",
       "hero.cta2": "পোর্টফোলিও দেখুন",
+      "hero.cta3": "সব পেজ ঘুরে দেখুন ↓",
 
       "about.pill": "NYM TECH সম্পর্কে",
       "about.title1": "আইডিয়াকে নিয়ে আসি",
@@ -186,6 +224,12 @@
       "form.phone": "ফোন / হোয়াটসঅ্যাপ (ঐচ্ছিক)",
       "form.service": "প্রয়োজনীয় সার্ভিস",
       "form.service.choose": "সার্ভিস বেছে নিন",
+      "form.package": "নির্বাচিত প্যাকেজ",
+      "form.package.choose": "প্যাকেজ বেছে নিন (ঐচ্ছিক)",
+      "form.package.starter": "স্টার্টার ওয়েবসাইট",
+      "form.package.business": "বিজনেস ওয়েবসাইট",
+      "form.package.system": "ওয়েব অ্যাপ / সিস্টেম",
+      "form.package.help": "প্যাকেজ বেছে নিলে সংশ্লিষ্ট সার্ভিস স্বয়ংক্রিয়ভাবে নির্বাচন হবে। চাইলে পরিবর্তন করতে পারবেন।",
       "form.message": "প্রজেক্টের বিবরণ",
       "form.submit": "মেসেজ পাঠান",
       "form.note": "সাবমিট করার মাধ্যমে আপনি আমাদের শর্তাবলী ও প্রাইভেসি পলিসিতে সম্মত হচ্ছেন।",
@@ -236,6 +280,43 @@
       "nav.contact": "Contact",
       "nav.cta": "Let's Talk",
 
+      "home.discover.pill": "Explore NYM TECH",
+      "home.discover.title": "Everything you need, one click away.",
+      "home.discover.sub": "New here? Choose a page below to learn about our work, services and process.",
+      "home.discover.about": "Get to know us",
+      "home.card.about": "Who we are and what drives us",
+      "home.card.services": "Explore what we can build",
+      "home.card.portfolio": "See selected digital projects",
+      "home.card.pricing": "Find a starting package",
+      "home.card.process": "Understand how we work",
+      "home.card.contact": "Start a conversation",
+      "home.services.pill": "What we do",
+      "home.services.title": "Digital solutions built around your needs.",
+      "home.services.sub": "From a strong online presence to custom web systems, explore practical ways we can help.",
+      "home.services.s1": "A professional online home for your brand, products and services.",
+      "home.services.s2": "Showcase products and make it easier for customers to place orders.",
+      "home.services.s3": "Purpose-built tools and systems designed for your workflow.",
+      "home.learn": "Explore service →",
+      "home.services.all": "View all services",
+      "home.projects.pill": "Selected work",
+      "home.projects.title": "Ideas turned into useful products.",
+      "home.projects.sub": "A few projects that reflect our focus on practical digital experiences.",
+      "home.projects.all": "View portfolio",
+      "home.project.open": "View project details ↗",
+      "home.process.pill": "A clear process",
+      "home.process.title": "From first conversation to final launch.",
+      "home.process.sub": "You stay informed at every stage. We plan, build, test and hand over with clarity.",
+      "home.process.cta": "See our process",
+      "home.cta.pill": "Have an idea?",
+      "home.cta.title": "Let's build something meaningful.",
+      "home.cta.sub": "Tell us what you have in mind. We'll help you find the right digital direction.",
+      "home.cta.button": "Start a conversation →",
+      "explorer.pill": "Explore more",
+      "explorer.title": "Where would you like to go next?",
+      "explorer.sub": "All pages are available here—choose the information you need.",
+      "explorer.home": "Back to homepage",
+
+
       "hero.tag": "Digital Agency",
       "hero.title1": "We Transform",
       "hero.title2": "Your Ideas",
@@ -244,6 +325,7 @@
       "hero.desc": "Have an idea? Let's turn it into reality with clean, fast, and modern digital solutions.",
       "hero.cta1": "Contact Me",
       "hero.cta2": "View Portfolio",
+      "hero.cta3": "Explore Pages ↓",
 
       "about.pill": "About NYM TECH",
       "about.title1": "Bringing ideas to",
@@ -323,6 +405,12 @@
       "form.phone": "Phone / WhatsApp (optional)",
       "form.service": "Service Needed",
       "form.service.choose": "Choose a service",
+      "form.package": "Selected Package",
+      "form.package.choose": "Choose a package (optional)",
+      "form.package.starter": "Starter Website",
+      "form.package.business": "Business Website",
+      "form.package.system": "Web App / System",
+      "form.package.help": "Choosing a package will automatically suggest the related service. You can change it anytime.",
       "form.message": "Project Details",
       "form.submit": "Send Message",
       "form.note": "By submitting, you agree to our Terms of Use & Privacy Policy.",
@@ -592,6 +680,7 @@
       name: data.name,
       email: data.email,
       phone: data.phone || "",
+      package: data.package || "",
       service: data.service,
       message: data.message,
       status: "new",
@@ -606,6 +695,38 @@
   const inquiryForm = $("inquiryForm");
   const submitBtn = $("submitBtn");
   const formLoadedAt = $("formLoadedAt");
+  const packageSelect = $("package");
+  const serviceSelect = $("service");
+
+  // Package -> recommended service mapping. Visitors can still change the service.
+  const packageServiceMap = {
+    starter: "Business Website",
+    business: "Business Website",
+    system: "Custom Web App"
+  };
+  const packageLabels = {
+    starter: "Starter Website",
+    business: "Business Website",
+    system: "Web App / System"
+  };
+
+  function applySelectedPackage(packageId) {
+    if (!packageSelect || !serviceSelect) return;
+    const selectedPackage = packageServiceMap[packageId] ? packageId : "";
+    packageSelect.value = selectedPackage;
+    if (selectedPackage) serviceSelect.value = packageServiceMap[selectedPackage];
+  }
+
+  // Read package selection passed from the Pricing page URL.
+  if (packageSelect && serviceSelect) {
+    const requestedPackage = new URLSearchParams(window.location.search).get("package");
+    if (requestedPackage) applySelectedPackage(requestedPackage);
+
+    packageSelect.addEventListener("change", () => {
+      const mappedService = packageServiceMap[packageSelect.value];
+      if (mappedService) serviceSelect.value = mappedService;
+    });
+  }
 
   if (formLoadedAt) formLoadedAt.value = Date.now().toString();
 
@@ -614,7 +735,7 @@
   }
 
   function buildWaMessage(d) {
-    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
+    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n📦 প্যাকেজ: ${d.package || "নির্বাচন করা হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
   }
 
   inquiryForm?.addEventListener("submit", async (e) => {
@@ -637,6 +758,8 @@
     const email = ($("email")?.value || "").trim();
     const phone = ($("phone")?.value || "").trim();
     const service = ($("service")?.value || "").trim();
+    const selectedPackageId = (packageSelect?.value || "").trim();
+    const selectedPackage = packageLabels[selectedPackageId] || "";
     const message = ($("message")?.value || "").trim();
 
     // Validation
@@ -653,7 +776,7 @@
       return toast(currentLang === "bn" ? "বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে।" : "Message must be at least 10 characters.");
     }
 
-    const payload = { name, email, phone, service, message };
+    const payload = { name, email, phone, package: selectedPackage, service, message };
 
     // Button loading state
     if (submitBtn) {
