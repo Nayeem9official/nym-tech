@@ -1,7 +1,15 @@
-const CACHE_NAME = "nymtech-portfolio-v2";
+const CACHE_NAME = "nymtech-portfolio-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./about.html",
+  "./services.html",
+  "./portfolio.html",
+  "./pricing.html",
+  "./process.html",
+  "./contact.html",
+  "./style.css",
+  "./app.js",
   "./404.html",
   "./manifest.webmanifest",
   "./icons/logo.png",
@@ -36,34 +44,8 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle GET + same-origin requests
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
-
-  // Navigation: network-first, fall back to cached shell (or 404)
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) =>
-              cache.put(new Request("./index.html"), copy)
-            );
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match("./index.html");
-          if (cached) return cached;
-          const fallback404 = await caches.match("./404.html");
-          return fallback404 || Response.error();
-        })
-    );
-    return;
-  }
-
   // External fonts (Google Fonts): stale-while-revalidate
-  if (url.hostname.includes("fonts.googleapis.com") || url.hostname.includes("fonts.gstatic.com")) {
+  if (url.hostname.includes("https://googleapis.com") || url.hostname.includes("https://gstatic.com")) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const fetchPromise = fetch(request)
@@ -77,6 +59,32 @@ self.addEventListener("fetch", (event) => {
           .catch(() => cached || Response.error());
         return cached || fetchPromise;
       })
+    );
+    return;
+  }
+
+  // Only handle GET + same-origin requests
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  // Navigation: network-first, fall back to cached page or index.html
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cachedPage = await caches.match(request);
+          if (cachedPage) return cachedPage;
+          const cachedIndex = await caches.match("./index.html");
+          if (cachedIndex) return cachedIndex;
+          const fallback404 = await caches.match("./404.html");
+          return fallback404 || Response.error();
+        })
     );
     return;
   }
