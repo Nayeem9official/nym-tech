@@ -661,6 +661,119 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     html { scroll-behavior: auto; }
   }
+
+  /* ============ NYM TECH PREMIUM POLISH ============ */
+  :root { scroll-padding-top: 82px; }
+  section[id] { scroll-margin-top: 78px; }
+  .header { box-shadow: 0 8px 30px rgba(15, 23, 42, 0.035); }
+  .brand-logo { position: relative; isolation: isolate; overflow: hidden; }
+  .brand-logo::after {
+    content: ""; position: absolute; inset: 1px; border-radius: inherit;
+    border: 1px solid rgba(255,255,255,.35); pointer-events: none;
+  }
+  .desktop-nav a { position: relative; padding: 8px 0; }
+  .desktop-nav a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: 1px;
+    height: 2px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    transition: right .22s ease;
+  }
+  .desktop-nav a:hover::after { right: 0; }
+  .btn { min-height: 44px; }
+  .btn:focus-visible, .icon-btn:focus-visible, a:focus-visible,
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 3px solid var(--primary); outline-offset: 3px;
+  }
+  .hero { isolation: isolate; }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 110px; z-index: 1;
+    background: linear-gradient(transparent, var(--bg)); pointer-events: none;
+  }
+  .hero-inner { z-index: 2; }
+  .hero h1 { text-wrap: balance; }
+  .hero-desc { line-height: 1.85; }
+  .feature-card, .service-card, .project-card, .process-card, .channel,
+  .inquiry-form, .pricing-card { box-shadow: var(--shadow-sm); }
+  .service-card, .project-card, .pricing-card { isolation: isolate; }
+  .project-thumb { min-height: 190px; }
+  .project-card:hover { border-color: var(--primary); }
+  .project-cta { min-height: 36px; }
+  .inquiry-form { border-radius: 24px; }
+  .form-input { min-height: 46px; }
+  textarea.form-input { min-height: 120px; }
+  .scroll-top { backdrop-filter: blur(10px); }
+  .footer { position: relative; }
+  .footer::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), var(--primary-2), transparent);
+    opacity: .65;
+  }
+
+  .pricing-section { background: var(--bg-alt); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px; margin-top: 40px; align-items: stretch;
+  }
+  .pricing-card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 28px 24px;
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  }
+  .pricing-card:hover { transform: translateY(-7px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+  .pricing-featured {
+    border-color: var(--primary);
+    background: linear-gradient(160deg, var(--primary-soft), var(--card) 45%);
+    box-shadow: var(--shadow-md);
+  }
+  .pricing-icon {
+    display: grid; place-items: center; width: 48px; height: 48px;
+    border-radius: 15px; margin-bottom: 20px;
+    color: var(--primary); background: var(--primary-soft); font-size: 25px;
+  }
+  .pricing-kicker {
+    color: var(--primary); font: 800 10px/1.4 var(--font-en);
+    letter-spacing: 1.1px; text-transform: uppercase;
+  }
+  .pricing-card h3 { margin-top: 8px; font-size: 21px; font-weight: 800; }
+  .pricing-desc { min-height: 58px; margin-top: 8px; color: var(--text-2); font-size: 13.5px; }
+  .pricing-card ul {
+    list-style: none; display: grid; gap: 12px; margin: 22px 0 26px;
+    color: var(--text-2); font-size: 13px;
+  }
+  .pricing-card li { display: flex; gap: 9px; align-items: flex-start; }
+  .pricing-card li::before {
+    content: "✓"; flex: 0 0 19px; width: 19px; height: 19px;
+    display: grid; place-items: center; border-radius: 50%;
+    color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent);
+    font-size: 11px; font-weight: 900;
+  }
+  .pricing-card .btn { margin-top: auto; width: 100%; }
+  .pricing-ribbon {
+    position: absolute; top: 17px; right: 17px;
+    border-radius: 99px; padding: 5px 9px;
+    color: var(--primary); background: var(--primary-soft);
+    font: 800 9px/1.4 var(--font-en); letter-spacing: .5px;
+  }
+  .pricing-footnote { color: var(--text-3); font-size: 12px; margin-top: 22px; }
+  .toast { box-shadow: 0 12px 35px rgba(0,0,0,.2); }
+
+  @media (max-width: 960px) {
+    .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pricing-featured { order: -1; }
+  }
+  @media (max-width: 600px) {
+    .pricing-grid { grid-template-columns: 1fr; gap: 14px; }
+    .pricing-card { padding: 24px 20px; }
+    .pricing-desc { min-height: 0; }
+    .pricing-featured { order: 0; }
+    .hero::after { height: 65px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pricing-card:hover, .project-card:hover, .service-card:hover,
+    .feature-card:hover, .process-card:hover { transform: none; }
+  }
+
 </style>
 <script>
   // Prevent theme flash: apply stored theme immediately
@@ -703,6 +816,7 @@
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#pricing" data-i18n="nav.pricing">Packages</a>
       <a href="#process" data-i18n="nav.process">Process</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -711,7 +825,7 @@
       <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">BN</button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">🌙</button>
       <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
-      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
     </div>
   </div>
 </header>
@@ -730,6 +844,7 @@
     <a href="#about"><span data-i18n="nav.about">About</span> <span>›</span></a>
     <a href="#services"><span data-i18n="nav.services">Services</span> <span>›</span></a>
     <a href="#portfolio"><span data-i18n="nav.portfolio">Portfolio</span> <span>›</span></a>
+    <a href="#pricing"><span data-i18n="nav.pricing">Packages</span> <span>›</span></a>
     <a href="#process"><span data-i18n="nav.process">Process</span> <span>›</span></a>
     <a href="#contact"><span data-i18n="nav.contact">Contact</span> <span>›</span></a>
   </nav>
@@ -958,6 +1073,61 @@
     </div>
   </section>
 
+
+  <!-- ============ PACKAGES ============ -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="center reveal">
+        <span class="section-pill" data-i18n="pricing.pill">Flexible Packages</span>
+        <h2 class="section-title" data-i18n="pricing.title">The Right Solution for Your Goals.</h2>
+        <p class="section-sub" data-i18n="pricing.sub">Every project is different. Choose a starting point and get a clear, custom quote.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card reveal">
+          <div class="pricing-icon">✦</div>
+          <p class="pricing-kicker" data-i18n="pricing.p1.kicker">FOR A STRONG START</p>
+          <h3 data-i18n="pricing.p1.title">Starter Website</h3>
+          <p class="pricing-desc" data-i18n="pricing.p1.desc">A clean online presence for a personal brand or small business.</p>
+          <ul>
+            <li data-i18n="pricing.p1.f1">Responsive modern design</li>
+            <li data-i18n="pricing.p1.f2">Essential pages and sections</li>
+            <li data-i18n="pricing.p1.f3">Contact and social links</li>
+            <li data-i18n="pricing.p1.f4">Basic SEO setup</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" data-i18n="pricing.cta">Request a Quote</a>
+        </article>
+        <article class="pricing-card pricing-featured reveal reveal-delay-1">
+          <span class="pricing-ribbon" data-i18n="pricing.popular">POPULAR CHOICE</span>
+          <div class="pricing-icon">✧</div>
+          <p class="pricing-kicker" data-i18n="pricing.p2.kicker">FOR GROWING BUSINESSES</p>
+          <h3 data-i18n="pricing.p2.title">Business Website</h3>
+          <p class="pricing-desc" data-i18n="pricing.p2.desc">A polished website to showcase your services, projects and brand.</p>
+          <ul>
+            <li data-i18n="pricing.p2.f1">Custom multi-section layout</li>
+            <li data-i18n="pricing.p2.f2">Portfolio or product showcase</li>
+            <li data-i18n="pricing.p2.f3">Inquiry and contact flow</li>
+            <li data-i18n="pricing.p2.f4">Performance and SEO review</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" data-i18n="pricing.cta">Request a Quote</a>
+        </article>
+        <article class="pricing-card reveal reveal-delay-2">
+          <div class="pricing-icon">⌘</div>
+          <p class="pricing-kicker" data-i18n="pricing.p3.kicker">FOR CUSTOM REQUIREMENTS</p>
+          <h3 data-i18n="pricing.p3.title">Web App / System</h3>
+          <p class="pricing-desc" data-i18n="pricing.p3.desc">A tailored application built around your workflow and requirements.</p>
+          <ul>
+            <li data-i18n="pricing.p3.f1">Custom features and interface</li>
+            <li data-i18n="pricing.p3.f2">Data and workflow planning</li>
+            <li data-i18n="pricing.p3.f3">Optional database integration</li>
+            <li data-i18n="pricing.p3.f4">Testing and handover</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" data-i18n="pricing.cta">Request a Quote</a>
+        </article>
+      </div>
+      <p class="pricing-footnote center" data-i18n="pricing.note">Final scope, timeline and pricing are confirmed after discussing your project.</p>
+    </div>
+  </section>
+
   <!-- ============ WORK PROCESS ============ -->
   <section class="process" id="process">
     <div class="container">
@@ -1115,6 +1285,7 @@
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+        <li><a href="#pricing" data-i18n="nav.pricing">Packages</a></li>
       </ul>
     </div>
 
@@ -1186,6 +1357,8 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#050814" : "#F8FAFC");
     try { localStorage.setItem("nym_theme", theme); } catch (e) {}
     if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
     if (mobileThemeToggle) mobileThemeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
@@ -1215,6 +1388,34 @@
       "nav.about": "আমাদের সম্পর্কে",
       "nav.services": "সার্ভিস",
       "nav.portfolio": "পোর্টফোলিও",
+      "nav.pricing": "প্যাকেজ",
+      "pricing.pill": "নমনীয় প্যাকেজ",
+      "pricing.title": "আপনার লক্ষ্যের জন্য সঠিক সমাধান।",
+      "pricing.sub": "প্রতিটি প্রজেক্ট আলাদা। একটি প্যাকেজ বেছে নিন, বিস্তারিত আলোচনা করে কাস্টম কোট নিন।",
+      "pricing.p1.kicker": "শুরু করার জন্য",
+      "pricing.p1.title": "স্টার্টার ওয়েবসাইট",
+      "pricing.p1.desc": "ব্যক্তিগত ব্র্যান্ড বা ছোট ব্যবসার জন্য পরিচ্ছন্ন অনলাইন উপস্থিতি।",
+      "pricing.p1.f1": "আধুনিক রেসপন্সিভ ডিজাইন",
+      "pricing.p1.f2": "প্রয়োজনীয় পেজ ও সেকশন",
+      "pricing.p1.f3": "যোগাযোগ ও সোশ্যাল লিংক",
+      "pricing.p1.f4": "বেসিক SEO সেটআপ",
+      "pricing.p2.kicker": "বর্ধনশীল ব্যবসার জন্য",
+      "pricing.p2.title": "বিজনেস ওয়েবসাইট",
+      "pricing.p2.desc": "সার্ভিস, প্রজেক্ট ও ব্র্যান্ড তুলে ধরার জন্য পরিপাটি ওয়েবসাইট।",
+      "pricing.p2.f1": "কাস্টম মাল্টি-সেকশন লেআউট",
+      "pricing.p2.f2": "পোর্টফোলিও বা পণ্য প্রদর্শন",
+      "pricing.p2.f3": "ইনকোয়ারি ও যোগাযোগ ব্যবস্থা",
+      "pricing.p2.f4": "পারফরম্যান্স ও SEO পর্যালোচনা",
+      "pricing.p3.kicker": "বিশেষ চাহিদার জন্য",
+      "pricing.p3.title": "ওয়েব অ্যাপ / সিস্টেম",
+      "pricing.p3.desc": "আপনার কাজের ধারা ও চাহিদা অনুযায়ী তৈরি কাস্টম অ্যাপ্লিকেশন।",
+      "pricing.p3.f1": "কাস্টম ফিচার ও ইন্টারফেস",
+      "pricing.p3.f2": "ডেটা ও কাজের ধারা পরিকল্পনা",
+      "pricing.p3.f3": "প্রয়োজনে ডেটাবেস ইন্টিগ্রেশন",
+      "pricing.p3.f4": "টেস্টিং ও হস্তান্তর",
+      "pricing.cta": "কোটেশন নিন",
+      "pricing.popular": "জনপ্রিয় পছন্দ",
+      "pricing.note": "আলোচনার পর চূড়ান্ত কাজের পরিধি, সময় ও মূল্য নিশ্চিত করা হবে।",
       "nav.process": "কাজের ধাপ",
       "nav.contact": "যোগাযোগ",
       "nav.cta": "কথা বলি",
@@ -1324,6 +1525,34 @@
       "nav.about": "About",
       "nav.services": "Services",
       "nav.portfolio": "Portfolio",
+      "nav.pricing": "Packages",
+      "pricing.pill": "Flexible Packages",
+      "pricing.title": "The Right Solution for Your Goals.",
+      "pricing.sub": "Every project is different. Choose a starting point and get a clear, custom quote.",
+      "pricing.p1.kicker": "FOR A STRONG START",
+      "pricing.p1.title": "Starter Website",
+      "pricing.p1.desc": "A clean online presence for a personal brand or small business.",
+      "pricing.p1.f1": "Responsive modern design",
+      "pricing.p1.f2": "Essential pages and sections",
+      "pricing.p1.f3": "Contact and social links",
+      "pricing.p1.f4": "Basic SEO setup",
+      "pricing.p2.kicker": "FOR GROWING BUSINESSES",
+      "pricing.p2.title": "Business Website",
+      "pricing.p2.desc": "A polished website to showcase your services, projects and brand.",
+      "pricing.p2.f1": "Custom multi-section layout",
+      "pricing.p2.f2": "Portfolio or product showcase",
+      "pricing.p2.f3": "Inquiry and contact flow",
+      "pricing.p2.f4": "Performance and SEO review",
+      "pricing.p3.kicker": "FOR CUSTOM REQUIREMENTS",
+      "pricing.p3.title": "Web App / System",
+      "pricing.p3.desc": "A tailored application built around your workflow and requirements.",
+      "pricing.p3.f1": "Custom features and interface",
+      "pricing.p3.f2": "Data and workflow planning",
+      "pricing.p3.f3": "Optional database integration",
+      "pricing.p3.f4": "Testing and handover",
+      "pricing.cta": "Request a Quote",
+      "pricing.popular": "POPULAR CHOICE",
+      "pricing.note": "Final scope, timeline and pricing are confirmed after discussing your project.",
       "nav.process": "Process",
       "nav.contact": "Contact",
       "nav.cta": "Let's Talk",
@@ -1469,11 +1698,13 @@
   function openMenu() {
     mobileMenu.classList.add("open");
     mobileMenu.setAttribute("aria-hidden", "false");
+    menuToggle?.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
   }
   function closeMenu() {
     mobileMenu.classList.remove("open");
     mobileMenu.setAttribute("aria-hidden", "true");
+    menuToggle?.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   }
   menuToggle?.addEventListener("click", openMenu);
@@ -1763,9 +1994,9 @@
 
     // Success toast
     if (saved) {
-      toast(currentLang === "bn" ? "✅ আপনার ইনকুইরি পাঠানো হয়েছে!" : "✅ Your inquiry has been sent!");
+      toast(currentLang === "bn" ? "✅ ইনকোয়ারি ডেটাবেসে সেভ হয়েছে। WhatsApp-এও পাঠাতে পারেন।" : "✅ Inquiry saved to the database. You can also send it via WhatsApp.");
     } else {
-      toast(currentLang === "bn" ? "⚠️ ডেটাবেসে সেভ হয়নি — WhatsApp-এ মেসেজ নিয়ে যাচ্ছি।" : "⚠️ Could not save to database — continuing with WhatsApp.");
+      toast(currentLang === "bn" ? "⚠️ ডেটাবেসে সেভ হয়নি — WhatsApp-এ পাঠানোর জন্য খুলছি।" : "⚠️ Database save failed — opening WhatsApp to send your inquiry.");
     }
 
     // Reset form
