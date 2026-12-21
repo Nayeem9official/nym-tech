@@ -1,1 +1,1823 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6366F1">
 
+<!-- SEO Meta Tags -->
+<title>NYM TECH — We Build Digital Experiences</title>
+<meta name="description" content="NYM TECH builds modern, fast, and responsive websites, web applications, and management systems for businesses, schools, and individuals.">
+<meta name="keywords" content="NYM TECH, web developer, web design, PWA, Firebase, Nayeem, Bangladesh web developer, custom web app">
+<meta name="author" content="N4YEEM">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="NYM TECH — We Build Digital Experiences">
+<meta property="og:description" content="Turning Ideas Into Powerful Digital Solutions.">
+<meta property="og:image" content="./icons/og-cover.png">
+<meta property="og:url" content="https://nayeem9official.github.io/nym-tech/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- PWA & Icons -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ THEME VARIABLES ============ */
+  :root {
+    --font-en: 'Inter', system-ui, sans-serif;
+    --font-bn: 'Hind Siliguri', 'Inter', sans-serif;
+
+    /* Light Theme */
+    --bg: #F8FAFC;
+    --bg-alt: #FFFFFF;
+    --card: #FFFFFF;
+    --card-hover: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0B1B4B;
+    --text-2: #475569;
+    --text-3: #94A3B8;
+    --primary: #6366F1;
+    --primary-2: #8B5CF6;
+    --primary-soft: rgba(99, 102, 241, 0.1);
+    --accent-cyan: #0284C7;
+    --success: #059669;
+    --danger: #DC2626;
+    --glow: rgba(99, 102, 241, 0.25);
+    --shadow-sm: 0 2px 8px rgba(11, 27, 75, 0.06);
+    --shadow-md: 0 8px 24px rgba(11, 27, 75, 0.08);
+    --shadow-lg: 0 20px 50px rgba(99, 102, 241, 0.15);
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --footer-bg: #F1F5F9;
+    --input-bg: #FFFFFF;
+  }
+
+  [data-theme="dark"] {
+    --bg: #050814;
+    --bg-alt: #0A0F1F;
+    --card: #0F172A;
+    --card-hover: #121B33;
+    --border: rgba(0, 229, 255, 0.15);
+    --text: #F8FAFC;
+    --text-2: #94A3B8;
+    --text-3: #64748B;
+    --primary: #00E5FF;
+    --primary-2: #A78BFA;
+    --primary-soft: rgba(0, 229, 255, 0.12);
+    --accent-cyan: #00E5FF;
+    --success: #34D399;
+    --danger: #F87171;
+    --glow: rgba(0, 229, 255, 0.25);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 20px 50px rgba(0, 229, 255, 0.18);
+    --nav-bg: rgba(5, 8, 20, 0.85);
+    --footer-bg: #070B16;
+    --input-bg: #131C33;
+  }
+
+  /* ============ RESET ============ */
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-bn);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+  html[lang="en"] body { font-family: var(--font-en); }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button, input, textarea, select { font-family: inherit; }
+
+  /* ============ SPLASH SCREEN ============ */
+  .splash-screen {
+    position: fixed; inset: 0; z-index: 99999;
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 18px;
+    background: radial-gradient(circle at 50% 40%, #101B45 0%, #050814 65%);
+    color: #fff; overflow: hidden;
+  }
+  .splash-active .splash-screen { display: flex; }
+  .splash-screen.splash-hide { animation: splashFade 0.45s ease forwards; pointer-events: none; }
+  @keyframes splashFade { to { opacity: 0; visibility: hidden; } }
+
+  .splash-ring {
+    position: relative; width: clamp(130px, 36vw, 170px); aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 229, 255, 0.35);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.35), inset 0 0 30px rgba(139, 92, 246, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  .splash-ring::before {
+    content: ""; position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: #00E5FF; border-left-color: #A78BFA;
+    animation: ringSpin 2.4s linear infinite;
+  }
+  @keyframes ringSpin { to { transform: rotate(360deg); } }
+  @keyframes ringPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .splash-logo { width: 62%; border-radius: 18px; box-shadow: 0 0 28px rgba(0, 229, 255, 0.6); }
+  .splash-name { font-family: var(--font-en); font-size: 22px; font-weight: 800; letter-spacing: 2px; }
+  .splash-name span { background: linear-gradient(135deg, #00E5FF, #A78BFA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .splash-tag { font-size: 12.5px; color: #94A3B8; letter-spacing: 0.5px; }
+  .splash-loader { width: 130px; height: 3px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .splash-loader span {
+    display: block; width: 40%; height: 100%;
+    background: linear-gradient(90deg, #00E5FF, #A78BFA);
+    animation: loaderSweep 1.1s ease-in-out infinite;
+  }
+  @keyframes loaderSweep { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+
+  /* ============ HEADER ============ */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease;
+  }
+  .header-inner {
+    max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, #00E5FF, #7C3AED);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-en); font-weight: 800; font-size: 20px; color: #fff;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+  }
+  .brand-name { font-family: var(--font-en); font-weight: 800; font-size: 17px; letter-spacing: 0.5px; }
+
+  .desktop-nav { display: flex; align-items: center; gap: 28px; }
+  .desktop-nav a { font-size: 14px; font-weight: 600; color: var(--text-2); transition: color 0.2s; }
+  .desktop-nav a:hover { color: var(--primary); }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 16px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .lang-btn {
+    width: auto; padding: 0 12px; font-size: 12.5px; font-weight: 800;
+    font-family: var(--font-en); letter-spacing: 0.5px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: none; border-radius: 11px; padding: 11px 20px;
+    font-weight: 700; font-size: 14px; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    box-shadow: 0 4px 16px var(--glow);
+  }
+  [data-theme="dark"] .btn-primary { color: #050814; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px var(--glow); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+  .menu-toggle { display: none; }
+
+  /* ============ MOBILE FULL-SCREEN MENU ============ */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 999;
+    background: #050814;
+    color: #F8FAFC;
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .mobile-menu-close {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05);
+    color: #fff; font-size: 18px; cursor: pointer;
+  }
+  .mobile-menu-links { display: flex; flex-direction: column; padding: 10px 0; }
+  .mobile-menu-links a {
+    padding: 16px 22px; font-size: 18px; font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .mobile-menu-links a:hover { color: #00E5FF; padding-left: 28px; }
+  .mobile-menu-footer {
+    margin-top: auto; padding: 22px;
+    display: flex; flex-direction: column; gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .mobile-menu-footer .btn-primary { width: 100%; }
+  .mobile-menu-toggle-row { display: flex; gap: 10px; }
+
+  /* ============ SECTIONS COMMON ============ */
+  section { padding: 80px 20px; }
+  .container { max-width: 1140px; margin: 0 auto; }
+  .section-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-en); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--primary); background: var(--primary-soft);
+    padding: 6px 14px; border-radius: 99px; margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(26px, 4vw, 38px); font-weight: 800;
+    line-height: 1.2; letter-spacing: -0.5px;
+  }
+  .section-sub { color: var(--text-2); font-size: 15px; margin-top: 12px; max-width: 560px; }
+  .grad-text {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .center { text-align: center; }
+  .center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 90px 20px 70px;
+    min-height: 92vh; display: flex; align-items: center;
+  }
+  /* Animated Blue-Purple background */
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55;
+    animation: orbFloat 14s ease-in-out infinite;
+  }
+  .orb-1 { width: 380px; height: 380px; background: #6366F1; top: -120px; left: -80px; }
+  .orb-2 { width: 320px; height: 320px; background: #8B5CF6; bottom: -100px; right: -60px; animation-delay: -5s; }
+  .orb-3 { width: 240px; height: 240px; background: #00E5FF; top: 30%; right: 20%; opacity: 0.35; animation-delay: -9s; }
+  @keyframes orbFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(30px,-30px) scale(1.12); }
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.35;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .hero-particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--primary); opacity: 0;
+    animation: particleRise linear infinite;
+  }
+  @keyframes particleRise {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    15% { opacity: 0.8; }
+    100% { transform: translateY(-320px) scale(0.2); opacity: 0; }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1140px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px;
+    color: var(--primary); text-transform: uppercase;
+    background: var(--primary-soft); padding: 7px 15px; border-radius: 99px;
+    margin-bottom: 18px;
+  }
+  .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); animation: dotPulse 1.5s infinite; }
+  @keyframes dotPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .hero h1 {
+    font-size: clamp(32px, 5.2vw, 54px); font-weight: 800;
+    line-height: 1.13; letter-spacing: -1px;
+  }
+  .hero h1 .grad-text { display: inline-block; }
+
+  .typing-line {
+    margin-top: 18px; font-size: clamp(16px, 2.2vw, 21px);
+    font-weight: 600; color: var(--text-2); min-height: 30px;
+  }
+  .typing-line .typed {
+    color: var(--primary); font-weight: 800;
+  }
+  .typing-line .caret {
+    display: inline-block; width: 2px; height: 1em;
+    background: var(--primary); vertical-align: text-bottom;
+    margin-left: 2px; animation: blink 0.9s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-desc { margin-top: 14px; font-size: 15px; color: var(--text-2); max-width: 480px; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+  /* Hero Visual (Logo) */
+  .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; }
+  .hero-logo-wrap {
+    position: relative; width: min(360px, 80vw); aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    animation: logoFloat 5s ease-in-out infinite;
+  }
+  @keyframes logoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .hero-logo-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 2px dashed rgba(0, 229, 255, 0.25);
+    animation: ringRotate 22s linear infinite;
+  }
+  .hero-logo-ring.ring-2 {
+    inset: 26px; border-style: solid;
+    border-color: transparent;
+    border-top-color: var(--primary); border-left-color: var(--primary-2);
+    animation: ringRotate 10s linear infinite reverse;
+  }
+  @keyframes ringRotate { to { transform: rotate(360deg); } }
+  .hero-logo-card {
+    width: 74%; aspect-ratio: 1; border-radius: 28px;
+    background: radial-gradient(circle at 30% 25%, rgba(0,229,255,0.25), rgba(124,58,237,0.22) 70%);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    box-shadow: 0 0 60px rgba(0, 229, 255, 0.3), 0 0 120px rgba(139, 92, 246, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+  }
+  .hero-logo-card img { width: 100%; height: 100%; object-fit: contain; border-radius: 18px; }
+
+  /* ============ ABOUT ============ */
+  .about { background: var(--bg-alt); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;
+  }
+  .about-title { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; line-height: 1.15; letter-spacing: -1px; }
+  .about-sub-title { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 22px; }
+  .about-desc { color: var(--text-2); margin-top: 12px; font-size: 15px; }
+
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .feature-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: var(--primary-soft); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .feature-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 5px; }
+  .feature-card p { font-size: 13px; color: var(--text-2); }
+
+  .mission-vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .mv-card {
+    background: linear-gradient(135deg, var(--primary-soft), transparent);
+    border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  }
+  .mv-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--primary); }
+  .mv-card p { font-size: 13px; color: var(--text-2); }
+
+  /* ============ SERVICES ============ */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px;
+  }
+  .service-card {
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px 22px;
+    transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+  }
+  [data-theme="dark"] .service-card::before {
+    content: ""; position: absolute; top: -60px; right: -60px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.4), transparent 70%);
+    filter: blur(20px); pointer-events: none;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+  .service-num {
+    position: absolute; top: 16px; right: 20px;
+    font-family: var(--font-en); font-size: 38px; font-weight: 800;
+    color: var(--text); opacity: 0.07; letter-spacing: -2px;
+  }
+  .service-icon {
+    width: 50px; height: 50px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+    box-shadow: 0 6px 18px var(--glow);
+  }
+  [data-theme="dark"] .service-icon { color: #050814; }
+  .service-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 7px; }
+  .service-card p { font-size: 13.5px; color: var(--text-2); }
+
+  /* Services CTA */
+  .services-cta {
+    margin-top: 46px; text-align: center;
+    padding: 38px 26px; border-radius: 22px;
+    background: linear-gradient(135deg, var(--primary-soft), transparent);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .services-cta h3 { font-size: clamp(20px, 3vw, 28px); font-weight: 800; }
+  .services-cta p { color: var(--text-2); margin-top: 8px; font-size: 15px; }
+  .services-cta .btn-primary { margin-top: 20px; }
+
+  /* ============ PORTFOLIO ============ */
+  .portfolio { background: var(--bg-alt); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: transform 0.28s, box-shadow 0.28s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .project-thumb {
+    height: 180px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-en); font-weight: 800; font-size: 26px; color: #fff;
+    letter-spacing: 1px;
+  }
+  .thumb-moniria { background: linear-gradient(135deg, #059669, #0D9488); }
+  .thumb-translator { background: linear-gradient(135deg, #1E3A8A, #6D28D9); }
+  .thumb-school { background: linear-gradient(135deg, #2563EB, #38BDF8); }
+  .project-thumb::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%);
+  }
+  .project-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .project-body h3 { font-size: 17px; font-weight: 800; }
+  .project-body p { font-size: 13.5px; color: var(--text-2); margin-top: 8px; flex: 1; }
+  .tech-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tech-badge {
+    font-family: var(--font-en); font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 99px;
+    background: var(--primary-soft); color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .project-cta {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 700; font-size: 13.5px; color: var(--primary);
+  }
+  .project-cta:hover { gap: 10px; }
+
+  /* ============ WORK PROCESS ============ */
+  .process-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    margin-top: 44px; position: relative;
+  }
+  .process-card {
+    position: relative; text-align: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px 14px;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .process-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+  .process-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; margin: 0 auto 12px;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+  .p-idea .process-icon { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+  .p-design .process-icon { background: linear-gradient(135deg, #2563EB, #3B82F6); }
+  .p-dev .process-icon { background: linear-gradient(135deg, #059669, #10B981); }
+  .p-test .process-icon { background: linear-gradient(135deg, #EA580C, #F97316); }
+  .p-deliver .process-icon { background: linear-gradient(135deg, #7C3AED, #A78BFA); }
+  .process-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 5px; }
+  .process-card p { font-size: 12.5px; color: var(--text-2); }
+  .process-arrow {
+    position: absolute; right: -22px; top: 50%;
+    font-size: 20px; color: var(--primary); opacity: 0.5;
+    transform: translateY(-50%); z-index: 2;
+  }
+  .process-card:last-child .process-arrow { display: none; }
+
+  /* ============ CONTACT ============ */
+  .contact-section { position: relative; overflow: hidden; }
+  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; margin-top: 44px; }
+
+  .contact-info h3 { font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; line-height: 1.2; }
+  .contact-info > p { color: var(--text-2); margin-top: 12px; font-size: 14.5px; }
+
+  .contact-channels { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+  .channel {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 15px 17px;
+    transition: border-color 0.22s, transform 0.22s;
+  }
+  .channel:hover { border-color: var(--primary); transform: translateX(4px); }
+  .channel-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--primary-soft); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+    flex-shrink: 0;
+  }
+  .channel-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-3); }
+  .channel-value { font-size: 14px; font-weight: 700; color: var(--text); word-break: break-all; }
+
+  /* Form */
+  .inquiry-form {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 28px 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .inquiry-form h3 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .inquiry-form .form-sub { font-size: 13px; color: var(--text-2); margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-2); margin-bottom: 6px; }
+  .form-group label .req { color: var(--danger); }
+  .form-input {
+    width: 100%; padding: 12px 14px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--input-bg);
+    color: var(--text); font-size: 14px; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  textarea.form-input { resize: vertical; min-height: 110px; }
+  select.form-input { cursor: pointer; }
+  .form-note { font-size: 11.5px; color: var(--text-3); margin-top: 12px; }
+  .form-note a { color: var(--primary); text-decoration: underline; }
+  .honeypot { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background: var(--footer-bg);
+    border-top: 1px solid var(--border);
+    padding: 54px 20px 0;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 34px;
+    max-width: 1140px; margin: 0 auto;
+  }
+  .footer-brand .brand { margin-bottom: 14px; }
+  .footer-brand p { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+  .footer-brand .strong { font-weight: 700; color: var(--text); }
+  .footer-col h4 {
+    font-family: var(--font-en); font-size: 12.5px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; color: var(--text-3);
+    margin-bottom: 14px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col a { font-size: 13.5px; color: var(--text-2); transition: color 0.2s; }
+  .footer-col a:hover { color: var(--primary); }
+  .footer-contact li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-2); }
+  .footer-bottom {
+    max-width: 1140px; margin: 38px auto 0;
+    border-top: 1px solid var(--border);
+    padding: 18px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 12.5px; color: var(--text-3);
+  }
+
+  /* Scroll to Top */
+  .scroll-top {
+    position: fixed; bottom: 22px; right: 22px; z-index: 90;
+    width: 46px; height: 46px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; border: none; font-size: 18px; cursor: pointer;
+    box-shadow: 0 8px 22px var(--glow);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  [data-theme="dark"] .scroll-top { color: #050814; }
+  .scroll-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 12px;
+    font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s; z-index: 9999; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  [data-theme="dark"] .toast { background: #F8FAFC; color: #050814; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .desktop-nav { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .header-actions .btn-primary { display: none; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-desc, .hero-tag { margin-left: auto; margin-right: auto; }
+    .hero-cta-row { justify-content: center; }
+    .hero-visual { order: -1; margin-bottom: 10px; }
+    .hero-logo-wrap { width: min(260px, 68vw); }
+    .about-grid { grid-template-columns: 1fr; gap: 34px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-row { grid-template-columns: 1fr; gap: 12px; }
+    .process-arrow { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 16px; }
+    .hero { padding-top: 60px; min-height: auto; }
+    .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .feature-grid, .mission-vision-grid, .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .brand-name { font-size: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script>
+  // Prevent theme flash: apply stored theme immediately
+  (function() {
+    try {
+      var t = localStorage.getItem('nym_theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    // Apply stored language
+    try {
+      var l = localStorage.getItem('nym_lang') || 'bn';
+      document.documentElement.setAttribute('lang', l);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- ============ SPLASH SCREEN ============ -->
+<div class="splash-screen" id="splashScreen" role="status" aria-label="Loading NYM TECH">
+  <div class="splash-ring">
+    <img src="./icons/logo.png" alt="NYM TECH" class="splash-logo" onerror="this.style.display='none'">
+  </div>
+  <div class="splash-name">NYM <span>TECH</span></div>
+  <div class="splash-tag" data-i18n="splash.tagline">Building Digital Experiences...</div>
+  <div class="splash-loader" aria-hidden="true"><span></span></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="NYM TECH Home">
+      <div class="brand-logo">N</div>
+      <span class="brand-name">NYM TECH</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" data-i18n="nav.home">Home</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">BN</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">🌙</button>
+      <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE FULL-SCREEN MENU ============ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-header">
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <span class="brand-name" style="color:#fff;">NYM TECH</span>
+    </div>
+    <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Close menu">✕</button>
+  </div>
+  <nav class="mobile-menu-links">
+    <a href="#home"><span data-i18n="nav.home">Home</span> <span>›</span></a>
+    <a href="#about"><span data-i18n="nav.about">About</span> <span>›</span></a>
+    <a href="#services"><span data-i18n="nav.services">Services</span> <span>›</span></a>
+    <a href="#portfolio"><span data-i18n="nav.portfolio">Portfolio</span> <span>›</span></a>
+    <a href="#process"><span data-i18n="nav.process">Process</span> <span>›</span></a>
+    <a href="#contact"><span data-i18n="nav.contact">Contact</span> <span>›</span></a>
+  </nav>
+  <div class="mobile-menu-footer">
+    <div class="mobile-menu-toggle-row">
+      <button class="btn btn-outline" id="mobileLangToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌐 বাংলা/EN</button>
+      <button class="btn btn-outline" id="mobileThemeToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌙 Theme</button>
+    </div>
+    <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-tag"><span class="dot"></span> <span data-i18n="hero.tag">Digital Agency</span></span>
+        <h1>
+          <span data-i18n="hero.title1">We Transform</span>
+          <span class="grad-text" data-i18n="hero.title2">Your Ideas</span>
+          <span data-i18n="hero.title3">into Reality</span>
+        </h1>
+        <div class="typing-line">
+          <span data-i18n="hero.im">I'm N4YEEM —</span>
+          <span class="typed" id="typedText"></span><span class="caret"></span>
+        </div>
+        <p class="hero-desc" data-i18n="hero.desc">Have an idea? Let's turn it into reality with clean, fast, and modern digital solutions.</p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Contact Me</a>
+          <a href="#portfolio" class="btn btn-outline" data-i18n="hero.cta2">View Portfolio</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-logo-wrap">
+          <div class="hero-logo-ring"></div>
+          <div class="hero-logo-ring ring-2"></div>
+          <div class="hero-logo-card">
+            <img src="./icons/logo.png" alt="NYM TECH Logo" onerror="this.style.display='none'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="section-pill" data-i18n="about.pill">About NYM TECH</span>
+          <h2 class="about-title">
+            <span data-i18n="about.title1">Bringing ideas to</span>
+            <span class="grad-text" data-i18n="about.title2">reality.</span>
+          </h2>
+          <p class="about-sub-title" data-i18n="about.subtitle">We create modern digital solutions that help ideas grow into meaningful experiences.</p>
+          <p class="about-desc" data-i18n="about.desc">From custom tools to Progressive Web Apps and management systems, we turn your requirements into practical, reliable, and user-friendly digital products.</p>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h4 data-i18n="about.f1.title">Modern Development</h4>
+              <p data-i18n="about.f1.desc">Modern web technologies and practical solutions.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📱</div>
+              <h4 data-i18n="about.f2.title">Responsive Design</h4>
+              <p data-i18n="about.f2.desc">Experiences for mobile, tablet and desktop.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🚀</div>
+              <h4 data-i18n="about.f3.title">Performance Focus</h4>
+              <p data-i18n="about.f3.desc">Lightweight and efficient applications.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💡</div>
+              <h4 data-i18n="about.f4.title">Creative Thinking</h4>
+              <p data-i18n="about.f4.desc">Turning ideas into useful digital products.</p>
+            </div>
+          </div>
+          <div class="mission-vision-grid">
+            <div class="mv-card">
+              <h4 data-i18n="about.mission.title">🎯 Our Mission</h4>
+              <p data-i18n="about.mission.desc">Making modern technology accessible through creative and practical digital solutions.</p>
+            </div>
+            <div class="mv-card">
+              <h4 data-i18n="about.vision.title">👁️ Our Vision</h4>
+              <p data-i18n="about.vision.desc">Building useful digital experiences that make everyday tasks easier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="center reveal">
+        <span class="section-pill" data-i18n="services.pill">Our Services</span>
+        <h2 class="section-title" data-i18n="services.title">Strategy. Design. Build. Scale.</h2>
+        <p class="section-sub" data-i18n="services.sub">Practical digital solutions built for modern needs.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-num">01</span>
+          <div class="service-icon">🌐</div>
+          <h3 data-i18n="services.s1.title">Business Website</h3>
+          <p data-i18n="services.s1.desc">Modern websites that build your brand identity and strengthen your online presence.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <span class="service-num">02</span>
+          <div class="service-icon">🛒</div>
+          <h3 data-i18n="services.s2.title">E-commerce Website</h3>
+          <p data-i18n="services.s2.desc">Online stores with product displays, categories and convenient ordering features.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="service-num">03</span>
+          <div class="service-icon">🎓</div>
+          <h3 data-i18n="services.s3.title">Education Website</h3>
+          <p data-i18n="services.s3.desc">Digital platforms for schools, coaching centres and educational institutions.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-num">04</span>
+          <div class="service-icon">📊</div>
+          <h3 data-i18n="services.s4.title">Management System</h3>
+          <p data-i18n="services.s4.desc">Web-based systems to organize business data, records and daily operations.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <span class="service-num">05</span>
+          <div class="service-icon">⚙️</div>
+          <h3 data-i18n="services.s5.title">Custom Web App</h3>
+          <p data-i18n="services.s5.desc">Tailored web applications built around your specific requirements.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="service-num">06</span>
+          <div class="service-icon">🛠️</div>
+          <h3 data-i18n="services.s6.title">Website Maintenance</h3>
+          <p data-i18n="services.s6.desc">Website updates, bug fixes, improvements and technical assistance.</p>
+        </div>
+      </div>
+
+      <!-- Services CTA -->
+      <div class="services-cta reveal">
+        <h3 data-i18n="services.cta.title">Have a Project in Mind?</h3>
+        <p data-i18n="services.cta.desc">Let's discuss your idea and build something meaningful together.</p>
+        <a href="#contact" class="btn btn-primary" data-i18n="services.cta.btn">Start a Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="center reveal">
+        <span class="section-pill" data-i18n="portfolio.pill">Our Recent Projects</span>
+        <h2 class="section-title" data-i18n="portfolio.title">Ideas Into Reality.</h2>
+        <p class="section-sub" data-i18n="portfolio.sub">Explore some of the digital projects we've built with creativity and modern technology.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Moniria -->
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-moniria">MONIRIA</div>
+          <div class="project-body">
+            <h3 data-i18n="portfolio.p1.title">Moniria Enterprise</h3>
+            <p data-i18n="portfolio.p1.desc">A business management application featuring record management and real-time synchronization across multiple devices.</p>
+            <div class="tech-badges">
+              <span class="tech-badge">PWA</span>
+              <span class="tech-badge">Firebase</span>
+              <span class="tech-badge">Real-time Sync</span>
+            </div>
+            <a class="project-cta" href="https://nayeem9official.github.io/moniria-enterprise/" target="_blank" rel="noopener">
+              <span data-i18n="portfolio.live">Live Demo</span> ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Translator -->
+        <article class="project-card reveal reveal-delay-1">
+          <div class="project-thumb thumb-translator">TRANSLATOR</div>
+          <div class="project-body">
+            <h3 data-i18n="portfolio.p2.title">Global Translator Pro MAX</h3>
+            <p data-i18n="portfolio.p2.desc">A multilingual translation project focused on accessible language tools and a simple user experience.</p>
+            <div class="tech-badges">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">API Integration</span>
+            </div>
+            <a class="project-cta" href="https://world-translator-pro-lite.netlify.app/" target="_blank" rel="noopener">
+              <span data-i18n="portfolio.live">Live Demo</span> ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- SchoolHub -->
+        <article class="project-card reveal reveal-delay-2">
+          <div class="project-thumb thumb-school">SCHOOLHUB</div>
+          <div class="project-body">
+            <h3 data-i18n="portfolio.p3.title">SchoolHub</h3>
+            <p data-i18n="portfolio.p3.desc">An educational web platform designed to organize school-related information and provide a user-friendly experience.</p>
+            <div class="tech-badges">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JavaScript</span>
+            </div>
+            <a class="project-cta" href="https://nayeem9official.github.io/SchoolHub/" target="_blank" rel="noopener">
+              <span data-i18n="portfolio.live">Live Demo</span> ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK PROCESS ============ -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="center reveal">
+        <span class="section-pill" data-i18n="process.pill">How We Work</span>
+        <h2 class="section-title" data-i18n="process.title">From Idea to Launch.</h2>
+        <p class="section-sub" data-i18n="process.sub">We follow a simple process to turn your ideas into practical digital solutions.</p>
+      </div>
+
+      <div class="process-row">
+        <div class="process-card p-idea reveal">
+          <div class="process-icon">💡</div>
+          <h4 data-i18n="process.s1.title">Idea</h4>
+          <p data-i18n="process.s1.desc">Understanding your goals and requirements.</p>
+          <span class="process-arrow">→</span>
+        </div>
+        <div class="process-card p-design reveal reveal-delay-1">
+          <div class="process-icon">🖥️</div>
+          <h4 data-i18n="process.s2.title">Design</h4>
+          <p data-i18n="process.s2.desc">Planning the structure, UI and user experience.</p>
+          <span class="process-arrow">→</span>
+        </div>
+        <div class="process-card p-dev reveal reveal-delay-2">
+          <div class="process-icon">&lt;/&gt;</div>
+          <h4 data-i18n="process.s3.title">Development</h4>
+          <p data-i18n="process.s3.desc">Building the solution with modern web technologies.</p>
+          <span class="process-arrow">→</span>
+        </div>
+        <div class="process-card p-test reveal reveal-delay-3">
+          <div class="process-icon">🐞</div>
+          <h4 data-i18n="process.s4.title">Testing</h4>
+          <p data-i18n="process.s4.desc">Checking performance, responsiveness and fixing bugs.</p>
+          <span class="process-arrow">→</span>
+        </div>
+        <div class="process-card p-deliver reveal reveal-delay-4">
+          <div class="process-icon">🚀</div>
+          <h4 data-i18n="process.s5.title">Delivery</h4>
+          <p data-i18n="process.s5.desc">Launching the final product and providing support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="center reveal">
+        <span class="section-pill" data-i18n="contact.pill">Contact — Let's Talk About Your Project</span>
+        <h2 class="section-title" data-i18n="contact.title">Let's Connect</h2>
+        <p class="section-sub" data-i18n="contact.sub">Have questions or want to discuss a project? Reach out through the channels below.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Channels -->
+        <div class="contact-info reveal">
+          <h3 data-i18n="contact.info.title">Let's Talk About Your Project.</h3>
+          <p data-i18n="contact.info.desc">Choose your preferred channel to start a conversation.</p>
+
+          <div class="contact-channels">
+            <a class="channel" href="mailto:nymtech.official@gmail.com">
+              <div class="channel-icon">📧</div>
+              <div>
+                <div class="channel-label" data-i18n="contact.email">Email</div>
+                <div class="channel-value">nymtech.official@gmail.com</div>
+              </div>
+            </a>
+            <a class="channel" href="#" id="whatsappChannel" target="_blank" rel="noopener">
+              <div class="channel-icon">💬</div>
+              <div>
+                <div class="channel-label" data-i18n="contact.whatsapp">WhatsApp</div>
+                <div class="channel-value" data-i18n="contact.whatsapp.value">Start a conversation</div>
+              </div>
+            </a>
+            <a class="channel" href="https://github.com/Nayeem9official" target="_blank" rel="noopener">
+              <div class="channel-icon">🐙</div>
+              <div>
+                <div class="channel-label">GitHub</div>
+                <div class="channel-value">github.com/nayeem9official</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Inquiry Form -->
+        <form class="inquiry-form reveal reveal-delay-1" id="inquiryForm" novalidate>
+          <h3 data-i18n="form.title">Project Inquiry</h3>
+          <p class="form-sub" data-i18n="form.sub">Fill out the form and we'll get back to you as soon as possible.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name"><span data-i18n="form.name">Full Name</span> <span class="req">*</span></label>
+              <input class="form-input" id="name" name="name" type="text" required maxlength="100" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="email"><span data-i18n="form.email">Email Address</span> <span class="req">*</span></label>
+              <input class="form-input" id="email" name="email" type="email" required maxlength="120" placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone" data-i18n="form.phone">Phone / WhatsApp (optional)</label>
+              <input class="form-input" id="phone" name="phone" type="tel" maxlength="20" placeholder="01XXXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label for="service"><span data-i18n="form.service">Service Needed</span> <span class="req">*</span></label>
+              <select class="form-input" id="service" name="service" required>
+                <option value="" data-i18n="form.service.choose">Choose a service</option>
+                <option value="Business Website">Business Website</option>
+                <option value="E-commerce Website">E-commerce Website</option>
+                <option value="Education Website">Education Website</option>
+                <option value="Management System">Management System</option>
+                <option value="Custom Web App">Custom Web App</option>
+                <option value="Website Maintenance">Website Maintenance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message"><span data-i18n="form.message">Project Details</span> <span class="req">*</span></label>
+            <textarea class="form-input" id="message" name="message" required maxlength="2000" placeholder="Tell me about your idea..."></textarea>
+          </div>
+
+          <!-- Honeypot (hidden from humans) -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" id="formLoadedAt" value="">
+
+          <button class="btn btn-primary" id="submitBtn" type="submit" style="width:100%;" data-i18n="form.submit">Send Message</button>
+          <p class="form-note" data-i18n="form.note">By submitting, you agree to our Terms of Use & Privacy Policy.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#home">
+        <div class="brand-logo">N</div>
+        <span class="brand-name">NYM TECH</span>
+      </a>
+      <p class="strong" data-i18n="footer.tag1">We Build Digital Experiences.</p>
+      <p data-i18n="footer.tag2">Turning Ideas Into Powerful Digital Solutions.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-i18n="footer.quick">Quick Links</h4>
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-i18n="footer.services">Services</h4>
+      <ul>
+        <li><a href="#services" data-i18n="services.s1.title">Business Website</a></li>
+        <li><a href="#services" data-i18n="services.s5.title">Custom Web App</a></li>
+        <li><a href="#services" data-i18n="services.s4.title">Management System</a></li>
+        <li><a href="#services" data-i18n="services.s6.title">Website Maintenance</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact">Contact</h4>
+      <ul class="footer-contact">
+        <li>📧 <a href="mailto:nymtech.official@gmail.com">nymtech.official@gmail.com</a></li>
+        <li>💬 <a href="#" id="whatsappFooter" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li>🐙 <a href="https://github.com/Nayeem9official" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2026 Nym Tech. All Rights Reserved.</span>
+    <span data-i18n="footer.credit">Designed & Developed with Passion.</span>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  // =========================================================
+  //  NYM TECH — Main Script (Vanilla JS + Firebase)
+  // =========================================================
+
+  // ---------- Firebase Config (আপনার আসল config) ----------
+  const firebaseConfig = {
+    apiKey: "AIzaSyCr0d7y5xtWxTWR6Yabl9uce8N-X6e_AO4",
+    authDomain: "nymtech-portfolio.firebaseapp.com",
+    projectId: "nymtech-portfolio",
+    storageBucket: "nymtech-portfolio.firebasestorage.app",
+    messagingSenderId: "143783262842",
+    appId: "1:143783262842:web:eaa5ada6a0ea348f6fd9c3"
+  };
+
+  // ---------- WhatsApp Number ----------
+  // দেশের কোডসহ নম্বর (ওয়েবসাইটে সরাসরি দেখাবে না)
+  const WHATSAPP_NUMBER = "8801806240910";
+
+  // ---------- DOM Helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const $$ = (sel, root = document) => root.querySelectorAll(sel);
+
+  const toastEl = $("toast");
+  function toast(msg, duration = 2800) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._timer);
+    toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), duration);
+  }
+
+  // =========================================================
+  //  1. THEME TOGGLE (Light / Dark)
+  // =========================================================
+  const themeToggle = $("themeToggle");
+  const mobileThemeToggle = $("mobileThemeToggle");
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("nym_theme", theme); } catch (e) {}
+    if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (mobileThemeToggle) mobileThemeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(current === "dark" ? "light" : "dark");
+  }
+
+  themeToggle?.addEventListener("click", toggleTheme);
+  mobileThemeToggle?.addEventListener("click", toggleTheme);
+
+  // Initialize theme UI
+  (function initTheme() {
+    const t = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(t);
+  })();
+
+  // =========================================================
+  //  2. LANGUAGE SWITCHER (BN <-> EN)
+  // =========================================================
+  const translations = {
+    bn: {
+      "splash.tagline": "Building Digital Experiences...",
+      "nav.home": "হোম",
+      "nav.about": "আমাদের সম্পর্কে",
+      "nav.services": "সার্ভিস",
+      "nav.portfolio": "পোর্টফোলিও",
+      "nav.process": "কাজের ধাপ",
+      "nav.contact": "যোগাযোগ",
+      "nav.cta": "কথা বলি",
+
+      "hero.tag": "ডিজিটাল এজেন্সি",
+      "hero.title1": "আমরা রূপান্তর করি",
+      "hero.title2": "আপনার আইডিয়াকে",
+      "hero.title3": "বাস্তবতায়",
+      "hero.im": "আমি N4YEEM —",
+      "hero.desc": "কোনো আইডিয়া আছে? চলুন 그것কে বাস্তবায়ন করি — পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানের মাধ্যমে।",
+      "hero.cta1": "যোগাযোগ করুন",
+      "hero.cta2": "পোর্টফোলিও দেখুন",
+
+      "about.pill": "NYM TECH সম্পর্কে",
+      "about.title1": "আইডিয়াকে নিয়ে আসি",
+      "about.title2": "বাস্তবতায়।",
+      "about.subtitle": "আমরা আধুনিক ডিজিটাল সমাধান তৈরি করি যা আইডিয়াকে অর্থবহ অভিজ্ঞতায় রূপ দেয়।",
+      "about.desc": "কাস্টম টুল থেকে Progressive Web App ও ম্যানেজমেন্ট সিস্টেম—আপনার চাহিদা অনুযায়ী ব্যবহারযোগ্য ও নির্ভরযোগ্য ডিজিটাল প্রোডাক্ট তৈরি করি।",
+      "about.f1.title": "আধুনিক ডেভেলপমেন্ট",
+      "about.f1.desc": "আধুনিক ওয়েব প্রযুক্তি ও বাস্তবসম্মত সমাধান।",
+      "about.f2.title": "রেসপন্সিভ ডিজাইন",
+      "about.f2.desc": "মোবাইল, ট্যাবলেট ও ডেস্কটপের জন্য অভিজ্ঞতা।",
+      "about.f3.title": "পারফরম্যান্স ফোকাস",
+      "about.f3.desc": "হালকা ও কার্যকর অ্যাপ্লিকেশন।",
+      "about.f4.title": "ক্রিয়েটিভ চিন্তা",
+      "about.f4.desc": "আইডিয়াকে কাজের ডিজিটাল প্রোডাক্টে রূপান্তর।",
+      "about.mission.title": "🎯 আমাদের লক্ষ্য",
+      "about.mission.desc": "সৃজনশীল ও বাস্তবসম্মত ডিজিটাল সমাধানের মাধ্যমে আধুনিক প্রযুক্তিকে সবার জন্য সহজলভ্য করা।",
+      "about.vision.title": "👁️ আমাদের ভিশন",
+      "about.vision.desc": "এমন কাজের ডিজিটাল অভিজ্ঞতা তৈরি করা যা দৈনন্দিন কাজকে সহজ করে।",
+
+      "services.pill": "আমাদের সার্ভিস",
+      "services.title": "পরিকল্পনা। ডিজাইন। নির্মাণ। উন্নতি।",
+      "services.sub": "আধুনিক চাহিদার জন্য বাস্তবসম্মত ডিজিটাল সমাধান।",
+      "services.s1.title": "বিজনেস ওয়েবসাইট",
+      "services.s1.desc": "আধুনিক ওয়েবসাইট যা আপনার ব্র্যান্ড পরিচয় তৈরি করে ও অনলাইন উপস্থিতি শক্তিশালী করে।",
+      "services.s2.title": "ই-কমার্স ওয়েবসাইট",
+      "services.s2.desc": "প্রোডাক্ট ডিসপ্লে, ক্যাটাগরি ও সহজ অর্ডারিং সুবিধাসহ অনলাইন স্টোর।",
+      "services.s3.title": "এডুকেশন ওয়েবসাইট",
+      "services.s3.desc": "স্কুল, কোচিং সেন্টার ও শিক্ষা প্রতিষ্ঠানের জন্য ডিজিটাল প্ল্যাটফর্ম।",
+      "services.s4.title": "ম্যানেজমেন্ট সিস্টেম",
+      "services.s4.desc": "ব্যবসার ডেটা, রেকর্ড ও দৈনিক কাজ গোছানোর ওয়েব-ভিত্তিক সিস্টেম।",
+      "services.s5.title": "কাস্টম ওয়েব অ্যাপ",
+      "services.s5.desc": "আপনার নির্দিষ্ট চাহিদা অনুযায়ী তৈরি ওয়েব অ্যাপ্লিকেশন।",
+      "services.s6.title": "ওয়েবসাইট মেইনটেন্যান্স",
+      "services.s6.desc": "ওয়েবসাইট আপডেট, বাগ ফিক্স, উন্নতি ও প্রযুক্তিগত সহায়তা।",
+      "services.cta.title": "মনে কোনো প্রজেক্ট আছে?",
+      "services.cta.desc": "চলুন আপনার আইডিয়া নিয়ে কথা বলি এবং একসাথে অর্থবহ কিছু তৈরি করি।",
+      "services.cta.btn": "প্রজেক্ট শুরু করুন",
+
+      "portfolio.pill": "সাম্প্রতিক প্রজেক্ট",
+      "portfolio.title": "আইডিয়া থেকে বাস্তবতা।",
+      "portfolio.sub": "সৃজনশীলতা ও আধুনিক প্রযুক্তি দিয়ে তৈরি কিছু ডিজিটাল প্রজেক্ট দেখুন।",
+      "portfolio.p1.title": "Moniria Enterprise",
+      "portfolio.p1.desc": "একটি ব্যবসা ব্যবস্থাপনা অ্যাপ্লিকেশন—রেকর্ড ম্যানেজমেন্ট ও একাধিক ডিভাইসে রিয়েল-টাইম সিঙ্কসহ।",
+      "portfolio.p2.title": "Global Translator Pro MAX",
+      "portfolio.p2.desc": "বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।",
+      "portfolio.p3.title": "SchoolHub",
+      "portfolio.p3.desc": "স্কুল-সংশ্লিষ্ট তথ্য গোছানো ও ব্যবহারকারী-বান্ধব অভিজ্ঞতা দেওয়ার শিক্ষামূলক ওয়েব প্ল্যাটফর্ম।",
+      "portfolio.live": "লাইভ ডেমো",
+
+      "process.pill": "আমরা যেভাবে কাজ করি",
+      "process.title": "আইডিয়া থেকে লঞ্চ।",
+      "process.sub": "আপনার আইডিয়াকে বাস্তবসম্মত ডিজিটাল সমাধানে রূপ দিতে আমরা একটি সহজ প্রক্রিয়া অনুসরণ করি।",
+      "process.s1.title": "আইডিয়া",
+      "process.s1.desc": "আপনার লক্ষ্য ও চাহিদা বোঝা।",
+      "process.s2.title": "ডিজাইন",
+      "process.s2.desc": "স্ট্রাকচার, UI ও ইউজার এক্সপেরিয়েন্স পরিকল্পনা।",
+      "process.s3.title": "ডেভেলপমেন্ট",
+      "process.s3.desc": "আধুনিক ওয়েব প্রযুক্তি দিয়ে সমাধান নির্মাণ।",
+      "process.s4.title": "টেস্টিং",
+      "process.s4.desc": "পারফরম্যান্স, রেসপন্সিভনেস ও বাগ পরীক্ষা।",
+      "process.s5.title": "ডেলিভারি",
+      "process.s5.desc": "চূড়ান্ত প্রোডাক্ট লঞ্চ ও সাপোর্ট প্রদান।",
+
+      "contact.pill": "যোগাযোগ — আপনার প্রজেক্ট নিয়ে কথা বলি",
+      "contact.title": "চলুন যুক্ত হই",
+      "contact.sub": "প্রশ্ন আছে বা প্রজেক্ট নিয়ে আলোচনা করতে চান? নিচের চ্যানেলগুলোর মাধ্যমে যোগাযোগ করুন।",
+      "contact.info.title": "আপনার প্রজেক্ট নিয়ে কথা বলি।",
+      "contact.info.desc": "কথোপকথন শুরু করতে আপনার পছন্দের মাধ্যম বেছে নিন।",
+      "contact.email": "ইমেইল",
+      "contact.whatsapp": "হোয়াটসঅ্যাপ",
+      "contact.whatsapp.value": "কথোপকথন শুরু করুন",
+
+      "form.title": "প্রজেক্ট ইনকুইরি",
+      "form.sub": "ফর্ম পূরণ করুন, যত দ্রুত সম্ভব উত্তর দেওয়ার চেষ্টা করব।",
+      "form.name": "পুরো নাম",
+      "form.email": "ইমেইল ঠিকানা",
+      "form.phone": "ফোন / হোয়াটসঅ্যাপ (ঐচ্ছিক)",
+      "form.service": "প্রয়োজনীয় সার্ভিস",
+      "form.service.choose": "সার্ভিস বেছে নিন",
+      "form.message": "প্রজেক্টের বিবরণ",
+      "form.submit": "মেসেজ পাঠান",
+      "form.note": "সাবমিট করার মাধ্যমে আপনি আমাদের শর্তাবলী ও প্রাইভেসি পলিসিতে সম্মত হচ্ছেন।",
+
+      "footer.tag1": "আমরা ডিজিটাল অভিজ্ঞতা তৈরি করি।",
+      "footer.tag2": "আইডিয়াকে শক্তিশালী ডিজিটাল সমাধানে রূপান্তর।",
+      "footer.quick": "কুইক লিংক",
+      "footer.services": "সার্ভিস",
+      "footer.contact": "যোগাযোগ",
+      "footer.copy": "© ২০২৬ Nym Tech। সর্বস্বত্ব সংরক্ষিত।",
+      "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
+    },
+    en: {
+      "splash.tagline": "Building Digital Experiences...",
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.services": "Services",
+      "nav.portfolio": "Portfolio",
+      "nav.process": "Process",
+      "nav.contact": "Contact",
+      "nav.cta": "Let's Talk",
+
+      "hero.tag": "Digital Agency",
+      "hero.title1": "We Transform",
+      "hero.title2": "Your Ideas",
+      "hero.title3": "into Reality",
+      "hero.im": "I'm N4YEEM —",
+      "hero.desc": "Have an idea? Let's turn it into reality with clean, fast, and modern digital solutions.",
+      "hero.cta1": "Contact Me",
+      "hero.cta2": "View Portfolio",
+
+      "about.pill": "About NYM TECH",
+      "about.title1": "Bringing ideas to",
+      "about.title2": "reality.",
+      "about.subtitle": "We create modern digital solutions that help ideas grow into meaningful experiences.",
+      "about.desc": "From custom tools to Progressive Web Apps and management systems, we turn your requirements into practical, reliable, and user-friendly digital products.",
+      "about.f1.title": "Modern Development",
+      "about.f1.desc": "Modern web technologies and practical solutions.",
+      "about.f2.title": "Responsive Design",
+      "about.f2.desc": "Experiences for mobile, tablet and desktop.",
+      "about.f3.title": "Performance Focus",
+      "about.f3.desc": "Lightweight and efficient applications.",
+      "about.f4.title": "Creative Thinking",
+      "about.f4.desc": "Turning ideas into useful digital products.",
+      "about.mission.title": "🎯 Our Mission",
+      "about.mission.desc": "Making modern technology accessible through creative and practical digital solutions.",
+      "about.vision.title": "👁️ Our Vision",
+      "about.vision.desc": "Building useful digital experiences that make everyday tasks easier.",
+
+      "services.pill": "Our Services",
+      "services.title": "Strategy. Design. Build. Scale.",
+      "services.sub": "Practical digital solutions built for modern needs.",
+      "services.s1.title": "Business Website",
+      "services.s1.desc": "Modern websites that build your brand identity and strengthen your online presence.",
+      "services.s2.title": "E-commerce Website",
+      "services.s2.desc": "Online stores with product displays, categories and convenient ordering features.",
+      "services.s3.title": "Education Website",
+      "services.s3.desc": "Digital platforms for schools, coaching centres and educational institutions.",
+      "services.s4.title": "Management System",
+      "services.s4.desc": "Web-based systems to organize business data, records and daily operations.",
+      "services.s5.title": "Custom Web App",
+      "services.s5.desc": "Tailored web applications built around your specific requirements.",
+      "services.s6.title": "Website Maintenance",
+      "services.s6.desc": "Website updates, bug fixes, improvements and technical assistance.",
+      "services.cta.title": "Have a Project in Mind?",
+      "services.cta.desc": "Let's discuss your idea and build something meaningful together.",
+      "services.cta.btn": "Start a Project",
+
+      "portfolio.pill": "Our Recent Projects",
+      "portfolio.title": "Ideas Into Reality.",
+      "portfolio.sub": "Explore some of the digital projects we've built with creativity and modern technology.",
+      "portfolio.p1.title": "Moniria Enterprise",
+      "portfolio.p1.desc": "A business management application featuring record management and real-time synchronization across multiple devices.",
+      "portfolio.p2.title": "Global Translator Pro MAX",
+      "portfolio.p2.desc": "A multilingual translation project focused on accessible language tools and a simple user experience.",
+      "portfolio.p3.title": "SchoolHub",
+      "portfolio.p3.desc": "An educational web platform designed to organize school-related information and provide a user-friendly experience.",
+      "portfolio.live": "Live Demo",
+
+      "process.pill": "How We Work",
+      "process.title": "From Idea to Launch.",
+      "process.sub": "We follow a simple process to turn your ideas into practical digital solutions.",
+      "process.s1.title": "Idea",
+      "process.s1.desc": "Understanding your goals and requirements.",
+      "process.s2.title": "Design",
+      "process.s2.desc": "Planning the structure, UI and user experience.",
+      "process.s3.title": "Development",
+      "process.s3.desc": "Building the solution with modern web technologies.",
+      "process.s4.title": "Testing",
+      "process.s4.desc": "Checking performance, responsiveness and fixing bugs.",
+      "process.s5.title": "Delivery",
+      "process.s5.desc": "Launching the final product and providing support.",
+
+      "contact.pill": "Contact — Let's Talk About Your Project",
+      "contact.title": "Let's Connect",
+      "contact.sub": "Have questions or want to discuss a project? Reach out through the channels below.",
+      "contact.info.title": "Let's Talk About Your Project.",
+      "contact.info.desc": "Choose your preferred channel to start a conversation.",
+      "contact.email": "Email",
+      "contact.whatsapp": "WhatsApp",
+      "contact.whatsapp.value": "Start a conversation",
+
+      "form.title": "Project Inquiry",
+      "form.sub": "Fill out the form and we'll get back to you as soon as possible.",
+      "form.name": "Full Name",
+      "form.email": "Email Address",
+      "form.phone": "Phone / WhatsApp (optional)",
+      "form.service": "Service Needed",
+      "form.service.choose": "Choose a service",
+      "form.message": "Project Details",
+      "form.submit": "Send Message",
+      "form.note": "By submitting, you agree to our Terms of Use & Privacy Policy.",
+
+      "footer.tag1": "We Build Digital Experiences.",
+      "footer.tag2": "Turning Ideas Into Powerful Digital Solutions.",
+      "footer.quick": "Quick Links",
+      "footer.services": "Services",
+      "footer.contact": "Contact",
+      "footer.copy": "© 2026 Nym Tech. All Rights Reserved.",
+      "footer.credit": "Designed & Developed with Passion."
+    }
+  };
+
+  let currentLang = (localStorage.getItem("nym_lang") || "bn");
+  if (!translations[currentLang]) currentLang = "bn";
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    try { localStorage.setItem("nym_lang", lang); } catch (e) {}
+    document.documentElement.setAttribute("lang", lang);
+
+    const dict = translations[lang] || translations.bn;
+    $$("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    // Update toggle button text
+    const langToggle = $("langToggle");
+    if (langToggle) langToggle.textContent = lang === "bn" ? "EN" : "BN";
+
+    // Update typing words
+    typingWords = lang === "bn"
+      ? ["ওয়েব ডেভেলপার", "PWA বিল্ডার", "জাভাস্ক্রিপ্ট ডেভেলপার", "ফায়ারবেস ডেভেলপার"]
+      : ["Web Developer", "PWA Builder", "JavaScript Developer", "Firebase Developer"];
+    resetTyping();
+  }
+
+  const langToggle = $("langToggle");
+  const mobileLangToggle = $("mobileLangToggle");
+  langToggle?.addEventListener("click", () => applyLanguage(currentLang === "bn" ? "en" : "bn"));
+  mobileLangToggle?.addEventListener("click", () => applyLanguage(currentLang === "bn" ? "en" : "bn"));
+
+  // =========================================================
+  //  3. MOBILE FULL-SCREEN MENU
+  // =========================================================
+  const mobileMenu = $("mobileMenu");
+  const menuToggle = $("menuToggle");
+  const menuClose = $("menuClose");
+
+  function openMenu() {
+    mobileMenu.classList.add("open");
+    mobileMenu.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove("open");
+    mobileMenu.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  menuToggle?.addEventListener("click", openMenu);
+  menuClose?.addEventListener("click", closeMenu);
+  $$(".mobile-menu-links a, .mobile-menu-footer a").forEach(a => {
+    a.addEventListener("click", () => setTimeout(closeMenu, 150));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileMenu.classList.contains("open")) closeMenu();
+  });
+
+  // =========================================================
+  //  4. TYPING EFFECT
+  // =========================================================
+  const typedEl = $("typedText");
+  let typingWords = currentLang === "bn"
+    ? ["ওয়েব ডেভেলপার", "PWA বিল্ডার", "জাভাস্ক্রিপ্ট ডেভেলপার", "ফায়ারবেস ডেভেলপার"]
+    : ["Web Developer", "PWA Builder", "JavaScript Developer", "Firebase Developer"];
+  let typingIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  let typingTimer = null;
+
+  function typeLoop() {
+    if (!typedEl) return;
+    const word = typingWords[typingIndex % typingWords.length];
+
+    if (!isDeleting) {
+      charIndex++;
+      typedEl.textContent = word.slice(0, charIndex);
+      if (charIndex >= word.length) {
+        isDeleting = true;
+        typingTimer = setTimeout(typeLoop, 1800);
+        return;
+      }
+      typingTimer = setTimeout(typeLoop, 75);
+    } else {
+      charIndex--;
+      typedEl.textContent = word.slice(0, charIndex);
+      if (charIndex <= 0) {
+        isDeleting = false;
+        typingIndex++;
+        typingTimer = setTimeout(typeLoop, 300);
+        return;
+      }
+      typingTimer = setTimeout(typeLoop, 40);
+    }
+  }
+  function resetTyping() {
+    clearTimeout(typingTimer);
+    charIndex = 0;
+    isDeleting = false;
+    if (typedEl) typedEl.textContent = "";
+    typingTimer = setTimeout(typeLoop, 500);
+  }
+
+  // =========================================================
+  //  5. SPLASH SCREEN (Session-based, max 1.5s)
+  // =========================================================
+  const splashScreen = $("splashScreen");
+  function closeSplash() {
+    if (!splashScreen || splashScreen.classList.contains("splash-hide")) return;
+    splashScreen.classList.add("splash-hide");
+    document.documentElement.classList.remove("splash-active");
+    document.body.style.overflow = "";
+    setTimeout(() => splashScreen.remove(), 500);
+  }
+
+  (function initSplash() {
+    let alreadyShown = false;
+    try { alreadyShown = sessionStorage.getItem("nym_splash_shown") === "1"; } catch (e) {}
+
+    if (alreadyShown || !splashScreen) {
+      if (splashScreen) splashScreen.remove();
+      return;
+    }
+
+    document.documentElement.classList.add("splash-active");
+    document.body.style.overflow = "hidden";
+
+    const start = Date.now();
+    const minDuration = 1100; // ১.১ সেকেন্ড
+    const maxDuration = 1600; // ১.৬ সেকেন্ড
+
+    function finish() {
+      const elapsed = Date.now() - start;
+      const remaining = Math.max(0, minDuration - elapsed);
+      setTimeout(() => {
+        closeSplash();
+        try { sessionStorage.setItem("nym_splash_shown", "1"); } catch (e) {}
+      }, remaining);
+    }
+
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
+
+    // Fallback max time
+    setTimeout(() => {
+      closeSplash();
+      try { sessionStorage.setItem("nym_splash_shown", "1"); } catch (e) {}
+    }, maxDuration + 200);
+  })();
+
+  // =========================================================
+  //  6. HERO PARTICLES
+  // =========================================================
+  function initHeroParticles() {
+    const container = $("heroParticles");
+    if (!container) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const count = window.innerWidth < 640 ? 16 : 28;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      const size = (Math.random() * 4 + 1.5).toFixed(1);
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+      p.style.bottom = `${(Math.random() * 30).toFixed(1)}%`;
+      const duration = (Math.random() * 6 + 5).toFixed(1);
+      const delay = (Math.random() * -10).toFixed(1);
+      p.style.animationDuration = `${duration}s`;
+      p.style.animationDelay = `${delay}s`;
+      const colors = ["#00E5FF", "#6366F1", "#A78BFA"];
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      p.style.background = c;
+      p.style.boxShadow = `0 0 ${Number(size) * 2.5}px ${c}`;
+      container.appendChild(p);
+    }
+  }
+
+  // =========================================================
+  //  7. SCROLL REVEAL + SCROLL-TO-TOP
+  // =========================================================
+  const scrollTopBtn = $("scrollTop");
+  window.addEventListener("scroll", () => {
+    if (!scrollTopBtn) return;
+    if (window.scrollY > 400) scrollTopBtn.classList.add("show");
+    else scrollTopBtn.classList.remove("show");
+  }, { passive: true });
+  scrollTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function initScrollReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(el => el.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  }
+
+  // =========================================================
+  //  8. WHATSAPP CHANNEL LINKS
+  // =========================================================
+  const defaultWaMsg = "আসসালামু আলাইকুম! আমি NYM TECH-এর সার্ভিস সম্পর্কে জানতে চাই।";
+  const waChannelUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultWaMsg)}`;
+  const whatsappChannel = $("whatsappChannel");
+  const whatsappFooter = $("whatsappFooter");
+  [whatsappChannel, whatsappFooter].forEach(a => {
+    if (!a) return;
+    a.href = waChannelUrl;
+  });
+
+  // =========================================================
+  //  9. FIREBASE INIT + FIRESTORE INQUIRY
+  // =========================================================
+  let db = null;
+  let firebaseReady = false;
+
+  // Firestore collection name
+  const INQUIRIES_COLLECTION = "inquiries";
+
+  async function initFirebase() {
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      const { getFirestore } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+
+      if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("YOUR_")) {
+        console.warn("Firebase config is not set. The inquiry form will open WhatsApp only.");
+        return;
+      }
+
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      firebaseReady = true;
+    } catch (err) {
+      console.warn("Firebase init failed:", err);
+    }
+  }
+
+  async function saveInquiryToFirestore(data) {
+    if (!firebaseReady || !db) throw new Error("Firebase not ready");
+    const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const ref = collection(db, INQUIRIES_COLLECTION);
+    await addDoc(ref, {
+      name: data.name,
+      email: data.email,
+      phone: data.phone || "",
+      service: data.service,
+      message: data.message,
+      status: "new",
+      source: "portfolio-website",
+      createdAt: serverTimestamp()
+    });
+  }
+
+  // =========================================================
+  //  10. INQUIRY FORM LOGIC
+  // =========================================================
+  const inquiryForm = $("inquiryForm");
+  const submitBtn = $("submitBtn");
+  const formLoadedAt = $("formLoadedAt");
+
+  if (formLoadedAt) formLoadedAt.value = Date.now().toString();
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function buildWaMessage(d) {
+    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
+  }
+
+  inquiryForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Honeypot check
+    const honeypot = $("website");
+    if (honeypot && honeypot.value.trim() !== "") {
+      return;
+    }
+
+    // Time check (form must be open at least 2.5s)
+    const loadedAt = Number(formLoadedAt?.value || 0);
+    if (loadedAt && Date.now() - loadedAt < 2500) {
+      toast(currentLang === "bn" ? "⚠️ অনুগ্রহ করে একটু অপেক্ষা করে জমা দিন।" : "⚠️ Please wait a moment before submitting.");
+      return;
+    }
+
+    const name = ($("name")?.value || "").trim();
+    const email = ($("email")?.value || "").trim();
+    const phone = ($("phone")?.value || "").trim();
+    const service = ($("service")?.value || "").trim();
+    const message = ($("message")?.value || "").trim();
+
+    // Validation
+    if (name.length < 2) {
+      return toast(currentLang === "bn" ? "নাম কমপক্ষে ২ অক্ষরের হতে হবে।" : "Name must be at least 2 characters.");
+    }
+    if (!isValidEmail(email)) {
+      return toast(currentLang === "bn" ? "সঠিক ইমেইল দিন।" : "Please enter a valid email.");
+    }
+    if (!service) {
+      return toast(currentLang === "bn" ? "একটি সার্ভিস নির্বাচন করুন।" : "Please choose a service.");
+    }
+    if (message.length < 10) {
+      return toast(currentLang === "bn" ? "বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে।" : "Message must be at least 10 characters.");
+    }
+
+    const payload = { name, email, phone, service, message };
+
+    // Button loading state
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.oldText = submitBtn.textContent;
+      submitBtn.textContent = currentLang === "bn" ? "পাঠানো হচ্ছে..." : "Sending...";
+    }
+
+    let saved = false;
+
+    try {
+      await saveInquiryToFirestore(payload);
+      saved = true;
+    } catch (err) {
+      console.warn("Firestore save failed:", err);
+    }
+
+    // Success toast
+    if (saved) {
+      toast(currentLang === "bn" ? "✅ আপনার ইনকুইরি পাঠানো হয়েছে!" : "✅ Your inquiry has been sent!");
+    } else {
+      toast(currentLang === "bn" ? "⚠️ ডেটাবেসে সেভ হয়নি — WhatsApp-এ মেসেজ নিয়ে যাচ্ছি।" : "⚠️ Could not save to database — continuing with WhatsApp.");
+    }
+
+    // Reset form
+    inquiryForm.reset();
+    if (formLoadedAt) formLoadedAt.value = Date.now().toString();
+
+    // Restore button
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitBtn.dataset.oldText || (currentLang === "bn" ? "মেসেজ পাঠান" : "Send Message");
+    }
+
+    // Open WhatsApp with prefilled message
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWaMessage(payload))}`;
+    setTimeout(() => window.open(waUrl, "_blank"), 700);
+  });
+
+  // =========================================================
+  //  11. SERVICE WORKER (PWA)
+  // =========================================================
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+  }
+
+  // =========================================================
+  //  12. INIT EVERYTHING
+  // =========================================================
+  (function initApp() {
+    applyLanguage(currentLang);
+    initHeroParticles();
+    initScrollReveal();
+    initFirebase();
+    resetTyping();
+
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  })();
+
+  // Handle same-page hash navigation for smooth scroll
+  $$('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        closeMenu();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+</script>
+</body>
+</html>

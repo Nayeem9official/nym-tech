@@ -1,1 +1,365 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6366F1">
+<title>404 — Page Not Found | NYM TECH</title>
+<meta name="description" content="The page you are looking for could not be found on NYM TECH.">
+<meta name="robots" content="noindex">
 
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --font-en: 'Inter', system-ui, sans-serif;
+    --font-bn: 'Hind Siliguri', 'Inter', sans-serif;
+    --bg: #050508;
+    --text: #F8FAFC;
+    --text-2: #94A3B8;
+    --primary: #6366F1;
+    --primary-2: #8B5CF6;
+    --cyan: #00E5FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-bn);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  html[lang="en"] body { font-family: var(--font-en); }
+
+  /* Background glow */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-glow::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.55) 0%, rgba(99, 102, 241, 0.2) 40%, transparent 70%);
+    filter: blur(40px);
+    animation: glowPulse 6s ease-in-out infinite;
+  }
+  .bg-glow::after {
+    content: "";
+    position: absolute;
+    bottom: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.15), transparent 70%);
+    filter: blur(60px);
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  }
+
+  /* Main container */
+  .wrap {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 620px;
+    width: 100%;
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 404 giant text */
+  .code-404 {
+    font-family: var(--font-en);
+    font-size: clamp(96px, 22vw, 190px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -4px;
+    background: linear-gradient(180deg, #7C6CFF 0%, #5B21B6 55%, #3B1A8F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 28px rgba(124, 58, 237, 0.65));
+    position: relative;
+    user-select: none;
+  }
+  .code-404::after {
+    content: "404";
+    position: absolute;
+    inset: 0;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px rgba(0, 229, 255, 0.25);
+    filter: blur(1px);
+    transform: translateY(4px);
+    z-index: -1;
+  }
+
+  .title {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -0.3px;
+  }
+  .sub {
+    font-size: clamp(14px, 2.2vw, 17px);
+    font-weight: 600;
+    color: var(--text);
+    opacity: 0.88;
+    margin-top: 16px;
+  }
+  .desc {
+    font-size: clamp(12.5px, 2vw, 14px);
+    color: var(--text-2);
+    margin-top: 10px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    color: #fff;
+    border: 1px solid rgba(139, 92, 246, 0.6);
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(99, 102, 241, 0.65);
+  }
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .btn-outline:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-2px);
+  }
+
+  /* Brand */
+  .brand-line {
+    margin-top: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.75;
+  }
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #00E5FF, #7C3AED);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+  }
+  .brand-name {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #CBD5E1;
+  }
+
+  /* Floating particles */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-280px) scale(0.2); opacity: 0; }
+  }
+
+  /* Language toggle */
+  .lang-switch {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #E2E8F0;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: var(--font-en);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .lang-switch:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+  @media (max-width: 420px) {
+    .btn { padding: 12px 18px; font-size: 13px; }
+    .btn-row { gap: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<button class="lang-switch" id="langSwitch" type="button">EN</button>
+
+<main class="wrap" role="main">
+  <div class="code-404" aria-hidden="true">404</div>
+  <h1 class="title" data-i18n="title">পেজটি পাওয়া যায়নি</h1>
+  <p class="sub" data-i18n="sub">উফ! আপনি সঠিক পথ থেকে একটু সরে গেছেন।</p>
+  <p class="desc" data-i18n="desc">আপনি যে পেজটি খুঁজছেন সেটি হয়তো সরিয়ে ফেলা হয়েছে অথবা কখনোই ছিল না। চিন্তার কিছু নেই — সবাই কখনো কখনো হারিয়ে যায়।</p>
+
+  <div class="btn-row">
+    <a href="./" class="btn btn-primary" data-i18n="home">← হোমপেজে ফিরে যান</a>
+    <a href="mailto:nymtech.official@gmail.com" class="btn btn-outline" data-i18n="support">✉ ইমেইল সাপোর্ট</a>
+  </div>
+
+  <div class="brand-line">
+    <div class="brand-logo">N</div>
+    <span class="brand-name">NYM TECH</span>
+  </div>
+</main>
+
+<script>
+  // ---------- Floating particles ----------
+  (function particles() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#00E5FF", "#6366F1", "#A78BFA"];
+    const count = 22;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      const size = (Math.random() * 3.5 + 1.5).toFixed(1);
+      p.style.width = size + "px";
+      p.style.height = size + "px";
+      p.style.left = (Math.random() * 100).toFixed(1) + "%";
+      p.style.bottom = (Math.random() * 20).toFixed(1) + "%";
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      p.style.background = c;
+      p.style.boxShadow = `0 0 ${Number(size) * 2.4}px ${c}`;
+      p.style.animationDuration = (Math.random() * 6 + 6).toFixed(1) + "s";
+      p.style.animationDelay = (Math.random() * -10).toFixed(1) + "s";
+      document.body.appendChild(p);
+    }
+  })();
+
+  // ---------- Language switch ----------
+  const I18N = {
+    bn: {
+      title: "পেজটি পাওয়া যায়নি",
+      sub: "উফ! আপনি সঠিক পথ থেকে একটু সরে গেছেন।",
+      desc: "আপনি যে পেজটি খুঁজছেন সেটি হয়তো সরিয়ে ফেলা হয়েছে অথবা কখনোই ছিল না। চিন্তার কিছু নেই — সবাই কখনো কখনো হারিয়ে যায়।",
+      home: "← হোমপেজে ফিরে যান",
+      support: "✉ ইমেইল সাপোর্ট",
+      switchLabel: "EN"
+    },
+    en: {
+      title: "Page Not Found",
+      sub: "Oops! You've wandered off the map.",
+      desc: "The page you're looking for either took a permanent vacation or never existed in the first place. Don't worry — even the best explorers get lost sometimes.",
+      home: "← Return to Homepage",
+      support: "✉ Email Support",
+      switchLabel: "BN"
+    }
+  };
+
+  let lang = "bn";
+  try { lang = localStorage.getItem("nym_lang") || "bn"; } catch (e) {}
+  if (!I18N[lang]) lang = "bn";
+
+  function applyLang(l) {
+    lang = l;
+    try { localStorage.setItem("nym_lang", l); } catch (e) {}
+    document.documentElement.setAttribute("lang", l);
+    const dict = I18N[l];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    const sw = document.getElementById("langSwitch");
+    if (sw) sw.textContent = dict.switchLabel;
+  }
+
+  document.getElementById("langSwitch").addEventListener("click", () => {
+    applyLang(lang === "bn" ? "en" : "bn");
+  });
+
+  applyLang(lang);
+
+  // ---------- Subtle parallax on the 404 ----------
+  const codeEl = document.querySelector(".code-404");
+  if (codeEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 8;
+      const y = (e.clientY / window.innerHeight - 0.5) * 8;
+      codeEl.style.transform = `translate(${x}px, ${y}px)`;
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
