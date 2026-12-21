@@ -1,0 +1,730 @@
+  // =========================================================
+  //  NYM TECH — Main Script (Vanilla JS + Firebase)
+  // =========================================================
+
+  // ---------- Firebase Config (আপনার আসল config) ----------
+  const firebaseConfig = {
+    apiKey: "AIzaSyCr0d7y5xtWxTWR6Yabl9uce8N-X6e_AO4",
+    authDomain: "nymtech-portfolio.firebaseapp.com",
+    projectId: "nymtech-portfolio",
+    storageBucket: "nymtech-portfolio.firebasestorage.app",
+    messagingSenderId: "143783262842",
+    appId: "1:143783262842:web:eaa5ada6a0ea348f6fd9c3"
+  };
+
+  // ---------- WhatsApp Number ----------
+  // দেশের কোডসহ নম্বর (ওয়েবসাইটে সরাসরি দেখাবে না)
+  const WHATSAPP_NUMBER = "8801806240910";
+
+  // ---------- DOM Helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const $$ = (sel, root = document) => root.querySelectorAll(sel);
+
+  const toastEl = $("toast");
+  function toast(msg, duration = 2800) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._timer);
+    toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), duration);
+  }
+
+  // =========================================================
+  //  1. THEME TOGGLE (Light / Dark)
+  // =========================================================
+  const themeToggle = $("themeToggle");
+  const mobileThemeToggle = $("mobileThemeToggle");
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#050814" : "#F8FAFC");
+    try { localStorage.setItem("nym_theme", theme); } catch (e) {}
+    if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (mobileThemeToggle) mobileThemeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(current === "dark" ? "light" : "dark");
+  }
+
+  themeToggle?.addEventListener("click", toggleTheme);
+  mobileThemeToggle?.addEventListener("click", toggleTheme);
+
+  // Initialize theme UI
+  (function initTheme() {
+    const t = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(t);
+  })();
+
+  // =========================================================
+  //  2. LANGUAGE SWITCHER (BN <-> EN)
+  // =========================================================
+  const translations = {
+    bn: {
+      "splash.tagline": "Building Digital Experiences...",
+      "nav.home": "হোম",
+      "nav.about": "আমাদের সম্পর্কে",
+      "nav.services": "সার্ভিস",
+      "nav.portfolio": "পোর্টফোলিও",
+      "nav.pricing": "প্যাকেজ",
+      "pricing.pill": "নমনীয় প্যাকেজ",
+      "pricing.title": "আপনার লক্ষ্যের জন্য সঠিক সমাধান।",
+      "pricing.sub": "প্রতিটি প্রজেক্ট আলাদা। একটি প্যাকেজ বেছে নিন, বিস্তারিত আলোচনা করে কাস্টম কোট নিন।",
+      "pricing.p1.kicker": "শুরু করার জন্য",
+      "pricing.p1.title": "স্টার্টার ওয়েবসাইট",
+      "pricing.p1.desc": "ব্যক্তিগত ব্র্যান্ড বা ছোট ব্যবসার জন্য পরিচ্ছন্ন অনলাইন উপস্থিতি।",
+      "pricing.p1.f1": "আধুনিক রেসপন্সিভ ডিজাইন",
+      "pricing.p1.f2": "প্রয়োজনীয় পেজ ও সেকশন",
+      "pricing.p1.f3": "যোগাযোগ ও সোশ্যাল লিংক",
+      "pricing.p1.f4": "বেসিক SEO সেটআপ",
+      "pricing.p2.kicker": "বর্ধনশীল ব্যবসার জন্য",
+      "pricing.p2.title": "বিজনেস ওয়েবসাইট",
+      "pricing.p2.desc": "সার্ভিস, প্রজেক্ট ও ব্র্যান্ড তুলে ধরার জন্য পরিপাটি ওয়েবসাইট।",
+      "pricing.p2.f1": "কাস্টম মাল্টি-সেকশন লেআউট",
+      "pricing.p2.f2": "পোর্টফোলিও বা পণ্য প্রদর্শন",
+      "pricing.p2.f3": "ইনকোয়ারি ও যোগাযোগ ব্যবস্থা",
+      "pricing.p2.f4": "পারফরম্যান্স ও SEO পর্যালোচনা",
+      "pricing.p3.kicker": "বিশেষ চাহিদার জন্য",
+      "pricing.p3.title": "ওয়েব অ্যাপ / সিস্টেম",
+      "pricing.p3.desc": "আপনার কাজের ধারা ও চাহিদা অনুযায়ী তৈরি কাস্টম অ্যাপ্লিকেশন।",
+      "pricing.p3.f1": "কাস্টম ফিচার ও ইন্টারফেস",
+      "pricing.p3.f2": "ডেটা ও কাজের ধারা পরিকল্পনা",
+      "pricing.p3.f3": "প্রয়োজনে ডেটাবেস ইন্টিগ্রেশন",
+      "pricing.p3.f4": "টেস্টিং ও হস্তান্তর",
+      "pricing.cta": "কোটেশন নিন",
+      "pricing.popular": "জনপ্রিয় পছন্দ",
+      "pricing.note": "আলোচনার পর চূড়ান্ত কাজের পরিধি, সময় ও মূল্য নিশ্চিত করা হবে।",
+      "nav.process": "কাজের ধাপ",
+      "nav.contact": "যোগাযোগ",
+      "nav.cta": "কথা বলি",
+
+      "hero.tag": "ডিজিটাল এজেন্সি",
+      "hero.title1": "আমরা রূপান্তর করি",
+      "hero.title2": "আপনার আইডিয়াকে",
+      "hero.title3": "বাস্তবতায়",
+      "hero.im": "আমি N4YEEM —",
+      "hero.desc": "কোনো আইডিয়া আছে? চলুন 그것কে বাস্তবায়ন করি — পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানের মাধ্যমে।",
+      "hero.cta1": "যোগাযোগ করুন",
+      "hero.cta2": "পোর্টফোলিও দেখুন",
+
+      "about.pill": "NYM TECH সম্পর্কে",
+      "about.title1": "আইডিয়াকে নিয়ে আসি",
+      "about.title2": "বাস্তবতায়।",
+      "about.subtitle": "আমরা আধুনিক ডিজিটাল সমাধান তৈরি করি যা আইডিয়াকে অর্থবহ অভিজ্ঞতায় রূপ দেয়।",
+      "about.desc": "কাস্টম টুল থেকে Progressive Web App ও ম্যানেজমেন্ট সিস্টেম—আপনার চাহিদা অনুযায়ী ব্যবহারযোগ্য ও নির্ভরযোগ্য ডিজিটাল প্রোডাক্ট তৈরি করি।",
+      "about.f1.title": "আধুনিক ডেভেলপমেন্ট",
+      "about.f1.desc": "আধুনিক ওয়েব প্রযুক্তি ও বাস্তবসম্মত সমাধান।",
+      "about.f2.title": "রেসপন্সিভ ডিজাইন",
+      "about.f2.desc": "মোবাইল, ট্যাবলেট ও ডেস্কটপের জন্য অভিজ্ঞতা।",
+      "about.f3.title": "পারফরম্যান্স ফোকাস",
+      "about.f3.desc": "হালকা ও কার্যকর অ্যাপ্লিকেশন।",
+      "about.f4.title": "ক্রিয়েটিভ চিন্তা",
+      "about.f4.desc": "আইডিয়াকে কাজের ডিজিটাল প্রোডাক্টে রূপান্তর।",
+      "about.mission.title": "🎯 আমাদের লক্ষ্য",
+      "about.mission.desc": "সৃজনশীল ও বাস্তবসম্মত ডিজিটাল সমাধানের মাধ্যমে আধুনিক প্রযুক্তিকে সবার জন্য সহজলভ্য করা।",
+      "about.vision.title": "👁️ আমাদের ভিশন",
+      "about.vision.desc": "এমন কাজের ডিজিটাল অভিজ্ঞতা তৈরি করা যা দৈনন্দিন কাজকে সহজ করে।",
+
+      "services.pill": "আমাদের সার্ভিস",
+      "services.title": "পরিকল্পনা। ডিজাইন। নির্মাণ। উন্নতি।",
+      "services.sub": "আধুনিক চাহিদার জন্য বাস্তবসম্মত ডিজিটাল সমাধান।",
+      "services.s1.title": "বিজনেস ওয়েবসাইট",
+      "services.s1.desc": "আধুনিক ওয়েবসাইট যা আপনার ব্র্যান্ড পরিচয় তৈরি করে ও অনলাইন উপস্থিতি শক্তিশালী করে।",
+      "services.s2.title": "ই-কমার্স ওয়েবসাইট",
+      "services.s2.desc": "প্রোডাক্ট ডিসপ্লে, ক্যাটাগরি ও সহজ অর্ডারিং সুবিধাসহ অনলাইন স্টোর।",
+      "services.s3.title": "এডুকেশন ওয়েবসাইট",
+      "services.s3.desc": "স্কুল, কোচিং সেন্টার ও শিক্ষা প্রতিষ্ঠানের জন্য ডিজিটাল প্ল্যাটফর্ম।",
+      "services.s4.title": "ম্যানেজমেন্ট সিস্টেম",
+      "services.s4.desc": "ব্যবসার ডেটা, রেকর্ড ও দৈনিক কাজ গোছানোর ওয়েব-ভিত্তিক সিস্টেম।",
+      "services.s5.title": "কাস্টম ওয়েব অ্যাপ",
+      "services.s5.desc": "আপনার নির্দিষ্ট চাহিদা অনুযায়ী তৈরি ওয়েব অ্যাপ্লিকেশন।",
+      "services.s6.title": "ওয়েবসাইট মেইনটেন্যান্স",
+      "services.s6.desc": "ওয়েবসাইট আপডেট, বাগ ফিক্স, উন্নতি ও প্রযুক্তিগত সহায়তা।",
+      "services.cta.title": "মনে কোনো প্রজেক্ট আছে?",
+      "services.cta.desc": "চলুন আপনার আইডিয়া নিয়ে কথা বলি এবং একসাথে অর্থবহ কিছু তৈরি করি।",
+      "services.cta.btn": "প্রজেক্ট শুরু করুন",
+
+      "portfolio.pill": "সাম্প্রতিক প্রজেক্ট",
+      "portfolio.title": "আইডিয়া থেকে বাস্তবতা।",
+      "portfolio.sub": "সৃজনশীলতা ও আধুনিক প্রযুক্তি দিয়ে তৈরি কিছু ডিজিটাল প্রজেক্ট দেখুন।",
+      "portfolio.p1.title": "Moniria Enterprise",
+      "portfolio.p1.desc": "একটি ব্যবসা ব্যবস্থাপনা অ্যাপ্লিকেশন—রেকর্ড ম্যানেজমেন্ট ও একাধিক ডিভাইসে রিয়েল-টাইম সিঙ্কসহ।",
+      "portfolio.p2.title": "Global Translator Pro MAX",
+      "portfolio.p2.desc": "বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।",
+      "portfolio.p3.title": "SchoolHub",
+      "portfolio.p3.desc": "স্কুল-সংশ্লিষ্ট তথ্য গোছানো ও ব্যবহারকারী-বান্ধব অভিজ্ঞতা দেওয়ার শিক্ষামূলক ওয়েব প্ল্যাটফর্ম।",
+      "portfolio.live": "লাইভ ডেমো",
+
+      "process.pill": "আমরা যেভাবে কাজ করি",
+      "process.title": "আইডিয়া থেকে লঞ্চ।",
+      "process.sub": "আপনার আইডিয়াকে বাস্তবসম্মত ডিজিটাল সমাধানে রূপ দিতে আমরা একটি সহজ প্রক্রিয়া অনুসরণ করি।",
+      "process.s1.title": "আইডিয়া",
+      "process.s1.desc": "আপনার লক্ষ্য ও চাহিদা বোঝা।",
+      "process.s2.title": "ডিজাইন",
+      "process.s2.desc": "স্ট্রাকচার, UI ও ইউজার এক্সপেরিয়েন্স পরিকল্পনা।",
+      "process.s3.title": "ডেভেলপমেন্ট",
+      "process.s3.desc": "আধুনিক ওয়েব প্রযুক্তি দিয়ে সমাধান নির্মাণ।",
+      "process.s4.title": "টেস্টিং",
+      "process.s4.desc": "পারফরম্যান্স, রেসপন্সিভনেস ও বাগ পরীক্ষা।",
+      "process.s5.title": "ডেলিভারি",
+      "process.s5.desc": "চূড়ান্ত প্রোডাক্ট লঞ্চ ও সাপোর্ট প্রদান।",
+
+      "contact.pill": "যোগাযোগ — আপনার প্রজেক্ট নিয়ে কথা বলি",
+      "contact.title": "চলুন যুক্ত হই",
+      "contact.sub": "প্রশ্ন আছে বা প্রজেক্ট নিয়ে আলোচনা করতে চান? নিচের চ্যানেলগুলোর মাধ্যমে যোগাযোগ করুন।",
+      "contact.info.title": "আপনার প্রজেক্ট নিয়ে কথা বলি।",
+      "contact.info.desc": "কথোপকথন শুরু করতে আপনার পছন্দের মাধ্যম বেছে নিন।",
+      "contact.email": "ইমেইল",
+      "contact.whatsapp": "হোয়াটসঅ্যাপ",
+      "contact.whatsapp.value": "কথোপকথন শুরু করুন",
+
+      "form.title": "প্রজেক্ট ইনকুইরি",
+      "form.sub": "ফর্ম পূরণ করুন, যত দ্রুত সম্ভব উত্তর দেওয়ার চেষ্টা করব।",
+      "form.name": "পুরো নাম",
+      "form.email": "ইমেইল ঠিকানা",
+      "form.phone": "ফোন / হোয়াটসঅ্যাপ (ঐচ্ছিক)",
+      "form.service": "প্রয়োজনীয় সার্ভিস",
+      "form.service.choose": "সার্ভিস বেছে নিন",
+      "form.message": "প্রজেক্টের বিবরণ",
+      "form.submit": "মেসেজ পাঠান",
+      "form.note": "সাবমিট করার মাধ্যমে আপনি আমাদের শর্তাবলী ও প্রাইভেসি পলিসিতে সম্মত হচ্ছেন।",
+
+      "footer.tag1": "আমরা ডিজিটাল অভিজ্ঞতা তৈরি করি।",
+      "footer.tag2": "আইডিয়াকে শক্তিশালী ডিজিটাল সমাধানে রূপান্তর।",
+      "footer.quick": "কুইক লিংক",
+      "footer.services": "সার্ভিস",
+      "footer.contact": "যোগাযোগ",
+      "footer.copy": "© ২০২৬ Nym Tech। সর্বস্বত্ব সংরক্ষিত।",
+      "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
+    },
+    en: {
+      "splash.tagline": "Building Digital Experiences...",
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.services": "Services",
+      "nav.portfolio": "Portfolio",
+      "nav.pricing": "Packages",
+      "pricing.pill": "Flexible Packages",
+      "pricing.title": "The Right Solution for Your Goals.",
+      "pricing.sub": "Every project is different. Choose a starting point and get a clear, custom quote.",
+      "pricing.p1.kicker": "FOR A STRONG START",
+      "pricing.p1.title": "Starter Website",
+      "pricing.p1.desc": "A clean online presence for a personal brand or small business.",
+      "pricing.p1.f1": "Responsive modern design",
+      "pricing.p1.f2": "Essential pages and sections",
+      "pricing.p1.f3": "Contact and social links",
+      "pricing.p1.f4": "Basic SEO setup",
+      "pricing.p2.kicker": "FOR GROWING BUSINESSES",
+      "pricing.p2.title": "Business Website",
+      "pricing.p2.desc": "A polished website to showcase your services, projects and brand.",
+      "pricing.p2.f1": "Custom multi-section layout",
+      "pricing.p2.f2": "Portfolio or product showcase",
+      "pricing.p2.f3": "Inquiry and contact flow",
+      "pricing.p2.f4": "Performance and SEO review",
+      "pricing.p3.kicker": "FOR CUSTOM REQUIREMENTS",
+      "pricing.p3.title": "Web App / System",
+      "pricing.p3.desc": "A tailored application built around your workflow and requirements.",
+      "pricing.p3.f1": "Custom features and interface",
+      "pricing.p3.f2": "Data and workflow planning",
+      "pricing.p3.f3": "Optional database integration",
+      "pricing.p3.f4": "Testing and handover",
+      "pricing.cta": "Request a Quote",
+      "pricing.popular": "POPULAR CHOICE",
+      "pricing.note": "Final scope, timeline and pricing are confirmed after discussing your project.",
+      "nav.process": "Process",
+      "nav.contact": "Contact",
+      "nav.cta": "Let's Talk",
+
+      "hero.tag": "Digital Agency",
+      "hero.title1": "We Transform",
+      "hero.title2": "Your Ideas",
+      "hero.title3": "into Reality",
+      "hero.im": "I'm N4YEEM —",
+      "hero.desc": "Have an idea? Let's turn it into reality with clean, fast, and modern digital solutions.",
+      "hero.cta1": "Contact Me",
+      "hero.cta2": "View Portfolio",
+
+      "about.pill": "About NYM TECH",
+      "about.title1": "Bringing ideas to",
+      "about.title2": "reality.",
+      "about.subtitle": "We create modern digital solutions that help ideas grow into meaningful experiences.",
+      "about.desc": "From custom tools to Progressive Web Apps and management systems, we turn your requirements into practical, reliable, and user-friendly digital products.",
+      "about.f1.title": "Modern Development",
+      "about.f1.desc": "Modern web technologies and practical solutions.",
+      "about.f2.title": "Responsive Design",
+      "about.f2.desc": "Experiences for mobile, tablet and desktop.",
+      "about.f3.title": "Performance Focus",
+      "about.f3.desc": "Lightweight and efficient applications.",
+      "about.f4.title": "Creative Thinking",
+      "about.f4.desc": "Turning ideas into useful digital products.",
+      "about.mission.title": "🎯 Our Mission",
+      "about.mission.desc": "Making modern technology accessible through creative and practical digital solutions.",
+      "about.vision.title": "👁️ Our Vision",
+      "about.vision.desc": "Building useful digital experiences that make everyday tasks easier.",
+
+      "services.pill": "Our Services",
+      "services.title": "Strategy. Design. Build. Scale.",
+      "services.sub": "Practical digital solutions built for modern needs.",
+      "services.s1.title": "Business Website",
+      "services.s1.desc": "Modern websites that build your brand identity and strengthen your online presence.",
+      "services.s2.title": "E-commerce Website",
+      "services.s2.desc": "Online stores with product displays, categories and convenient ordering features.",
+      "services.s3.title": "Education Website",
+      "services.s3.desc": "Digital platforms for schools, coaching centres and educational institutions.",
+      "services.s4.title": "Management System",
+      "services.s4.desc": "Web-based systems to organize business data, records and daily operations.",
+      "services.s5.title": "Custom Web App",
+      "services.s5.desc": "Tailored web applications built around your specific requirements.",
+      "services.s6.title": "Website Maintenance",
+      "services.s6.desc": "Website updates, bug fixes, improvements and technical assistance.",
+      "services.cta.title": "Have a Project in Mind?",
+      "services.cta.desc": "Let's discuss your idea and build something meaningful together.",
+      "services.cta.btn": "Start a Project",
+
+      "portfolio.pill": "Our Recent Projects",
+      "portfolio.title": "Ideas Into Reality.",
+      "portfolio.sub": "Explore some of the digital projects we've built with creativity and modern technology.",
+      "portfolio.p1.title": "Moniria Enterprise",
+      "portfolio.p1.desc": "A business management application featuring record management and real-time synchronization across multiple devices.",
+      "portfolio.p2.title": "Global Translator Pro MAX",
+      "portfolio.p2.desc": "A multilingual translation project focused on accessible language tools and a simple user experience.",
+      "portfolio.p3.title": "SchoolHub",
+      "portfolio.p3.desc": "An educational web platform designed to organize school-related information and provide a user-friendly experience.",
+      "portfolio.live": "Live Demo",
+
+      "process.pill": "How We Work",
+      "process.title": "From Idea to Launch.",
+      "process.sub": "We follow a simple process to turn your ideas into practical digital solutions.",
+      "process.s1.title": "Idea",
+      "process.s1.desc": "Understanding your goals and requirements.",
+      "process.s2.title": "Design",
+      "process.s2.desc": "Planning the structure, UI and user experience.",
+      "process.s3.title": "Development",
+      "process.s3.desc": "Building the solution with modern web technologies.",
+      "process.s4.title": "Testing",
+      "process.s4.desc": "Checking performance, responsiveness and fixing bugs.",
+      "process.s5.title": "Delivery",
+      "process.s5.desc": "Launching the final product and providing support.",
+
+      "contact.pill": "Contact — Let's Talk About Your Project",
+      "contact.title": "Let's Connect",
+      "contact.sub": "Have questions or want to discuss a project? Reach out through the channels below.",
+      "contact.info.title": "Let's Talk About Your Project.",
+      "contact.info.desc": "Choose your preferred channel to start a conversation.",
+      "contact.email": "Email",
+      "contact.whatsapp": "WhatsApp",
+      "contact.whatsapp.value": "Start a conversation",
+
+      "form.title": "Project Inquiry",
+      "form.sub": "Fill out the form and we'll get back to you as soon as possible.",
+      "form.name": "Full Name",
+      "form.email": "Email Address",
+      "form.phone": "Phone / WhatsApp (optional)",
+      "form.service": "Service Needed",
+      "form.service.choose": "Choose a service",
+      "form.message": "Project Details",
+      "form.submit": "Send Message",
+      "form.note": "By submitting, you agree to our Terms of Use & Privacy Policy.",
+
+      "footer.tag1": "We Build Digital Experiences.",
+      "footer.tag2": "Turning Ideas Into Powerful Digital Solutions.",
+      "footer.quick": "Quick Links",
+      "footer.services": "Services",
+      "footer.contact": "Contact",
+      "footer.copy": "© 2026 Nym Tech. All Rights Reserved.",
+      "footer.credit": "Designed & Developed with Passion."
+    }
+  };
+
+  let currentLang = (localStorage.getItem("nym_lang") || "bn");
+  if (!translations[currentLang]) currentLang = "bn";
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    try { localStorage.setItem("nym_lang", lang); } catch (e) {}
+    document.documentElement.setAttribute("lang", lang);
+
+    const dict = translations[lang] || translations.bn;
+    $$("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    // Update toggle button text
+    const langToggle = $("langToggle");
+    if (langToggle) langToggle.textContent = lang === "bn" ? "EN" : "BN";
+
+    // Update typing words
+    typingWords = lang === "bn"
+      ? ["ওয়েব ডেভেলপার", "PWA বিল্ডার", "জাভাস্ক্রিপ্ট ডেভেলপার", "ফায়ারবেস ডেভেলপার"]
+      : ["Web Developer", "PWA Builder", "JavaScript Developer", "Firebase Developer"];
+    resetTyping();
+  }
+
+  const langToggle = $("langToggle");
+  const mobileLangToggle = $("mobileLangToggle");
+  langToggle?.addEventListener("click", () => applyLanguage(currentLang === "bn" ? "en" : "bn"));
+  mobileLangToggle?.addEventListener("click", () => applyLanguage(currentLang === "bn" ? "en" : "bn"));
+
+  // =========================================================
+  //  3. MOBILE FULL-SCREEN MENU
+  // =========================================================
+  const mobileMenu = $("mobileMenu");
+  const menuToggle = $("menuToggle");
+  const menuClose = $("menuClose");
+
+  function openMenu() {
+    mobileMenu.classList.add("open");
+    mobileMenu.setAttribute("aria-hidden", "false");
+    menuToggle?.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove("open");
+    mobileMenu.setAttribute("aria-hidden", "true");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  menuToggle?.addEventListener("click", openMenu);
+  menuClose?.addEventListener("click", closeMenu);
+  $$(".mobile-menu-links a, .mobile-menu-footer a").forEach(a => {
+    a.addEventListener("click", () => setTimeout(closeMenu, 150));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileMenu.classList.contains("open")) closeMenu();
+  });
+
+  // =========================================================
+  //  4. TYPING EFFECT
+  // =========================================================
+  const typedEl = $("typedText");
+  let typingWords = currentLang === "bn"
+    ? ["ওয়েব ডেভেলপার", "PWA বিল্ডার", "জাভাস্ক্রিপ্ট ডেভেলপার", "ফায়ারবেস ডেভেলপার"]
+    : ["Web Developer", "PWA Builder", "JavaScript Developer", "Firebase Developer"];
+  let typingIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  let typingTimer = null;
+
+  function typeLoop() {
+    if (!typedEl) return;
+    const word = typingWords[typingIndex % typingWords.length];
+
+    if (!isDeleting) {
+      charIndex++;
+      typedEl.textContent = word.slice(0, charIndex);
+      if (charIndex >= word.length) {
+        isDeleting = true;
+        typingTimer = setTimeout(typeLoop, 1800);
+        return;
+      }
+      typingTimer = setTimeout(typeLoop, 75);
+    } else {
+      charIndex--;
+      typedEl.textContent = word.slice(0, charIndex);
+      if (charIndex <= 0) {
+        isDeleting = false;
+        typingIndex++;
+        typingTimer = setTimeout(typeLoop, 300);
+        return;
+      }
+      typingTimer = setTimeout(typeLoop, 40);
+    }
+  }
+  function resetTyping() {
+    clearTimeout(typingTimer);
+    charIndex = 0;
+    isDeleting = false;
+    if (typedEl) typedEl.textContent = "";
+    typingTimer = setTimeout(typeLoop, 500);
+  }
+
+  // =========================================================
+  //  5. SPLASH SCREEN (Session-based, max 1.5s)
+  // =========================================================
+  const splashScreen = $("splashScreen");
+  function closeSplash() {
+    if (!splashScreen || splashScreen.classList.contains("splash-hide")) return;
+    splashScreen.classList.add("splash-hide");
+    document.documentElement.classList.remove("splash-active");
+    document.body.style.overflow = "";
+    setTimeout(() => splashScreen.remove(), 500);
+  }
+
+  (function initSplash() {
+    let alreadyShown = false;
+    try { alreadyShown = sessionStorage.getItem("nym_splash_shown") === "1"; } catch (e) {}
+
+    if (alreadyShown || !splashScreen) {
+      if (splashScreen) splashScreen.remove();
+      return;
+    }
+
+    document.documentElement.classList.add("splash-active");
+    document.body.style.overflow = "hidden";
+
+    const start = Date.now();
+    const minDuration = 1100; // ১.১ সেকেন্ড
+    const maxDuration = 1600; // ১.৬ সেকেন্ড
+
+    function finish() {
+      const elapsed = Date.now() - start;
+      const remaining = Math.max(0, minDuration - elapsed);
+      setTimeout(() => {
+        closeSplash();
+        try { sessionStorage.setItem("nym_splash_shown", "1"); } catch (e) {}
+      }, remaining);
+    }
+
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
+
+    // Fallback max time
+    setTimeout(() => {
+      closeSplash();
+      try { sessionStorage.setItem("nym_splash_shown", "1"); } catch (e) {}
+    }, maxDuration + 200);
+  })();
+
+  // =========================================================
+  //  6. HERO PARTICLES
+  // =========================================================
+  function initHeroParticles() {
+    const container = $("heroParticles");
+    if (!container) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const count = window.innerWidth < 640 ? 16 : 28;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      const size = (Math.random() * 4 + 1.5).toFixed(1);
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+      p.style.bottom = `${(Math.random() * 30).toFixed(1)}%`;
+      const duration = (Math.random() * 6 + 5).toFixed(1);
+      const delay = (Math.random() * -10).toFixed(1);
+      p.style.animationDuration = `${duration}s`;
+      p.style.animationDelay = `${delay}s`;
+      const colors = ["#00E5FF", "#6366F1", "#A78BFA"];
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      p.style.background = c;
+      p.style.boxShadow = `0 0 ${Number(size) * 2.5}px ${c}`;
+      container.appendChild(p);
+    }
+  }
+
+  // =========================================================
+  //  7. SCROLL REVEAL + SCROLL-TO-TOP
+  // =========================================================
+  const scrollTopBtn = $("scrollTop");
+  window.addEventListener("scroll", () => {
+    if (!scrollTopBtn) return;
+    if (window.scrollY > 400) scrollTopBtn.classList.add("show");
+    else scrollTopBtn.classList.remove("show");
+  }, { passive: true });
+  scrollTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function initScrollReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(el => el.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  }
+
+  // =========================================================
+  //  8. WHATSAPP CHANNEL LINKS
+  // =========================================================
+  const defaultWaMsg = "আসসালামু আলাইকুম! আমি NYM TECH-এর সার্ভিস সম্পর্কে জানতে চাই।";
+  const waChannelUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultWaMsg)}`;
+  const whatsappChannel = $("whatsappChannel");
+  const whatsappFooter = $("whatsappFooter");
+  [whatsappChannel, whatsappFooter].forEach(a => {
+    if (!a) return;
+    a.href = waChannelUrl;
+  });
+
+  // =========================================================
+  //  9. FIREBASE INIT + FIRESTORE INQUIRY
+  // =========================================================
+  let db = null;
+  let firebaseReady = false;
+
+  // Firestore collection name
+  const INQUIRIES_COLLECTION = "inquiries";
+
+  async function initFirebase() {
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      const { getFirestore } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+
+      if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("YOUR_")) {
+        console.warn("Firebase config is not set. The inquiry form will open WhatsApp only.");
+        return;
+      }
+
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      firebaseReady = true;
+    } catch (err) {
+      console.warn("Firebase init failed:", err);
+    }
+  }
+
+  async function saveInquiryToFirestore(data) {
+    if (!firebaseReady || !db) throw new Error("Firebase not ready");
+    const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const ref = collection(db, INQUIRIES_COLLECTION);
+    await addDoc(ref, {
+      name: data.name,
+      email: data.email,
+      phone: data.phone || "",
+      service: data.service,
+      message: data.message,
+      status: "new",
+      source: "portfolio-website",
+      createdAt: serverTimestamp()
+    });
+  }
+
+  // =========================================================
+  //  10. INQUIRY FORM LOGIC
+  // =========================================================
+  const inquiryForm = $("inquiryForm");
+  const submitBtn = $("submitBtn");
+  const formLoadedAt = $("formLoadedAt");
+
+  if (formLoadedAt) formLoadedAt.value = Date.now().toString();
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function buildWaMessage(d) {
+    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
+  }
+
+  inquiryForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Honeypot check
+    const honeypot = $("website");
+    if (honeypot && honeypot.value.trim() !== "") {
+      return;
+    }
+
+    // Time check (form must be open at least 2.5s)
+    const loadedAt = Number(formLoadedAt?.value || 0);
+    if (loadedAt && Date.now() - loadedAt < 2500) {
+      toast(currentLang === "bn" ? "⚠️ অনুগ্রহ করে একটু অপেক্ষা করে জমা দিন।" : "⚠️ Please wait a moment before submitting.");
+      return;
+    }
+
+    const name = ($("name")?.value || "").trim();
+    const email = ($("email")?.value || "").trim();
+    const phone = ($("phone")?.value || "").trim();
+    const service = ($("service")?.value || "").trim();
+    const message = ($("message")?.value || "").trim();
+
+    // Validation
+    if (name.length < 2) {
+      return toast(currentLang === "bn" ? "নাম কমপক্ষে ২ অক্ষরের হতে হবে।" : "Name must be at least 2 characters.");
+    }
+    if (!isValidEmail(email)) {
+      return toast(currentLang === "bn" ? "সঠিক ইমেইল দিন।" : "Please enter a valid email.");
+    }
+    if (!service) {
+      return toast(currentLang === "bn" ? "একটি সার্ভিস নির্বাচন করুন।" : "Please choose a service.");
+    }
+    if (message.length < 10) {
+      return toast(currentLang === "bn" ? "বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে।" : "Message must be at least 10 characters.");
+    }
+
+    const payload = { name, email, phone, service, message };
+
+    // Button loading state
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.oldText = submitBtn.textContent;
+      submitBtn.textContent = currentLang === "bn" ? "পাঠানো হচ্ছে..." : "Sending...";
+    }
+
+    let saved = false;
+
+    try {
+      await saveInquiryToFirestore(payload);
+      saved = true;
+    } catch (err) {
+      console.warn("Firestore save failed:", err);
+    }
+
+    // Success toast
+    if (saved) {
+      toast(currentLang === "bn" ? "✅ ইনকোয়ারি ডেটাবেসে সেভ হয়েছে। WhatsApp-এও পাঠাতে পারেন।" : "✅ Inquiry saved to the database. You can also send it via WhatsApp.");
+    } else {
+      toast(currentLang === "bn" ? "⚠️ ডেটাবেসে সেভ হয়নি — WhatsApp-এ পাঠানোর জন্য খুলছি।" : "⚠️ Database save failed — opening WhatsApp to send your inquiry.");
+    }
+
+    // Reset form
+    inquiryForm.reset();
+    if (formLoadedAt) formLoadedAt.value = Date.now().toString();
+
+    // Restore button
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitBtn.dataset.oldText || (currentLang === "bn" ? "মেসেজ পাঠান" : "Send Message");
+    }
+
+    // Open WhatsApp with prefilled message
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWaMessage(payload))}`;
+    setTimeout(() => window.open(waUrl, "_blank"), 700);
+  });
+
+  // =========================================================
+  //  11. SERVICE WORKER (PWA)
+  // =========================================================
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+  }
+
+  // =========================================================
+  //  12. INIT EVERYTHING
+  // =========================================================
+  (function initApp() {
+    applyLanguage(currentLang);
+    initHeroParticles();
+    initScrollReveal();
+    if (inquiryForm) initFirebase();
+    resetTyping();
+
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  })();
+
+  // Handle same-page hash navigation for smooth scroll
+  $$('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        closeMenu();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
