@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /nym-tech/404.html
+
+Sitemap: https://nayeem9official.github.io/nym-tech/sitemap.xml
