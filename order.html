@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6366F1">
+
+<!-- SEO Meta Tags -->
+<title>অর্ডার করুন — NYM TECH</title>
+<meta name="description" content="NYM TECH-এর সার্ভিস বেছে নিয়ে নিজের প্রয়োজন অনুযায়ী অর্ডার তৈরি করুন।">
+<meta name="keywords" content="NYM TECH, web developer, web design, PWA, Firebase, Nayeem, Bangladesh web developer, custom web app">
+<meta name="author" content="NYM TECH">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="অর্ডার করুন — NYM TECH">
+<meta property="og:description" content="NYM TECH-এর সার্ভিস বেছে নিয়ে নিজের প্রয়োজন অনুযায়ী অর্ডার তৈরি করুন।">
+<meta property="og:image" content="./icons/og-cover.png">
+<meta property="og:url" content="https://nayeem9official.github.io/nym-tech/order.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- PWA & Icons -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./style.css">
+
+<script>
+  // Prevent theme flash: apply stored theme immediately
+  (function() {
+    try {
+      var t = localStorage.getItem('nym_theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    // Apply stored language
+    try {
+      var l = localStorage.getItem('nym_lang') || 'bn';
+      document.documentElement.setAttribute('lang', l);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- ============ SPLASH SCREEN ============ -->
+<div class="splash-screen" id="splashScreen" role="status" aria-label="Loading NYM TECH">
+  <div class="splash-ring">
+    <img src="./icons/logo.png" alt="NYM TECH" class="splash-logo" onerror="this.style.display='none'">
+  </div>
+  <div class="splash-name">NYM <span>TECH</span></div>
+  <div class="splash-tag" data-i18n="splash.tagline">Building Digital Experiences...</div>
+  <div class="splash-loader" aria-hidden="true"><span></span></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="NYM TECH Home">
+      <div class="brand-logo">N</div>
+      <span class="brand-name">NYM TECH</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="services.html" data-i18n="nav.services">Services</a>
+      <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Packages</a>
+      <a href="process.html" data-i18n="nav.process">Process</a>
+      <a class="active" aria-current="page" href="order.html" data-i18n="nav.order">অর্ডার</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">BN</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">🌙</button>
+      <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE FULL-SCREEN MENU ============ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-header">
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <span class="brand-name" style="color:#fff;">NYM TECH</span>
+    </div>
+    <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Close menu">✕</button>
+  </div>
+  <nav class="mobile-menu-links">
+    <a href="index.html"><span data-i18n="nav.home">Home</span> <span>›</span></a>
+    <a href="about.html"><span data-i18n="nav.about">About</span> <span>›</span></a>
+    <a href="services.html"><span data-i18n="nav.services">Services</span> <span>›</span></a>
+    <a href="portfolio.html"><span data-i18n="nav.portfolio">Portfolio</span> <span>›</span></a>
+    <a href="pricing.html"><span data-i18n="nav.pricing">Packages</span> <span>›</span></a>
+    <a href="process.html"><span data-i18n="nav.process">Process</span> <span>›</span></a>
+    <a class="active" aria-current="page" href="order.html"><span>অর্ডার করুন</span> <span>›</span></a>
+    <a href="contact.html"><span data-i18n="nav.contact">Contact</span> <span>›</span></a>
+  </nav>
+  <div class="mobile-menu-footer">
+    <div class="mobile-menu-toggle-row">
+      <button class="btn btn-outline" id="mobileLangToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌐 বাংলা/EN</button>
+      <button class="btn btn-outline" id="mobileThemeToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌙 Theme</button>
+    </div>
+    <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
+  </div>
+</div>
+
+<main class="order-page">
+  <section class="order-hero">
+    <div class="container">
+      <span class="section-pill">NYM TECH · PROJECT REQUEST</span>
+      <h1>আপনার আইডিয়া, <span>আমাদের ডিজিটাল সমাধান</span></h1>
+      <p>আপনার প্রয়োজনীয় সার্ভিস বেছে নিন। আমরা আপনার নির্বাচনের ভিত্তিতে প্রয়োজনীয় প্রশ্ন ও অপশন দেখাব।</p>
+      <div class="order-trust"><span>✓ সহজ নির্বাচন</span><span>✓ নিজের মতো কাস্টমাইজ</span><span>✓ WhatsApp-এ অর্ডার</span></div>
+    </div>
+  </section>
+
+  <section class="order-shell-section">
+    <div class="container order-layout">
+      <div class="order-main-card">
+        <div class="order-progress-head">
+          <div><small id="stepKicker">ধাপ ১ / ৪</small><h2 id="stepHeading">আপনার প্রয়োজনীয় সার্ভিস বেছে নিন</h2></div>
+          <strong id="stepPercent">২৫%</strong>
+        </div>
+        <div class="order-progress"><span id="progressFill"></span></div>
+
+        <form id="smartOrderForm" novalidate>
+          <section class="order-step active" data-step="1">
+            <p class="order-help">একাধিক সার্ভিসও নির্বাচন করতে পারবেন। যেগুলো নির্বাচন করবেন, শুধু সেগুলোর বিস্তারিত পরের ধাপে দেখানো হবে।</p>
+            <div class="service-choice-grid" id="serviceChoices">
+              <label class="service-choice"><input type="checkbox" name="service" value="business"><span class="choice-check">✓</span><span class="choice-icon">🌐</span><strong>Business Website</strong><small>ব্যবসা বা প্রতিষ্ঠানের পরিচিতিমূলক ওয়েবসাইট</small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="ecommerce"><span class="choice-check">✓</span><span class="choice-icon">🛒</span><strong>E-commerce Website</strong><small>অনলাইনে পণ্য প্রদর্শন ও অর্ডার গ্রহণ</small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="education"><span class="choice-check">✓</span><span class="choice-icon">🎓</span><strong>Education Website</strong><small>স্কুল, কোচিং ও শিক্ষা প্রতিষ্ঠানের ওয়েবসাইট</small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="management"><span class="choice-check">✓</span><span class="choice-icon">📊</span><strong>Management System</strong><small>দৈনন্দিন কাজ, হিসাব ও তথ্য ব্যবস্থাপনা</small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="custom"><span class="choice-check">✓</span><span class="choice-icon">⚙️</span><strong>Custom Web App</strong><small>আপনার নির্দিষ্ট কাজের জন্য কাস্টম ওয়েব অ্যাপ</small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="maintenance"><span class="choice-check">✓</span><span class="choice-icon">🛠️</span><strong>Website Maintenance</strong><small>বিদ্যমান ওয়েবসাইটের আপডেট ও রক্ষণাবেক্ষণ</small></label>
+            </div>
+            <p class="inline-error" id="serviceError" aria-live="polite"></p>
+          </section>
+
+          <section class="order-step" data-step="2">
+            <p class="order-help">প্রতিটি সার্ভিসের জন্য আলাদা প্যাকেজ ও ফিচার নির্বাচন করতে পারবেন। প্যাকেজ বেছে নিলে প্রস্তাবিত ফিচারগুলো নিজে থেকেই সিলেক্ট হবে।</p>
+            <div id="serviceDetails" class="service-details"></div>
+          </section>
+
+          <section class="order-step" data-step="3">
+            <p class="order-help">আপনার বাজেট ও সময় জানালে প্রজেক্টের উপযুক্ত পরিকল্পনা করতে সুবিধা হবে। সঠিক বাজেট না জানলেও সমস্যা নেই।</p>
+            <div class="form-row">
+              <div class="form-group"><label for="clientName">আপনার নাম <span class="req">*</span></label><input class="form-input" id="clientName" name="clientName" autocomplete="name" placeholder="আপনার নাম" required></div>
+              <div class="form-group"><label for="orgName">ব্যবসা / প্রতিষ্ঠানের নাম</label><input class="form-input" id="orgName" name="orgName" placeholder="প্রযোজ্য হলে লিখুন"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="clientPhone">WhatsApp নম্বর <span class="req">*</span></label><input class="form-input" id="clientPhone" name="clientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required></div>
+              <div class="form-group"><label for="clientEmail">ইমেইল (ঐচ্ছিক)</label><input class="form-input" id="clientEmail" name="clientEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="budget">আপনার আনুমানিক বাজেট</label><select class="form-input" id="budget" name="budget"><option value="নির্ধারণ করিনি">এখনো নির্ধারণ করিনি</option><option>৳ ৩,০০০ – ৫,০০০</option><option>৳ ৫,০০০ – ১০,০০০</option><option>৳ ১০,০০০ – ২০,০০০</option><option>৳ ২০,০০০ – ৫০,০০০</option><option>৳ ৫০,০০০+</option><option>আলোচনা সাপেক্ষে</option></select></div>
+              <div class="form-group"><label for="timeline">কখনের মধ্যে প্রয়োজন?</label><select class="form-input" id="timeline" name="timeline"><option>সময় নিয়ে করা যাবে</option><option>১–২ সপ্তাহের মধ্যে</option><option>৩–৪ সপ্তাহের মধ্যে</option><option>১–২ মাসের মধ্যে</option><option>জরুরি</option></select></div>
+            </div>
+            <div class="form-group"><label for="referenceUrl">পছন্দের ওয়েবসাইটের লিংক (ঐচ্ছিক)</label><input class="form-input" id="referenceUrl" name="referenceUrl" type="url" placeholder="https://example.com"></div>
+            <div class="form-group"><label for="extraNote">অতিরিক্ত কোনো নির্দেশনা (ঐচ্ছিক)</label><textarea class="form-input" id="extraNote" name="extraNote" rows="3" placeholder="বিশেষ কোনো প্রয়োজন থাকলে সংক্ষেপে লিখুন..."></textarea></div>
+            <p class="inline-error" id="contactError" aria-live="polite"></p>
+          </section>
+
+          <section class="order-step" data-step="4">
+            <p class="order-help">WhatsApp-এ পাঠানোর আগে আপনার অর্ডারের তথ্য ভালোভাবে দেখে নিন। কোনো পরিবর্তন করতে চাইলে আগের ধাপে ফিরে যেতে পারবেন।</p>
+            <div class="final-summary" id="finalSummary"></div>
+            <div class="whatsapp-note"><span>💬</span><p><strong>শেষ ধাপ:</strong> “WhatsApp-এ অর্ডার পাঠান” চাপলে আপনার তথ্যসহ WhatsApp খুলবে। সেখানে আপনাকে নিজে Send চাপতে হবে।</p></div>
+          </section>
+
+          <div class="order-actions">
+            <button type="button" class="btn btn-outline" id="backStep" disabled>← আগের ধাপ</button>
+            <button type="button" class="btn btn-primary" id="nextStep">পরবর্তী ধাপ <span>→</span></button>
+            <button type="submit" class="btn btn-primary" id="sendOrder" hidden>WhatsApp-এ অর্ডার পাঠান <span>↗</span></button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="order-side-card">
+        <div class="side-card-top"><span>✦</span><div><small>YOUR PROJECT</small><h3>অর্ডার সারাংশ</h3></div></div>
+        <div id="liveSummary" class="live-summary"><p class="summary-empty">সার্ভিস নির্বাচন করলে আপনার অর্ডারের সারাংশ এখানে দেখা যাবে।</p></div>
+        <div class="side-card-foot"><span>প্রাথমিক মূল্য</span><strong>আলোচনা সাপেক্ষে</strong><small>চূড়ান্ত মূল্য কাজের পরিধি বুঝে জানানো হবে।</small></div>
+        <a class="side-help" href="https://wa.me/8801806240910?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A7%8D%E0%A6%AE%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%AA%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%B6%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">পরামর্শ প্রয়োজন? WhatsApp-এ কথা বলুন ↗</a>
+      </aside>
+    </div>
+  </section>
+</main>
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">N</div>
+        <span class="brand-name">NYM TECH</span>
+      </a>
+      <p class="strong" data-i18n="footer.tag1">We Build Digital Experiences.</p>
+      <p data-i18n="footer.tag2">Turning Ideas Into Powerful Digital Solutions.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-i18n="footer.quick">Quick Links</h4>
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+        <li><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
+        <li><a href="pricing.html" data-i18n="nav.pricing">Packages</a></li>
+        <li><a href="process.html" data-i18n="nav.process">Process</a></li>
+        <li><a href="order.html" data-i18n="nav.order">অর্ডার করুন</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-i18n="footer.services">Services</h4>
+      <ul>
+        <li><a href="services.html" data-i18n="services.s1.title">Business Website</a></li>
+        <li><a href="services.html" data-i18n="services.s2.title">E-commerce Website</a></li>
+        <li><a href="services.html" data-i18n="services.s5.title">Custom Web App</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact">Contact</h4>
+      <ul class="footer-contact">
+        <li>📧 <a href="mailto:nymtech.official@gmail.com">nymtech.official@gmail.com</a></li>
+        <li>💬 <a href="#" id="whatsappFooter" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li>🐙 <a href="https://github.com/Nayeem9official" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2026 NYM TECH. All Rights Reserved.</span>
+    <span data-i18n="footer.credit">Designed & Developed with Passion.</span>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+<script src="./order.js" defer></script>
+</body>
+</html>

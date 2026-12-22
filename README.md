@@ -10,11 +10,13 @@ A multi-page digital agency website built with HTML, CSS and vanilla JavaScript.
 - `pricing.html` — Packages
 - `process.html` — Work process
 - `contact.html` — Contact form
+- `order.html` — Bengali smart multi-step order form with service-based packages and WhatsApp handoff
 - `404.html` — Not-found page
 
 ## Shared assets
 - `style.css` — shared responsive styles and interactions
-- `app.js` — language/theme controls, forms, WhatsApp links and scroll reveal
+- `app.js` — language/theme controls, contact form, shared WhatsApp links and scroll reveal
+- `order.js` — conditional service selection, package presets, live order summary and WhatsApp order message
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA assets
 
 ## WhatsApp contact
@@ -32,3 +34,5 @@ The site uses Firebase for inquiry storage when the configured Firebase project 
 - Footer service links consistently show Business Website, E-commerce Website, and Custom Web App.
 - Logo images use local relative paths (`./icons/logo.png`), avoiding insecure HTTP logo requests.
 - Service worker cache version updated to refresh the revised assets.
+- Added a Bengali smart order flow for all six services listed on the Services page.
+- Order details are prepared locally in the browser and handed off to WhatsApp; no new database collection is used.

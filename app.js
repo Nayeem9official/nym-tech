@@ -97,6 +97,7 @@
       "pricing.note": "আলোচনার পর চূড়ান্ত কাজের পরিধি, সময় ও মূল্য নিশ্চিত করা হবে।",
       "nav.process": "কাজের ধাপ",
       "nav.contact": "যোগাযোগ",
+      "nav.order": "অর্ডার করুন",
       "nav.cta": "কথা বলি",
 
       "home.discover.pill": "NYM TECH ঘুরে দেখুন",
@@ -278,6 +279,7 @@
       "pricing.note": "Final scope, timeline and pricing are confirmed after discussing your project.",
       "nav.process": "Process",
       "nav.contact": "Contact",
+      "nav.order": "Place an Order",
       "nav.cta": "Let's Talk",
 
       "home.discover.pill": "Explore NYM TECH",
