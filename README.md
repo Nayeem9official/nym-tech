@@ -25,3 +25,10 @@ Upload the contents of this folder to the root of the `nym-tech` repository, kee
 
 ## Notes
 The site uses Firebase for inquiry storage when the configured Firebase project is available. Test the live form and Firebase security rules after deployment.
+
+
+## Latest refinement
+- Homepage Explore cards now have clearer title/description spacing.
+- Footer service links consistently show Business Website, E-commerce Website, and Custom Web App.
+- Logo images use local relative paths (`./icons/logo.png`), avoiding insecure HTTP logo requests.
+- Service worker cache version updated to refresh the revised assets.
