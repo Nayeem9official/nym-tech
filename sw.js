@@ -1,4 +1,4 @@
-const CACHE_NAME = "nym-tech-v3";
+const CACHE_NAME = "nym-tech-v4";
 const CORE_ASSETS = ["./", "./index.html", "./about.html", "./services.html", "./portfolio.html", "./pricing.html", "./process.html", "./contact.html", "./404.html", "./style.css", "./app.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", (event) => { event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (event) => { event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim())); });
