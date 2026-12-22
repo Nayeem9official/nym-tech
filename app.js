@@ -140,9 +140,9 @@
       "hero.title1": "আমরা রূপান্তর করি",
       "hero.title2": "আপনার আইডিয়াকে",
       "hero.title3": "বাস্তবতায়",
-      "hero.im": "আমি N4YEEM —",
+      "hero.im": "NYM TECH —",
       "hero.desc": "কোনো আইডিয়া আছে? চলুন সেটিকে বাস্তবায়ন করি — পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানের মাধ্যমে।",
-      "hero.cta1": "যোগাযোগ করুন",
+      "hero.cta1": "আমাদের সঙ্গে যোগাযোগ করুন",
       "hero.cta2": "পোর্টফোলিও দেখুন",
       "hero.cta3": "সব পেজ ঘুরে দেখুন ↓",
 
@@ -239,7 +239,7 @@
       "footer.quick": "কুইক লিংক",
       "footer.services": "সার্ভিস",
       "footer.contact": "যোগাযোগ",
-      "footer.copy": "© ২০২৬ Nym Tech। সর্বস্বত্ব সংরক্ষিত।",
+      "footer.copy": "© ২০২৬ NYM TECH। সর্বস্বত্ব সংরক্ষিত।",
       "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
     },
     en: {
@@ -321,9 +321,9 @@
       "hero.title1": "We Transform",
       "hero.title2": "Your Ideas",
       "hero.title3": "into Reality",
-      "hero.im": "I'm N4YEEM —",
+      "hero.im": "NYM TECH —",
       "hero.desc": "Have an idea? Let's turn it into reality with clean, fast, and modern digital solutions.",
-      "hero.cta1": "Contact Me",
+      "hero.cta1": "Contact Us",
       "hero.cta2": "View Portfolio",
       "hero.cta3": "Explore Pages ↓",
 
@@ -420,7 +420,7 @@
       "footer.quick": "Quick Links",
       "footer.services": "Services",
       "footer.contact": "Contact",
-      "footer.copy": "© 2026 Nym Tech. All Rights Reserved.",
+      "footer.copy": "© 2026 NYM TECH. All Rights Reserved.",
       "footer.credit": "Designed & Developed with Passion."
     }
   };
@@ -445,8 +445,8 @@
 
     // Update typing words
     typingWords = lang === "bn"
-      ? ["ওয়েব ডেভেলপার", "PWA বিল্ডার", "জাভাস্ক্রিপ্ট ডেভেলপার", "ফায়ারবেস ডেভেলপার"]
-      : ["Web Developer", "PWA Builder", "JavaScript Developer", "Firebase Developer"];
+      ? ["আধুনিক ওয়েবসাইট", "কাস্টম ওয়েব অ্যাপ", "ডিজিটাল সিস্টেম", "PWA সমাধান"]
+      : ["Modern Websites", "Custom Web Apps", "Digital Systems", "PWA Solutions"];
     resetTyping();
   }
 
@@ -488,8 +488,8 @@
   // =========================================================
   const typedEl = $("typedText");
   let typingWords = currentLang === "bn"
-    ? ["ওয়েব ডেভেলপার", "PWA বিল্ডার", "জাভাস্ক্রিপ্ট ডেভেলপার", "ফায়ারবেস ডেভেলপার"]
-    : ["Web Developer", "PWA Builder", "JavaScript Developer", "Firebase Developer"];
+    ? ["আধুনিক ওয়েবসাইট", "কাস্টম ওয়েব অ্যাপ", "ডিজিটাল সিস্টেম", "PWA সমাধান"]
+    : ["Modern Websites", "Custom Web Apps", "Digital Systems", "PWA Solutions"];
   let typingIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
@@ -634,10 +634,25 @@
   }
 
   // =========================================================
-  //  8. WHATSAPP CHANNEL LINKS
+  //  8. FLOATING WHATSAPP + CHANNEL LINKS
   // =========================================================
   const defaultWaMsg = "আসসালামু আলাইকুম! আমি NYM TECH-এর সার্ভিস সম্পর্কে জানতে চাই।";
   const waChannelUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultWaMsg)}`;
+
+  // Add one consistent floating WhatsApp action on every app page.
+  if (!$("whatsappFloat")) {
+    const waFloat = document.createElement("a");
+    waFloat.id = "whatsappFloat";
+    waFloat.className = "whatsapp-float";
+    waFloat.href = waChannelUrl;
+    waFloat.target = "_blank";
+    waFloat.rel = "noopener noreferrer";
+    waFloat.setAttribute("aria-label", "Chat with NYM TECH on WhatsApp");
+    waFloat.setAttribute("title", "Chat with NYM TECH");
+    waFloat.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.36L3.4 28.6l6.4-1.68A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.77-.5-5.4-1.46l-.39-.23-3.8 1 1.02-3.7-.25-.4a10.53 10.53 0 1 1 8.82 4.79Zm5.78-7.9c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.55 1.86.7.78.25 1.49.22 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg><span class="whatsapp-float-label">Chat with us</span>`;
+    document.body.appendChild(waFloat);
+  }
+
   const whatsappChannel = $("whatsappChannel");
   const whatsappFooter = $("whatsappFooter");
   [whatsappChannel, whatsappFooter].forEach(a => {

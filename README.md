@@ -1,1 +1,27 @@
-# nym-tech
+# NYM TECH Website
+
+A multi-page digital agency website built with HTML, CSS and vanilla JavaScript.
+
+## Pages
+- `index.html` — Home
+- `about.html` — About NYM TECH
+- `services.html` — Services
+- `portfolio.html` — Portfolio
+- `pricing.html` — Packages
+- `process.html` — Work process
+- `contact.html` — Contact form
+- `404.html` — Not-found page
+
+## Shared assets
+- `style.css` — shared responsive styles and interactions
+- `app.js` — language/theme controls, forms, WhatsApp links and scroll reveal
+- `manifest.webmanifest`, `sw.js`, `icons/` — PWA assets
+
+## WhatsApp contact
+The floating WhatsApp button and contact links use the Bangladesh number in international format: `8801806240910`. To change it, update `WHATSAPP_NUMBER` near the top of `app.js` and the direct link in `404.html`.
+
+## Publish on GitHub Pages
+Upload the contents of this folder to the root of the `nym-tech` repository, keeping the folder structure intact. Open `index.html` after deployment.
+
+## Notes
+The site uses Firebase for inquiry storage when the configured Firebase project is available. Test the live form and Firebase security rules after deployment.

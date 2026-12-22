@@ -831,3 +831,42 @@
 
 .btn-ghost { background:var(--primary-soft); color:var(--primary); border:1px solid color-mix(in srgb,var(--primary) 28%,transparent); }
 .btn-ghost:hover { background:var(--primary); color:#fff; transform:translateY(-2px); }
+
+
+/* ============ NYM TECH CONTACT + MICRO-INTERACTIONS ============ */
+.whatsapp-float {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 950; width: 58px; height: 58px; display: grid; place-items: center;
+  border-radius: 50%; color: #fff; background: #25D366;
+  border: 3px solid rgba(255,255,255,.94); box-shadow: 0 8px 24px rgba(37,211,102,.32), 0 3px 10px rgba(0,0,0,.16);
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+  animation: waFloatIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.whatsapp-float svg { width: 31px; height: 31px; fill: currentColor; }
+.whatsapp-float:hover { transform: translateY(-4px) scale(1.045); background: #20C563; box-shadow: 0 12px 30px rgba(37,211,102,.42), 0 0 0 7px rgba(37,211,102,.12); }
+.whatsapp-float:active { transform: scale(.96); }
+.whatsapp-float:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.whatsapp-float-label {
+  position: absolute; right: 68px; top: 50%; transform: translate(7px,-50%);
+  padding: 8px 12px; border-radius: 10px; white-space: nowrap;
+  color: #fff; background: #102018; font: 700 12px/1.2 var(--font-en);
+  box-shadow: 0 5px 18px rgba(0,0,0,.18); opacity: 0; visibility: hidden;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label { opacity: 1; visibility: visible; transform: translate(0,-50%); }
+@keyframes waFloatIn { from { opacity: 0; transform: translateY(14px) scale(.88); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.btn, .desktop-nav a, .mobile-menu-links a, .footer-col a, .text-link { transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.reveal { will-change: opacity, transform; }
+@media (max-width: 600px) {
+  .whatsapp-float { width: 54px; height: 54px; right: 15px; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .whatsapp-float svg { width: 29px; height: 29px; }
+  .whatsapp-float-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .whatsapp-float { animation: none !important; }
+}
