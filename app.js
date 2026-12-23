@@ -40,7 +40,12 @@
     if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#050814" : "#F8FAFC");
     try { localStorage.setItem("nym_theme", theme); } catch (e) {}
     if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-    if (mobileThemeToggle) mobileThemeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    if (mobileThemeToggle) {
+      const isBangla = document.documentElement.getAttribute("lang") === "bn";
+      mobileThemeToggle.textContent = theme === "dark"
+        ? (isBangla ? "☀️ লাইট" : "☀️ Light")
+        : (isBangla ? "🌙 ডার্ক" : "🌙 Dark");
+    }
   }
 
   function toggleTheme() {
@@ -98,6 +103,7 @@
       "nav.process": "কাজের ধাপ",
       "nav.contact": "যোগাযোগ",
       "nav.order": "অর্ডার করুন",
+      "hero.order": "অর্ডার শুরু করুন",
       "nav.cta": "কথা বলি",
 
       "home.discover.pill": "NYM TECH ঘুরে দেখুন",
@@ -187,8 +193,8 @@
       "portfolio.pill": "সাম্প্রতিক প্রজেক্ট",
       "portfolio.title": "আইডিয়া থেকে বাস্তবতা।",
       "portfolio.sub": "সৃজনশীলতা ও আধুনিক প্রযুক্তি দিয়ে তৈরি কিছু ডিজিটাল প্রজেক্ট দেখুন।",
-      "portfolio.p1.title": "Moniria Enterprise",
-      "portfolio.p1.desc": "একটি ব্যবসা ব্যবস্থাপনা অ্যাপ্লিকেশন—রেকর্ড ম্যানেজমেন্ট ও একাধিক ডিভাইসে রিয়েল-টাইম সিঙ্কসহ।",
+      "portfolio.p1.title": "Business Khata Demo",
+      "portfolio.p1.desc": "ব্যবসার দৈনন্দিন হিসাব, আয়-ব্যয় ও রেকর্ড ব্যবস্থাপনার জন্য একটি ডেমো ওয়েব অ্যাপ।",
       "portfolio.p2.title": "Global Translator Pro MAX",
       "portfolio.p2.desc": "বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।",
       "portfolio.p3.title": "SchoolHub",
@@ -240,7 +246,7 @@
       "footer.quick": "কুইক লিংক",
       "footer.services": "সার্ভিস",
       "footer.contact": "যোগাযোগ",
-      "footer.copy": "© ২০২৬ NYM TECH। সর্বস্বত্ব সংরক্ষিত।",
+      "footer.copy": "© NYM TECH। সর্বস্বত্ব সংরক্ষিত।",
       "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
     },
     en: {
@@ -279,7 +285,8 @@
       "pricing.note": "Final scope, timeline and pricing are confirmed after discussing your project.",
       "nav.process": "Process",
       "nav.contact": "Contact",
-      "nav.order": "Place an Order",
+      "nav.order": "Order Now",
+      "hero.order": "Start Order",
       "nav.cta": "Let's Talk",
 
       "home.discover.pill": "Explore NYM TECH",
@@ -369,8 +376,8 @@
       "portfolio.pill": "Our Recent Projects",
       "portfolio.title": "Ideas Into Reality.",
       "portfolio.sub": "Explore some of the digital projects we've built with creativity and modern technology.",
-      "portfolio.p1.title": "Moniria Enterprise",
-      "portfolio.p1.desc": "A business management application featuring record management and real-time synchronization across multiple devices.",
+      "portfolio.p1.title": "Business Khata Demo",
+      "portfolio.p1.desc": "A demo web app for managing daily business accounts, income, expenses and records.",
       "portfolio.p2.title": "Global Translator Pro MAX",
       "portfolio.p2.desc": "A multilingual translation project focused on accessible language tools and a simple user experience.",
       "portfolio.p3.title": "SchoolHub",
@@ -422,7 +429,7 @@
       "footer.quick": "Quick Links",
       "footer.services": "Services",
       "footer.contact": "Contact",
-      "footer.copy": "© 2026 NYM TECH. All Rights Reserved.",
+      "footer.copy": "© NYM TECH. All Rights Reserved.",
       "footer.credit": "Designed & Developed with Passion."
     }
   };
@@ -441,9 +448,25 @@
       if (dict[key] !== undefined) el.textContent = dict[key];
     });
 
-    // Update toggle button text
+    // Keep the copyright year current in both languages.
+    const year = new Date().getFullYear();
+    const localizedYear = lang === "bn"
+      ? new Intl.NumberFormat("bn-BD", { useGrouping: false }).format(year)
+      : String(year);
+    $$('[data-i18n="footer.copy"]').forEach(el => {
+      el.textContent = lang === "bn"
+        ? `© ${localizedYear} NYM TECH। সর্বস্বত্ব সংরক্ষিত।`
+        : `© ${localizedYear} NYM TECH. All Rights Reserved.`;
+    });
+
+    // Keep language and theme controls localized too.
     const langToggle = $("langToggle");
     if (langToggle) langToggle.textContent = lang === "bn" ? "EN" : "BN";
+    if (mobileLangToggle) mobileLangToggle.textContent = lang === "bn" ? "🌐 English" : "🌐 বাংলা";
+    const activeTheme = document.documentElement.getAttribute("data-theme") || "light";
+    if (mobileThemeToggle) mobileThemeToggle.textContent = activeTheme === "dark"
+      ? (lang === "bn" ? "☀️ লাইট" : "☀️ Light")
+      : (lang === "bn" ? "🌙 ডার্ক" : "🌙 Dark");
 
     // Update typing words
     typingWords = lang === "bn"
@@ -535,11 +558,20 @@
   // =========================================================
   const splashScreen = $("splashScreen");
   function closeSplash() {
-    if (!splashScreen || splashScreen.classList.contains("splash-hide")) return;
+    if (!splashScreen) {
+      document.documentElement.classList.remove("splash-active");
+      document.body.style.overflow = "";
+      return;
+    }
+    if (splashScreen.dataset.closing === "1") return;
+    splashScreen.dataset.closing = "1";
     splashScreen.classList.add("splash-hide");
-    document.documentElement.classList.remove("splash-active");
     document.body.style.overflow = "";
-    setTimeout(() => splashScreen.remove(), 500);
+    // Keep the splash visible during its fade animation, then remove it completely.
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("splash-active");
+      splashScreen.remove();
+    }, 500);
   }
 
   (function initSplash() {
