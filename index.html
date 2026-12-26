@@ -32,14 +32,12 @@
 <link rel="stylesheet" href="./style.css">
 
 <script>
-  // Prevent theme flash: apply stored theme immediately
   (function() {
     try {
       var t = localStorage.getItem('nym_theme');
       if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
-    // Apply stored language
     try {
       var l = localStorage.getItem('nym_lang') || 'en';
       document.documentElement.setAttribute('lang', l);
@@ -310,6 +308,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="./app.js"></script>
- <script src="chat-widget.js"></script>
+<script src="chat-widget.js"></script>
 </body>
 </html>

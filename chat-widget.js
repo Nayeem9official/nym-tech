@@ -6,62 +6,66 @@
 
   // ---------- Text in both languages ----------
   const TEXT = {
-  "en": {
-    "status": "Online | NYM TECH Virtual Assistant",
-    "greet": "Hello! I am <b>NYM AI</b>, the NYM TECH virtual assistant. How can I help with a website, online store or custom software for your business?",
-    "services": "Services",
-    "portfolio": "Live portfolio",
-    "quote": "Start a project",
-    "whatsapp": "WhatsApp",
-    "placeholder": "Type your question...",
-    "send": "Send",
-    "close": "Close chat",
-    "open": "Open NYM AI chat",
-    "typing": "Typing...",
-    "aServices": "Our main services:\n1. Business Website\n2. E-commerce Website\n3. Education Website\n4. Management System\n5. Custom Web App\n6. Website Maintenance\n\nWhich kind of project are you interested in?",
-    "aPortfolio": "Live demo projects:\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nSee the Portfolio page for details.",
-    "aQuote": "Briefly describe your idea: the type of website or app, the features you need and your approximate budget.",
-    "aWhatsapp": "To talk directly or confirm an order, use this link:\n",
-    "waLink": "Message us on WhatsApp",
-    "noReply": "Sorry, no answer was received. Please use the Contact page or WhatsApp.",
-    "netError": "The assistant could not connect because of a network problem. Please use the WhatsApp button below."
-  },
-  "bn": {
-    "status": "অনলাইন | NYM TECH ভার্চুয়াল অ্যাসিস্ট্যান্ট",
-    "greet": "আসসালামু আলাইকুম! আমি <b>NYM AI</b>, NYM TECH-এর ভার্চুয়াল অ্যাসিস্ট্যান্ট। আপনার ব্যবসার ওয়েবসাইট, অনলাইন শপ বা কাস্টম সফটওয়্যারে কীভাবে সাহায্য করতে পারি?",
-    "services": "সার্ভিস সমূহ",
-    "portfolio": "লাইভ পোর্টফোলিও",
-    "quote": "প্রজেক্ট শুরু করুন",
-    "whatsapp": "WhatsApp",
-    "placeholder": "আপনার প্রশ্ন লিখুন...",
-    "send": "পাঠান",
-    "close": "চ্যাট বন্ধ করুন",
-    "open": "NYM AI চ্যাট খুলুন",
-    "typing": "টাইপ করছে...",
-    "aServices": "আমাদের প্রধান সার্ভিস:\n1. বিজনেস ওয়েবসাইট\n2. ই-কমার্স ওয়েবসাইট\n3. এডুকেশন ওয়েবসাইট\n4. ম্যানেজমেন্ট সিস্টেম\n5. কাস্টম ওয়েব অ্যাপ\n6. ওয়েবসাইট রক্ষণাবেক্ষণ\n\nকোন ধরনের প্রজেক্টে আগ্রহী?",
-    "aPortfolio": "লাইভ ডেমো প্রজেক্ট:\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nবিস্তারিত দেখতে Portfolio পেজ দেখুন।",
-    "aQuote": "আপনার আইডিয়া সংক্ষেপে লিখুন: কী ধরনের ওয়েবসাইট বা অ্যাপ, কী ফিচার লাগবে এবং আনুমানিক বাজেট।",
-    "aWhatsapp": "সরাসরি কথা বলতে বা অর্ডার কনফার্ম করতে এই লিংক ব্যবহার করুন:\n",
-    "waLink": "WhatsApp-এ মেসেজ পাঠান",
-    "noReply": "দুঃখিত, উত্তর পাওয়া যায়নি। Contact পেজ বা WhatsApp ব্যবহার করুন।",
-    "netError": "নেটওয়ার্ক সমস্যার কারণে সংযোগ হয়নি। নিচের WhatsApp বাটন ব্যবহার করুন।"
-  }
-};
+    "en": {
+      "status": "Online | NYM TECH Virtual Assistant",
+      "greet": "Hello! I am <b>NYM AI</b>, the NYM TECH virtual assistant. How can I help with a website, online store or custom software for your business?",
+      "services": "Services",
+      "portfolio": "Live portfolio",
+      "quote": "Start a project",
+      "whatsapp": "WhatsApp",
+      "placeholder": "Type your question...",
+      "send": "Send",
+      "close": "Close chat",
+      "open": "Open NYM AI chat",
+      "typing": "Typing...",
+      "aServices": "Our main services:\n1. Business Website\n2. E-commerce Website\n3. Education Website\n4. Management System\n5. Custom Web App\n6. Website Maintenance\n\nWhich kind of project are you interested in?",
+      "aPortfolio": "Live demo projects:\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nSee the Portfolio page for details.",
+      "aQuote": "Briefly describe your idea: the type of website or app, the features you need and your approximate budget.",
+      "aWhatsapp": "To talk directly or confirm an order, use this link:\n",
+      "waLink": "Message us on WhatsApp",
+      "noReply": "Sorry, no answer was received. Please use the Contact page or WhatsApp.",
+      "netError": "The assistant could not connect because of a network problem. Please use the WhatsApp button below."
+    },
+    "bn": {
+      "status": "অনলাইন | NYM TECH ভার্চুয়াল অ্যাসিস্ট্যান্ট",
+      "greet": "আসসালামু আলাইকুম! আমি <b>NYM AI</b>, NYM TECH-এর ভার্চুয়াল অ্যাসিস্ট্যান্ট। আপনার ব্যবসার ওয়েবসাইট, অনলাইন শপ বা কাস্টম সফটওয়্যারে কীভাবে সাহায্য করতে পারি?",
+      "services": "সার্ভিস সমূহ",
+      "portfolio": "লাইভ পোর্টফোলিও",
+      "quote": "প্রজেক্ট শুরু করুন",
+      "whatsapp": "WhatsApp",
+      "placeholder": "আপনার প্রশ্ন লিখুন...",
+      "send": "পাঠান",
+      "close": "চ্যাট বন্ধ করুন",
+      "open": "NYM AI চ্যাট খুলুন",
+      "typing": "টাইপ করছে...",
+      "aServices": "আমাদের প্রধান সার্ভিস:\n1. বিজনেস ওয়েবসাইট\n2. ই-কমার্স ওয়েবসাইট\n3. এডুকেশন ওয়েবসাইট\n4. ম্যানেজমেন্ট সিস্টেম\n5. কাস্টম ওয়েব অ্যাপ\n6. ওয়েবসাইট রক্ষণাবেক্ষণ\n\nকোন ধরনের প্রজেক্টে আগ্রহী?",
+      "aPortfolio": "লাইভ ডেমো প্রজেক্ট:\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nবিস্তারিত দেখতে Portfolio পেজ দেখুন।",
+      "aQuote": "আপনার আইডিয়া সংক্ষেপে লিখুন: কী ধরনের ওয়েবসাইট বা অ্যাপ, কী ফিচার লাগবে এবং আনুমানিক বাজেট।",
+      "aWhatsapp": "সরাসরি কথা বলতে বা অর্ডার কনফার্ম করতে এই লিংক ব্যবহার করুন:\n",
+      "waLink": "WhatsApp-এ মেসেজ পাঠান",
+      "noReply": "দুঃখিত, উত্তর পাওয়া যায়নি। Contact পেজ বা WhatsApp ব্যবহার করুন।",
+      "netError": "নেটওয়ার্ক সমস্যার কারণে সংযোগ হয়নি। নিচের WhatsApp বাটন ব্যবহার করুন।"
+    }
+  };
   const lang = () => (document.documentElement.getAttribute("lang") === "bn" ? "bn" : "en");
 
   // ---------- CSS (Dark + Gradient + Soft Glow) ----------
   const css = `
   #nym-chat-widget {
-    position: fixed; bottom: 85px; right: 22px; z-index: 9999;
+    position: fixed; bottom: 80px; right: 20px; z-index: 9999;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'DM Sans', sans-serif;
   }
   #nym-chat-toggle {
-    width: 48px; height: 60px; border-radius: 50%;
+    width: 54px; height: 54px; padding: 0; margin: 0;
+    border-radius: 50%;
     background: linear-gradient(135deg, #0a1128 0%, #1e40af 55%, #7c3aed 100%);
     color: #fff; border: 1px solid rgba(124,58,237,.45);
     box-shadow: 0 0 0 1px rgba(37,99,235,.25), 0 10px 30px rgba(37,99,235,.45), 0 0 40px rgba(124,58,237,.35);
     cursor: pointer; display: flex; align-items: center; justify-content: center;
-    font-size: 24px; transition: transform .25s ease, box-shadow .25s ease;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  #nym-chat-toggle svg {
+    width: 24px; height: 24px; display: block; margin: 0;
   }
   #nym-chat-toggle:hover {
     transform: scale(1.07);
@@ -91,6 +95,7 @@
   #nym-chat-close {
     background: rgba(255,255,255,.08); border: none; color: #e2e8f0;
     width: 28px; height: 28px; border-radius: 8px; font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
   }
   #nym-chat-close:hover { background: rgba(255,255,255,.16); }
   #nym-chat-messages {
@@ -160,8 +165,9 @@
   }
   #nym-chat-send:hover { filter: brightness(1.1); }
   @media (max-width: 480px) {
-    #nym-chat-box { width: calc(100vw - 24px); right: 12px; bottom: 84px; height: 76vh; }
-    #nym-chat-toggle { right: 12px; bottom: 12px; }
+    #nym-chat-widget { bottom: 74px; right: 14px; }
+    #nym-chat-box { width: calc(100vw - 24px); right: 12px; bottom: 136px; height: 74vh; }
+    #nym-chat-toggle { width: 54px; height: 54px; right: 0; bottom: 0; }
   }
   `;
 
@@ -190,7 +196,7 @@
         <button type="submit" id="nym-chat-send" data-chat="send"></button>
       </form>
     </div>
-    <button id="nym-chat-toggle" aria-label="Open NYM AI Chat"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
+    <button id="nym-chat-toggle" aria-label="Open NYM AI Chat"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
   </div>
   `;
 
@@ -208,7 +214,6 @@
   const chatForm = document.getElementById("nym-chat-form");
   const chatInput = document.getElementById("nym-chat-input");
 
-  // Fixed messages carry a data-chat key, so they can be redrawn when the language changes.
   function paint(el) {
     const key = el.getAttribute("data-chat");
     const t = TEXT[lang()];
