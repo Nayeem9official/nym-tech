@@ -19,6 +19,9 @@
     --success: #059669;
     --danger: #DC2626;
     --glow: rgba(99, 102, 241, 0.25);
+    --btn-secondary-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.13), rgba(139, 92, 246, 0.15));
+    --btn-secondary-border: rgba(99, 102, 241, 0.38);
+    --btn-secondary-text: #4F46E5;
     --shadow-sm: 0 2px 8px rgba(11, 27, 75, 0.06);
     --shadow-md: 0 8px 24px rgba(11, 27, 75, 0.08);
     --shadow-lg: 0 20px 50px rgba(99, 102, 241, 0.15);
@@ -43,6 +46,9 @@
     --success: #34D399;
     --danger: #F87171;
     --glow: rgba(0, 229, 255, 0.25);
+    --btn-secondary-bg: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(167, 139, 250, 0.19));
+    --btn-secondary-border: rgba(0, 229, 255, 0.34);
+    --btn-secondary-text: #67E8F9;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 20px 50px rgba(0, 229, 255, 0.18);
@@ -155,17 +161,38 @@
     transition: all 0.2s; white-space: nowrap;
   }
   .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-2));
-    color: #fff;
-    box-shadow: 0 4px 16px var(--glow);
+    background: linear-gradient(115deg, #08CFE5 0%, #6B8CFA 52%, #A477F5 100%);
+    color: #061326;
+    border: 1px solid transparent;
+    box-shadow: 0 5px 18px rgba(57, 160, 235, 0.22);
   }
-  [data-theme="dark"] .btn-primary { color: #050814; }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px var(--glow); }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(91, 117, 245, 0.30);
+    filter: saturate(1.08);
+  }
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--btn-secondary-border);
+    box-shadow: 0 3px 12px rgba(99, 102, 241, 0.07);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 7px 18px var(--glow);
+  }
   .btn-outline {
-    background: transparent; color: var(--text);
-    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid color-mix(in srgb, var(--primary) 58%, var(--primary-2));
   }
-  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-outline:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+  }
 
   .menu-toggle { display: none; }
 
@@ -832,8 +859,8 @@
   .page-hub-card:hover,.home-service-card:hover,.explorer-links a:hover { transform:none; }
 }
 
-.btn-ghost { background:var(--primary-soft); color:var(--primary); border:1px solid color-mix(in srgb,var(--primary) 28%,transparent); }
-.btn-ghost:hover { background:var(--primary); color:#fff; transform:translateY(-2px); }
+.btn-ghost { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); border: 1px solid var(--btn-secondary-border); }
+.btn-ghost:hover { background: var(--btn-secondary-bg); color: var(--primary); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 7px 18px var(--glow); }
 
 
 /* ============ NYM TECH CONTACT + MICRO-INTERACTIONS ============ */
