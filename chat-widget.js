@@ -7,7 +7,7 @@
   // ---------- CSS (Dark + Gradient + Soft Glow) ----------
   const css = `
   #nym-chat-widget {
-    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    position: fixed; bottom: 20px; left: 20px; z-index: 9999;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'DM Sans', sans-serif;
   }
   #nym-chat-toggle {
