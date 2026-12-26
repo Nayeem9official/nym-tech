@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,7 +41,7 @@
     } catch (e) {}
     // Apply stored language
     try {
-      var l = localStorage.getItem('nym_lang') || 'bn';
+      var l = localStorage.getItem('nym_lang') || 'en';
       document.documentElement.setAttribute('lang', l);
     } catch (e) {}
   })();
@@ -52,10 +52,7 @@
   "@type": "Organization",
   "name": "NYM TECH",
   "url": "https://nayeem9official.github.io/nym-tech/",
-  "description": "An independent, founder-led digital studio building websites, web applications and practical digital systems.",
-  "sameAs": [
-    "https://github.com/nayeem9official"
-  ]
+  "description": "An independent, founder-led digital studio building websites, web applications and practical digital systems."
 }
 </script>
 </head>
@@ -86,15 +83,15 @@
       <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
       <a href="pricing.html" data-i18n="nav.pricing">Packages</a>
       <a href="process.html" data-i18n="nav.process">Process</a>
-      <a href="order.html" data-i18n="nav.order">অর্ডার করুন</a>
+      <a href="order.html" data-i18n="nav.order">Start a Project</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <div class="header-actions">
       <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">BN</button>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">🌙</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
-      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -106,22 +103,22 @@
       <div class="brand-logo">N</div>
       <span class="brand-name" style="color:#fff;">NYM TECH</span>
     </div>
-    <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Close menu">✕</button>
+    <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Close menu"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <nav class="mobile-menu-links">
-    <a class="active" aria-current="page" href="index.html"><span data-i18n="nav.home">Home</span> <span>›</span></a>
-    <a href="about.html"><span data-i18n="nav.about">About</span> <span>›</span></a>
-    <a href="services.html"><span data-i18n="nav.services">Services</span> <span>›</span></a>
-    <a href="portfolio.html"><span data-i18n="nav.portfolio">Portfolio</span> <span>›</span></a>
-    <a href="pricing.html"><span data-i18n="nav.pricing">Packages</span> <span>›</span></a>
-    <a href="process.html"><span data-i18n="nav.process">Process</span> <span>›</span></a>
-    <a href="order.html"><span data-i18n="nav.order">অর্ডার করুন</span> <span>›</span></a>
-    <a href="contact.html"><span data-i18n="nav.contact">Contact</span> <span>›</span></a>
+    <a class="active" aria-current="page" href="index.html"><span data-i18n="nav.home">Home</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="about.html"><span data-i18n="nav.about">About</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="services.html"><span data-i18n="nav.services">Services</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="portfolio.html"><span data-i18n="nav.portfolio">Portfolio</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="pricing.html"><span data-i18n="nav.pricing">Packages</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="process.html"><span data-i18n="nav.process">Process</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="order.html"><span data-i18n="nav.order">Start a Project</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="contact.html"><span data-i18n="nav.contact">Contact</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
   </nav>
   <div class="mobile-menu-footer">
     <div class="mobile-menu-toggle-row">
-      <button class="btn btn-outline" id="mobileLangToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌐 বাংলা/EN</button>
-      <button class="btn btn-outline" id="mobileThemeToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌙 Theme</button>
+      <button class="btn btn-outline" id="mobileLangToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg> BN</button>
+      <button class="btn btn-outline" id="mobileThemeToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Theme</button>
     </div>
     <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
   </div>
@@ -152,9 +149,8 @@
         </div>
         <p class="hero-desc" data-i18n="hero.desc">We build business websites, e-commerce experiences and custom web applications that help teams serve customers, manage work and grow online.</p>
         <div class="hero-cta-row">
-          <a href="order.html" class="btn btn-primary" data-i18n="hero.order">অর্ডার শুরু করুন</a>
-          <a href="portfolio.html" class="btn btn-secondary" data-i18n="hero.cta2">View Portfolio</a>
-          <a href="#discover" class="btn btn-ghost" data-i18n="hero.cta3">Explore Pages ↓</a>
+          <a href="order.html" class="btn btn-primary" data-i18n="hero.order">Start a Project</a>
+          <a href="portfolio.html" class="btn btn-secondary" data-i18n="hero.cta2">Explore Work</a>
         </div>
       </div>
 
@@ -173,12 +169,11 @@
   <!-- ============ AGENCY SNAPSHOT ============ -->
   <section class="agency-metrics" aria-label="NYM TECH at a glance">
     <div class="container metrics-grid">
-      <div class="metric-item"><strong>06</strong><span>Selected portfolio projects</span></div>
-      <div class="metric-item"><strong>04+</strong><span>Digital solution categories</span></div>
-      <div class="metric-item"><strong>01</strong><span>Direct project contact</span></div>
-      <div class="metric-item"><strong>Clear</strong><span>Scope & communication</span></div>
+      <div class="metric-item"><strong>06+</strong><span data-i18n="metric.m1">Selected Web Projects</span></div>
+      <div class="metric-item"><strong>100%</strong><span data-i18n="metric.m2">Custom-Engineered Code</span></div>
+      <div class="metric-item"><strong>&lt;24h</strong><span data-i18n="metric.m3">Direct Response Time</span></div>
+      <div class="metric-item"><strong>Milestone</strong><span data-i18n="metric.m4">Risk-Free Payments</span></div>
     </div>
-    <p class="metrics-note">Portfolio and service indicators; not client-satisfaction or delivery-rate claims.</p>
   </section>
 
   <!-- ============ HOMEPAGE OVERVIEW ============ -->
@@ -187,18 +182,18 @@
       <div class="home-intro-head reveal">
         <div>
           <span class="section-pill" data-i18n="home.discover.pill">Explore NYM TECH</span>
-          <h2 class="section-title" data-i18n="home.discover.title">Everything you need, <span class="grad-text">one click away.</span></h2>
+          <h2 class="section-title" data-i18n="home.discover.title">Everything you need, one click away.</h2>
           <p class="section-sub" data-i18n="home.discover.sub">New here? Choose a page below to learn about our work, services and process.</p>
         </div>
-        <a class="text-link" href="about.html"><span data-i18n="home.discover.about">Get to know us</span> <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="about.html"><span data-i18n="home.discover.about">Get to know us</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="page-hub-grid home-page-hub">
-        <a class="page-hub-card reveal" href="about.html"><span class="page-hub-icon">✦</span><span class="page-hub-copy"><strong data-i18n="nav.about">About</strong><small data-i18n="home.card.about">Who we are and what drives us</small></span><span class="page-hub-arrow">↗</span></a>
-        <a class="page-hub-card reveal reveal-delay-1" href="services.html"><span class="page-hub-icon">⌘</span><span class="page-hub-copy"><strong data-i18n="nav.services">Services</strong><small data-i18n="home.card.services">Explore what we can build</small></span><span class="page-hub-arrow">↗</span></a>
-        <a class="page-hub-card reveal reveal-delay-2" href="portfolio.html"><span class="page-hub-icon">▣</span><span class="page-hub-copy"><strong data-i18n="nav.portfolio">Portfolio</strong><small data-i18n="home.card.portfolio">See selected digital projects</small></span><span class="page-hub-arrow">↗</span></a>
-        <a class="page-hub-card reveal" href="pricing.html"><span class="page-hub-icon">◇</span><span class="page-hub-copy"><strong data-i18n="nav.pricing">Packages</strong><small data-i18n="home.card.pricing">Find a starting package</small></span><span class="page-hub-arrow">↗</span></a>
-        <a class="page-hub-card reveal reveal-delay-1" href="process.html"><span class="page-hub-icon">⇢</span><span class="page-hub-copy"><strong data-i18n="nav.process">Process</strong><small data-i18n="home.card.process">Understand how we work</small></span><span class="page-hub-arrow">↗</span></a>
-        <a class="page-hub-card reveal reveal-delay-2" href="contact.html"><span class="page-hub-icon">✉</span><span class="page-hub-copy"><strong data-i18n="nav.contact">Contact</strong><small data-i18n="home.card.contact">Start a conversation</small></span><span class="page-hub-arrow">↗</span></a>
+        <a class="page-hub-card reveal" href="about.html"><span class="page-hub-icon"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="page-hub-copy"><strong data-i18n="nav.about">About</strong><small data-i18n="home.card.about">Who we are and what drives us</small></span><span class="page-hub-arrow"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="page-hub-card reveal reveal-delay-1" href="services.html"><span class="page-hub-icon"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="page-hub-copy"><strong data-i18n="nav.services">Services</strong><small data-i18n="home.card.services">Explore what we can build</small></span><span class="page-hub-arrow"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="page-hub-card reveal reveal-delay-2" href="portfolio.html"><span class="page-hub-icon"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="page-hub-copy"><strong data-i18n="nav.portfolio">Portfolio</strong><small data-i18n="home.card.portfolio">See selected digital projects</small></span><span class="page-hub-arrow"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="page-hub-card reveal" href="pricing.html"><span class="page-hub-icon"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span><span class="page-hub-copy"><strong data-i18n="nav.pricing">Packages</strong><small data-i18n="home.card.pricing">Find a starting package</small></span><span class="page-hub-arrow"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="page-hub-card reveal reveal-delay-1" href="process.html"><span class="page-hub-icon"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span><span class="page-hub-copy"><strong data-i18n="nav.process">Process</strong><small data-i18n="home.card.process">Understand how we work</small></span><span class="page-hub-arrow"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="page-hub-card reveal reveal-delay-2" href="contact.html"><span class="page-hub-icon"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="page-hub-copy"><strong data-i18n="nav.contact">Contact</strong><small data-i18n="home.card.contact">Start a conversation</small></span><span class="page-hub-arrow"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -211,9 +206,9 @@
         <p class="section-sub" data-i18n="home.services.sub">From a strong online presence to custom web systems, explore practical ways we can help.</p>
       </div>
       <div class="home-service-grid">
-        <article class="home-service-card reveal"><span class="home-service-icon">🌐</span><h3 data-i18n="services.s1.title">Business Website</h3><p data-i18n="home.services.s1">A professional online home for your brand, products and services.</p><a href="services.html" data-i18n="home.learn">Explore service <span aria-hidden="true">→</span></a></article>
-        <article class="home-service-card reveal reveal-delay-1"><span class="home-service-icon">🛍️</span><h3 data-i18n="services.s2.title">E-commerce Website</h3><p data-i18n="home.services.s2">Showcase products and make it easier for customers to place orders.</p><a href="services.html" data-i18n="home.learn">Explore service <span aria-hidden="true">→</span></a></article>
-        <article class="home-service-card reveal reveal-delay-2"><span class="home-service-icon">⚙️</span><h3 data-i18n="services.s5.title">Custom Web App</h3><p data-i18n="home.services.s3">Purpose-built tools and systems designed for your workflow.</p><a href="services.html" data-i18n="home.learn">Explore service <span aria-hidden="true">→</span></a></article>
+        <article class="home-service-card reveal"><span class="home-service-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span><h3 data-i18n="services.s1.title">Business Website</h3><p data-i18n="home.services.s1">A professional online home for your brand, products and services.</p><a href="services.html"><span data-i18n="home.learn">Explore service</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
+        <article class="home-service-card reveal reveal-delay-1"><span class="home-service-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><h3 data-i18n="services.s2.title">E-commerce Website</h3><p data-i18n="home.services.s2">Showcase products and make it easier for customers to place orders.</p><a href="services.html"><span data-i18n="home.learn">Explore service</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
+        <article class="home-service-card reveal reveal-delay-2"><span class="home-service-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><h3 data-i18n="services.s5.title">Custom Web App</h3><p data-i18n="home.services.s3">Purpose-built tools and systems designed for your workflow.</p><a href="services.html"><span data-i18n="home.learn">Explore service</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
       </div>
       <div class="home-section-action reveal"><a href="services.html" class="btn btn-secondary" data-i18n="home.services.all">View all services</a></div>
     </div>
@@ -223,12 +218,12 @@
     <div class="container">
       <div class="home-intro-head reveal">
         <div><span class="section-pill" data-i18n="home.projects.pill">Selected work</span><h2 class="section-title" data-i18n="home.projects.title">Ideas turned into useful products.</h2><p class="section-sub" data-i18n="home.projects.sub">A few projects that reflect our focus on practical digital experiences.</p></div>
-        <a class="text-link" href="portfolio.html"><span data-i18n="home.projects.all">View portfolio</span> <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="portfolio.html"><span data-i18n="home.projects.all">View portfolio</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="home-project-strip">
-        <a class="home-project-tile project-moniria reveal" href="portfolio.html"><span class="project-mini-label">BUSINESS MANAGEMENT</span><strong>Moniria Enterprise</strong><span data-i18n="home.project.open">View project details ↗</span></a>
-        <a class="home-project-tile project-translator reveal reveal-delay-1" href="portfolio.html"><span class="project-mini-label">LANGUAGE TOOL</span><strong>Global Translator Pro MAX</strong><span data-i18n="home.project.open">View project details ↗</span></a>
-        <a class="home-project-tile project-school reveal reveal-delay-2" href="portfolio.html"><span class="project-mini-label">EDUCATION PLATFORM</span><strong>SchoolHub</strong><span data-i18n="home.project.open">View project details ↗</span></a>
+        <a class="home-project-tile project-moniria reveal" href="portfolio.html"><span class="project-mini-label">BUSINESS MANAGEMENT</span><strong>Moniria Enterprise</strong><span><span data-i18n="home.project.open">View project details</span> <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="home-project-tile project-translator reveal reveal-delay-1" href="portfolio.html"><span class="project-mini-label">LANGUAGE TOOL</span><strong>Global Translator Pro MAX</strong><span><span data-i18n="home.project.open">View project details</span> <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
+        <a class="home-project-tile project-school reveal reveal-delay-2" href="portfolio.html"><span class="project-mini-label">EDUCATION PLATFORM</span><strong>SchoolHub</strong><span><span data-i18n="home.project.open">View project details</span> <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -240,8 +235,23 @@
     </div>
   </section>
 
+  <section class="home-standards" id="standards" aria-labelledby="standardsTitle">
+    <div class="container">
+      <div class="home-intro-head">
+        <h2 class="section-title" id="standardsTitle" data-i18n="std.title">Client Protection &amp; Standards</h2>
+        <p class="section-sub" data-i18n="std.sub">How every project is run, so you know what to expect.</p>
+      </div>
+      <div class="standards-grid">
+        <article class="standard-card"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8"/></svg><h3 data-i18n="std.c1.title">Written Scope &amp; Fixed Timeline</h3><p data-i18n="std.c1.text">Deliverables, fees and timeline are agreed in writing before work begins.</p></article>
+        <article class="standard-card"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><h3 data-i18n="std.c2.title">Milestone-Based Payments</h3><p data-i18n="std.c2.text">Payments are tied to agreed stages, so you can review progress before the next one.</p></article>
+        <article class="standard-card"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><h3 data-i18n="std.c3.title">Performance &amp; Mobile-First</h3><p data-i18n="std.c3.text">Layouts are designed for phones first, with attention to loading speed.</p></article>
+        <article class="standard-card"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></svg><h3 data-i18n="std.c4.title">Full Ownership &amp; Post-Launch Support</h3><p data-i18n="std.c4.text">Ownership transfer and the support period are set out in your written agreement.</p></article>
+      </div>
+    </div>
+  </section>
+
   <section class="home-final-cta">
-    <div class="container home-final-card reveal"><div><span class="section-pill" data-i18n="home.cta.pill">Have an idea?</span><h2 data-i18n="home.cta.title">Let's build something meaningful.</h2><p data-i18n="home.cta.sub">Tell us what you have in mind. We'll help you find the right digital direction.</p></div><a href="contact.html" class="btn btn-primary" data-i18n="home.cta.button">Start a conversation <span aria-hidden="true">→</span></a></div>
+    <div class="container home-final-card reveal"><div><span class="section-pill" data-i18n="home.cta.pill">Have an idea?</span><h2 data-i18n="home.cta.title">Let's build something meaningful.</h2><p data-i18n="home.cta.sub">Tell us what you have in mind. We'll help you find the right digital direction.</p></div><a href="contact.html" class="btn btn-primary"><span data-i18n="home.cta.button">Start a conversation</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
   </section>
 
 </main>
@@ -267,7 +277,7 @@
         <li><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
         <li><a href="pricing.html" data-i18n="nav.pricing">Packages</a></li>
         <li><a href="process.html" data-i18n="nav.process">Process</a></li>
-        <li><a href="order.html" data-i18n="nav.order">অর্ডার করুন</a></li>
+        <li><a href="order.html" data-i18n="nav.order">Start a Project</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </div>
@@ -284,9 +294,8 @@
     <div class="footer-col">
       <h4 data-i18n="footer.contact">Contact</h4>
       <ul class="footer-contact">
-        <li><span aria-hidden="true">✉</span> <a href="mailto:nymtech.official@gmail.com">nymtech.official@gmail.com</a></li>
-        <li><span aria-hidden="true">◉</span> <a href="https://wa.me/8801806240910" id="whatsappFooter" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><span aria-hidden="true">⌘</span> <a href="https://github.com/Nayeem9official" target="_blank" rel="noopener">GitHub</a></li>
+        <li><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:nymtech.official@gmail.com">nymtech.official@gmail.com</a></li>
+        <li><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> <a href="https://wa.me/8801806240910" id="whatsappFooter" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
     </div>
   </div>
@@ -297,7 +306,7 @@
   </div>
 </footer>
 
-<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="./app.js"></script>

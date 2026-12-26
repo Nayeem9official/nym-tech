@@ -4,6 +4,51 @@
   const WORKER_URL = "https://nym-tech-ai.md-nayeem9official-cd2.workers.dev/";
   const WHATSAPP_NUMBER = "8801806240910";
 
+  // ---------- Text in both languages ----------
+  const TEXT = {
+  "en": {
+    "status": "Online | NYM TECH Virtual Assistant",
+    "greet": "Hello! I am <b>NYM AI</b>, the NYM TECH virtual assistant. How can I help with a website, online store or custom software for your business?",
+    "services": "Services",
+    "portfolio": "Live portfolio",
+    "quote": "Start a project",
+    "whatsapp": "WhatsApp",
+    "placeholder": "Type your question...",
+    "send": "Send",
+    "close": "Close chat",
+    "open": "Open NYM AI chat",
+    "typing": "Typing...",
+    "aServices": "Our main services:\n1. Business Website\n2. E-commerce Website\n3. Education Website\n4. Management System\n5. Custom Web App\n6. Website Maintenance\n\nWhich kind of project are you interested in?",
+    "aPortfolio": "Live demo projects:\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nSee the Portfolio page for details.",
+    "aQuote": "Briefly describe your idea: the type of website or app, the features you need and your approximate budget.",
+    "aWhatsapp": "To talk directly or confirm an order, use this link:\n",
+    "waLink": "Message us on WhatsApp",
+    "noReply": "Sorry, no answer was received. Please use the Contact page or WhatsApp.",
+    "netError": "The assistant could not connect because of a network problem. Please use the WhatsApp button below."
+  },
+  "bn": {
+    "status": "অনলাইন | NYM TECH ভার্চুয়াল অ্যাসিস্ট্যান্ট",
+    "greet": "আসসালামু আলাইকুম! আমি <b>NYM AI</b>, NYM TECH-এর ভার্চুয়াল অ্যাসিস্ট্যান্ট। আপনার ব্যবসার ওয়েবসাইট, অনলাইন শপ বা কাস্টম সফটওয়্যারে কীভাবে সাহায্য করতে পারি?",
+    "services": "সার্ভিস সমূহ",
+    "portfolio": "লাইভ পোর্টফোলিও",
+    "quote": "প্রজেক্ট শুরু করুন",
+    "whatsapp": "WhatsApp",
+    "placeholder": "আপনার প্রশ্ন লিখুন...",
+    "send": "পাঠান",
+    "close": "চ্যাট বন্ধ করুন",
+    "open": "NYM AI চ্যাট খুলুন",
+    "typing": "টাইপ করছে...",
+    "aServices": "আমাদের প্রধান সার্ভিস:\n1. বিজনেস ওয়েবসাইট\n2. ই-কমার্স ওয়েবসাইট\n3. এডুকেশন ওয়েবসাইট\n4. ম্যানেজমেন্ট সিস্টেম\n5. কাস্টম ওয়েব অ্যাপ\n6. ওয়েবসাইট রক্ষণাবেক্ষণ\n\nকোন ধরনের প্রজেক্টে আগ্রহী?",
+    "aPortfolio": "লাইভ ডেমো প্রজেক্ট:\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nবিস্তারিত দেখতে Portfolio পেজ দেখুন।",
+    "aQuote": "আপনার আইডিয়া সংক্ষেপে লিখুন: কী ধরনের ওয়েবসাইট বা অ্যাপ, কী ফিচার লাগবে এবং আনুমানিক বাজেট।",
+    "aWhatsapp": "সরাসরি কথা বলতে বা অর্ডার কনফার্ম করতে এই লিংক ব্যবহার করুন:\n",
+    "waLink": "WhatsApp-এ মেসেজ পাঠান",
+    "noReply": "দুঃখিত, উত্তর পাওয়া যায়নি। Contact পেজ বা WhatsApp ব্যবহার করুন।",
+    "netError": "নেটওয়ার্ক সমস্যার কারণে সংযোগ হয়নি। নিচের WhatsApp বাটন ব্যবহার করুন।"
+  }
+};
+  const lang = () => (document.documentElement.getAttribute("lang") === "bn" ? "bn" : "en");
+
   // ---------- CSS (Dark + Gradient + Soft Glow) ----------
   const css = `
   #nym-chat-widget {
@@ -42,7 +87,7 @@
   #nym-chat-header span {
     font-size: 11px; color: #bfdbfe; display: block; margin-top: 2px;
   }
-  #nym-chat-header span::before { content: "● "; color: #34d399; }
+  #nym-chat-header span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #34d399; }
   #nym-chat-close {
     background: rgba(255,255,255,.08); border: none; color: #e2e8f0;
     width: 28px; height: 28px; border-radius: 8px; font-size: 18px; cursor: pointer;
@@ -127,25 +172,25 @@
       <div id="nym-chat-header">
         <div>
           <h4>NYM AI</h4>
-          <span>Online | NYM TECH Virtual Assistant</span>
+          <span data-chat="status"></span>
         </div>
-        <button id="nym-chat-close" aria-label="Close chat">&times;</button>
+        <button id="nym-chat-close" aria-label="Close chat"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="nym-chat-messages">
-        <div class="nym-msg nym-bot">আসসালামু আলাইকুম! 👋 আমি <b>NYM AI</b>, NYM TECH-এর ভার্চুয়াল অ্যাসিস্ট্যান্ট। আপনার ব্যবসার জন্য ওয়েবসাইট, ই-কমার্স বা কাস্টম সফটওয়্যার তৈরিতে কীভাবে সাহায্য করতে পারি?</div>
+        <div class="nym-msg nym-bot" data-chat="greet"></div>
       </div>
       <div id="nym-quick-btns">
-        <button class="nym-qbtn" data-key="services">🛠 সার্ভিস সমূহ</button>
-        <button class="nym-qbtn" data-key="portfolio">💼 লাইভ পোর্টফোলিও</button>
-        <button class="nym-qbtn" data-key="quote">🚀 প্রজেক্ট শুরু করুন</button>
-        <button class="nym-qbtn" data-key="whatsapp">💬 WhatsApp</button>
+        <button class="nym-qbtn" data-key="services" data-chat="services"></button>
+        <button class="nym-qbtn" data-key="portfolio" data-chat="portfolio"></button>
+        <button class="nym-qbtn" data-key="quote" data-chat="quote"></button>
+        <button class="nym-qbtn" data-key="whatsapp" data-chat="whatsapp"></button>
       </div>
       <form id="nym-chat-form">
-        <input type="text" id="nym-chat-input" placeholder="আপনার প্রশ্ন লিখুন..." autocomplete="off" required />
-        <button type="submit" id="nym-chat-send">Send</button>
+        <input type="text" id="nym-chat-input" autocomplete="off" required />
+        <button type="submit" id="nym-chat-send" data-chat="send"></button>
       </form>
     </div>
-    <button id="nym-chat-toggle" aria-label="Open NYM AI Chat">💬</button>
+    <button id="nym-chat-toggle" aria-label="Open NYM AI Chat"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
   </div>
   `;
 
@@ -163,12 +208,29 @@
   const chatForm = document.getElementById("nym-chat-form");
   const chatInput = document.getElementById("nym-chat-input");
 
-  const quickReplies = {
-    services: "আমাদের প্রধান সার্ভিসসমূহ:\n1. Business & Agency Website\n2. E-Commerce Store\n3. Custom Web App (SaaS, POS, Restaurant)\n4. Business Management Software\n\nআপনি কোন ধরনের প্রজেক্ট বানাতে আগ্রহী?",
-    portfolio: "আমাদের সাম্প্রতিক লাইভ ডেমো প্রজেক্টসমূহ:\n• MarketFlow (Multi-Vendor SaaS)\n• DineFlow (Restaurant QR App)\n• Moniria Enterprise (Business System)\n• SchoolHub (Student Toolkit)\n\nবিস্তারিত দেখতে পেজের Portfolio সেকশন দেখুন!",
-    quote: "দারুণ! আপনার প্রজেক্টের আইডিয়াটি সংক্ষেপে লিখুন (যেমন: কী ধরনের ওয়েবসাইট/অ্যাপ, কী কী ফিচার লাগবে এবং আনুমানিক বাজেট)—আমি আপনাকে সেরা সমাধানটি সাজেস্ট করছি।",
-    whatsapp: `সরাসরি কথা বলতে ও অর্ডার কনফার্ম করতে নিচের লিংকে ক্লিক করুন:\n👉 <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">WhatsApp-এ মেসেজ পাঠান</a>`
-  };
+  // Fixed messages carry a data-chat key, so they can be redrawn when the language changes.
+  function paint(el) {
+    const key = el.getAttribute("data-chat");
+    const t = TEXT[lang()];
+    if (key === "greet") el.innerHTML = t.greet;
+    else if (key === "aWhatsapp") {
+      el.textContent = t.aWhatsapp;
+      const link = document.createElement("a");
+      link.href = "https://wa.me/" + WHATSAPP_NUMBER;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = t.waLink;
+      el.appendChild(link);
+    } else el.textContent = t[key];
+  }
+
+  function localise() {
+    const t = TEXT[lang()];
+    document.querySelectorAll("#nym-chat-widget [data-chat]").forEach(paint);
+    chatInput.placeholder = t.placeholder;
+    closeBtn.setAttribute("aria-label", t.close);
+    toggleBtn.setAttribute("aria-label", t.open);
+  }
 
   toggleBtn.addEventListener("click", () => {
     chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
@@ -184,11 +246,21 @@
     return div;
   }
 
+  function appendFixed(key, sender) {
+    const div = appendMessage("", sender);
+    div.setAttribute("data-chat", key);
+    paint(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    return div;
+  }
+
+  const answers = { services: "aServices", portfolio: "aPortfolio", quote: "aQuote", whatsapp: "aWhatsapp" };
+
   document.querySelectorAll(".nym-qbtn").forEach(btn => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-key");
-      appendMessage(btn.textContent, "user");
-      setTimeout(() => appendMessage(quickReplies[key], "bot", key === "whatsapp"), 200);
+      appendFixed(key, "user");
+      setTimeout(() => appendFixed(answers[key], "bot"), 200);
     });
   });
 
@@ -198,17 +270,28 @@
     if (!text) return;
     appendMessage(text, "user");
     chatInput.value = "";
-    const loadingMsg = appendMessage("টাইপ করছে...", "bot");
+    const loadingMsg = appendFixed("typing", "bot");
+    const language = lang();
     try {
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({ message: language === "en" ? text + "\n\n(Please reply in English.)" : text, language })
       });
       const data = await res.json();
-      loadingMsg.textContent = data.reply || "দুঃখিত, উত্তর পাওয়া যায়নি। দয়া করে Contact সেকশন বা WhatsApp ব্যবহার করুন।";
+      if (data.reply) {
+        loadingMsg.removeAttribute("data-chat");
+        loadingMsg.textContent = data.reply;
+      } else {
+        loadingMsg.setAttribute("data-chat", "noReply");
+        paint(loadingMsg);
+      }
     } catch (err) {
-      loadingMsg.textContent = "নেটওয়ার্ক সমস্যার কারণে AI সংযুক্ত হতে পারেনি। সরাসরি যোগাযোগের জন্য নিচের 'WhatsApp' বাটনে ক্লিক করুন।";
+      loadingMsg.setAttribute("data-chat", "netError");
+      paint(loadingMsg);
     }
   });
+
+  new MutationObserver(localise).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  localise();
 })();

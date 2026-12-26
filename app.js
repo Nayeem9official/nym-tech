@@ -34,17 +34,25 @@
   const themeToggle = $("themeToggle");
   const mobileThemeToggle = $("mobileThemeToggle");
 
+  const ICON_MOON = '<svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  const ICON_GLOBE = '<svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>';
+  const ICON_SUN = '<svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>';
+
+  function setThemeLabel(theme, isBangla) {
+    const dark = theme === "dark";
+    const label = dark ? (isBangla ? "লাইট" : "Light") : (isBangla ? "ডার্ক" : "Dark");
+    mobileThemeToggle.innerHTML = (dark ? ICON_SUN : ICON_MOON) + " " + label;
+  }
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#050814" : "#F8FAFC");
     try { localStorage.setItem("nym_theme", theme); } catch (e) {}
-    if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (themeToggle) themeToggle.innerHTML = theme === "dark" ? ICON_SUN : ICON_MOON;
     if (mobileThemeToggle) {
       const isBangla = document.documentElement.getAttribute("lang") === "bn";
-      mobileThemeToggle.textContent = theme === "dark"
-        ? (isBangla ? "☀️ লাইট" : "☀️ Light")
-        : (isBangla ? "🌙 ডার্ক" : "🌙 Dark");
+      setThemeLabel(theme, isBangla);
     }
   }
 
@@ -67,6 +75,111 @@
   // =========================================================
   const translations = {
     bn: {
+      "nf.home": "হোমপেজে ফিরে যান",
+      "nf.text": "লিংকটি ভুল হতে পারে অথবা পেজটি সরানো হয়েছে।",
+      "nf.title": "এই পেজটি খুঁজে পাওয়া যায়নি।",
+      "nf.label": "পেজ পাওয়া যায়নি",
+      "o.50": "পরামর্শ প্রয়োজন? WhatsApp-এ কথা বলুন",
+      "o.49": "চূড়ান্ত মূল্য কাজের পরিধি বুঝে জানানো হবে।",
+      "o.48": "আলোচনা সাপেক্ষে",
+      "o.47": "প্রাথমিক মূল্য",
+      "o.46": "সার্ভিস নির্বাচন করলে আপনার অর্ডারের সারাংশ এখানে দেখা যাবে।",
+      "o.45": "অর্ডার সারাংশ",
+      "o.44": "WhatsApp-এ অর্ডার পাঠান",
+      "o.43": "পরবর্তী ধাপ",
+      "o.42": "আগের ধাপ",
+      "o.41": "“WhatsApp-এ অর্ডার পাঠান” চাপলে আপনার তথ্যসহ WhatsApp খুলবে। সেখানে আপনাকে নিজে Send চাপতে হবে।",
+      "o.40": "শেষ ধাপ:",
+      "o.39": "WhatsApp-এ পাঠানোর আগে আপনার অর্ডারের তথ্য ভালোভাবে দেখে নিন। কোনো পরিবর্তন করতে চাইলে আগের ধাপে ফিরে যেতে পারবেন।",
+      "o.38": "অতিরিক্ত কোনো নির্দেশনা (ঐচ্ছিক)",
+      "o.37": "পছন্দের ওয়েবসাইটের লিংক (ঐচ্ছিক)",
+      "o.36": "জরুরি",
+      "o.35": "১–২ মাসের মধ্যে",
+      "o.34": "৩–৪ সপ্তাহের মধ্যে",
+      "o.33": "১–২ সপ্তাহের মধ্যে",
+      "o.32": "সময় নিয়ে করা যাবে",
+      "o.31": "কখনের মধ্যে প্রয়োজন?",
+      "o.30": "আলোচনা সাপেক্ষে",
+      "o.29": "৳ ৫০,০০০+",
+      "o.28": "৳ ২০,০০০ – ৫০,০০০",
+      "o.27": "৳ ১০,০০০ – ২০,০০০",
+      "o.26": "৳ ৫,০০০ – ১০,০০০",
+      "o.25": "৳ ৩,০০০ – ৫,০০০",
+      "o.24": "এখনো নির্ধারণ করিনি",
+      "o.23": "আপনার আনুমানিক বাজেট",
+      "o.22": "ইমেইল (ঐচ্ছিক)",
+      "o.21": "WhatsApp নম্বর",
+      "o.20": "ব্যবসা / প্রতিষ্ঠানের নাম",
+      "o.19": "আপনার নাম",
+      "o.18": "আপনার বাজেট ও সময় জানালে প্রজেক্টের উপযুক্ত পরিকল্পনা করতে সুবিধা হবে। সঠিক বাজেট না জানলেও সমস্যা নেই।",
+      "o.17": "প্রতিটি সার্ভিসের জন্য আলাদা প্যাকেজ ও ফিচার নির্বাচন করতে পারবেন। প্যাকেজ বেছে নিলে প্রস্তাবিত ফিচারগুলো নিজে থেকেই সিলেক্ট হবে।",
+      "o.16": "বিদ্যমান ওয়েবসাইটের আপডেট ও রক্ষণাবেক্ষণ",
+      "o.15": "আপনার নির্দিষ্ট কাজের জন্য কাস্টম ওয়েব অ্যাপ",
+      "o.14": "দৈনন্দিন কাজ, হিসাব ও তথ্য ব্যবস্থাপনা",
+      "o.13": "স্কুল, কোচিং ও শিক্ষা প্রতিষ্ঠানের ওয়েবসাইট",
+      "o.12": "অনলাইনে পণ্য প্রদর্শন ও অর্ডার গ্রহণ",
+      "o.11": "ব্যবসা বা প্রতিষ্ঠানের পরিচিতিমূলক ওয়েবসাইট",
+      "o.10": "একাধিক সার্ভিসও নির্বাচন করতে পারবেন। যেগুলো নির্বাচন করবেন, শুধু সেগুলোর বিস্তারিত পরের ধাপে দেখানো হবে।",
+      "o.9": "২৫%",
+      "o.8": "আপনার প্রয়োজনীয় সার্ভিস বেছে নিন",
+      "o.7": "ধাপ ১ / ৪",
+      "o.6": "WhatsApp-এ অর্ডার",
+      "o.5": "নিজের মতো কাস্টমাইজ",
+      "o.4": "সহজ নির্বাচন",
+      "o.3": "আপনার প্রয়োজনীয় সার্ভিস বেছে নিন। আমরা আপনার নির্বাচনের ভিত্তিতে প্রয়োজনীয় প্রশ্ন ও অপশন দেখাব।",
+      "o.2": "আমাদের ডিজিটাল সমাধান",
+      "o.1": "আপনার আইডিয়া,",
+      "f.t4": "সময় নমনীয়",
+      "f.t3": "১–৩ মাস",
+      "f.t2": "২–৪ সপ্তাহ",
+      "f.t1": "১ সপ্তাহের মধ্যে",
+      "f.t0": "সময়সীমা নির্বাচন করুন",
+      "f.b1": "এখনো ঠিক করিনি",
+      "f.b0": "বাজেট নির্বাচন করুন",
+      "f.timeline": "প্রত্যাশিত সময়সীমা",
+      "f.budget": "আনুমানিক বাজেট",
+      "cs.sh.s": "একটি শিক্ষামূলক ওয়েব প্ল্যাটফর্ম, যা স্কুলের তথ্য সহজভাবে সাজিয়ে দেয়।",
+      "cs.sh.p": "স্কুলের তথ্য এক জায়গায় গোছানো না থাকলে ব্যবহার করা কঠিন।",
+      "cs.stack": "ব্যবহৃত প্রযুক্তি",
+      "cs.tr.s": "ব্রাউজারভিত্তিক অনুবাদ টুল, যা অনুবাদ API-র সঙ্গে যুক্ত এবং সহজ ইন্টারফেসে তৈরি।",
+      "cs.solution": "কারিগরি সমাধান",
+      "cs.tr.p": "ভিন্ন ভাষায় কাজ করতে হলে দ্রুত ও সহজ অনুবাদের উপায় দরকার।",
+      "cs.problem": "ব্যবসায়িক সমস্যা",
+      "cs.moniria": "ব্যবসা ব্যবস্থাপনার একটি প্রজেক্ট। পূর্ণাঙ্গ কেস স্টাডি প্রস্তুত হচ্ছে।",
+      "ab.founder": "NYM TECH বর্তমানে প্রতিষ্ঠাতার পরিচালনায় চলে, তাই দায়িত্ব স্পষ্ট। কোনো প্রজেক্টে বিশেষজ্ঞ সহায়তা লাগলে আপনাকে জানানো হয়।",
+      "ab.how": "প্রজেক্ট যেভাবে এগোয়",
+      "ab.intro": "NYM TECH একটি স্বাধীন ডিজিটাল ইঞ্জিনিয়ারিং স্টুডিও। মূল ভাবনা সহজ: ব্যবহারকারী ও পরবর্তী রক্ষণাবেক্ষণকারী, দুজনের কাছেই সফটওয়্যার বোধগম্য হওয়া উচিত।",
+      "ab.title": "যত্নে তৈরি, স্পষ্টভাবে বোঝানো।",
+      "ab.s04.d": "মূল ফিচার যাচাই করে নথিসহ হস্তান্তর করা হয়।",
+      "ab.s04.t": "পরীক্ষা ও হস্তান্তর",
+      "ab.s03.d": "প্রতিটি ধাপে অগ্রগতি দেখে মতামত দিতে পারেন।",
+      "ab.s03.t": "ধাপে ধাপে তৈরি",
+      "ab.s02.d": "কাজ শুরুর আগে ডেলিভারি, ফি, ধাপ ও সময়সীমা লিখিত হয়।",
+      "ab.s02.t": "স্কোপ চূড়ান্ত করা",
+      "ab.s01.d": "প্রথমে ব্যবসার সমস্যা ও ব্যবহারকারীদের বোঝা হয়।",
+      "ab.s01.t": "বোঝা",
+      "ab.p.d": "আগে ছোট স্ক্রিনের জন্য পরিকল্পনা, আর ইন্টারফেস রাখা হয় হালকা।",
+      "ab.p.t": "মোবাইল-ফার্স্ট পারফরম্যান্স",
+      "ab.d.d": "বাস্তবসম্মত স্কোপ অনুযায়ী সময়সীমা লিখিতভাবে ঠিক হয়। তারিখ ঝুঁকিতে পড়লে আগেই জানানো হয়।",
+      "ab.d.t": "সময়মতো ডেলিভারি",
+      "ab.m.d": "যিনি প্রজেক্ট তৈরি করছেন তাঁর সঙ্গেই সরাসরি কথা, ঝুঁকি ও পরিবর্তন আগেভাগে জানানো হয়।",
+      "ab.m.t": "স্বচ্ছ যোগাযোগ",
+      "ab.c.d": "গোছানো ও পাঠযোগ্য কোড, যাতে পরে রক্ষণাবেক্ষণ ও সম্প্রসারণ করা যায়।",
+      "ab.c.t": "পরিচ্ছন্ন কোড আর্কিটেকচার",
+      "std.c4.text": "মালিকানা হস্তান্তর ও সাপোর্টের মেয়াদ লিখিত চুক্তিতে উল্লেখ থাকে।",
+      "std.c4.title": "পূর্ণ মালিকানা ও লঞ্চ-পরবর্তী সাপোর্ট",
+      "std.c3.text": "আগে মোবাইলের জন্য ডিজাইন করা হয়, লোডিং গতির দিকে নজর রেখে।",
+      "std.c3.title": "পারফরম্যান্স ও মোবাইল-ফার্স্ট",
+      "std.c2.text": "নির্ধারিত ধাপ অনুযায়ী পেমেন্ট, তাই পরের ধাপের আগে অগ্রগতি যাচাই করতে পারবেন।",
+      "std.c2.title": "ধাপভিত্তিক পেমেন্ট",
+      "std.c1.text": "কাজ শুরুর আগেই ডেলিভারি, ফি ও সময়সীমা লিখিতভাবে ঠিক করা হয়।",
+      "std.c1.title": "লিখিত স্কোপ ও নির্দিষ্ট সময়সীমা",
+      "std.sub": "প্রতিটি প্রজেক্ট কীভাবে পরিচালিত হয়, তা আগে থেকেই জানুন।",
+      "std.title": "ক্লায়েন্ট সুরক্ষা ও মান",
+      "metric.m4": "ঝুঁকিমুক্ত পেমেন্ট",
+      "metric.m3": "সরাসরি উত্তর দেওয়ার সময়",
+      "metric.m2": "কাস্টম কোড",
+      "metric.m1": "বাছাইকৃত ওয়েব প্রজেক্ট",
       "splash.tagline": "Building Digital Experiences...",
       "nav.home": "হোম",
       "nav.about": "আমাদের সম্পর্কে",
@@ -122,13 +235,13 @@
       "home.services.s1": "আপনার ব্র্যান্ড, পণ্য ও সার্ভিসের জন্য পেশাদার অনলাইন ঠিকানা।",
       "home.services.s2": "পণ্য প্রদর্শন করুন এবং ক্রেতাদের অর্ডার করা সহজ করুন।",
       "home.services.s3": "আপনার কাজের ধরন অনুযায়ী তৈরি প্রয়োজনভিত্তিক টুল ও সিস্টেম।",
-      "home.learn": "সার্ভিস দেখুন →",
+      "home.learn": "সার্ভিস দেখুন",
       "home.services.all": "সব সার্ভিস দেখুন",
       "home.projects.pill": "নির্বাচিত কাজ",
       "home.projects.title": "আইডিয়া থেকে কার্যকর ডিজিটাল পণ্য।",
       "home.projects.sub": "ব্যবহারিক ডিজিটাল অভিজ্ঞতার প্রতি আমাদের মনোযোগের কিছু উদাহরণ।",
       "home.projects.all": "সব প্রজেক্ট দেখুন",
-      "home.project.open": "প্রজেক্টের বিস্তারিত দেখুন ↗",
+      "home.project.open": "প্রজেক্টের বিস্তারিত দেখুন",
       "home.process.pill": "পরিষ্কার কর্মপদ্ধতি",
       "home.process.title": "প্রথম আলোচনা থেকে চূড়ান্ত প্রকাশ পর্যন্ত।",
       "home.process.sub": "প্রতিটি ধাপে আপনি আপডেট থাকবেন। আমরা পরিকল্পনা করি, তৈরি করি, পরীক্ষা করি এবং বুঝিয়ে হস্তান্তর করি।",
@@ -136,7 +249,7 @@
       "home.cta.pill": "কোনো আইডিয়া আছে?",
       "home.cta.title": "চলুন অর্থবহ কিছু তৈরি করি।",
       "home.cta.sub": "আপনার পরিকল্পনার কথা জানান। সঠিক ডিজিটাল সমাধান খুঁজে পেতে আমরা সাহায্য করব।",
-      "home.cta.button": "কথা শুরু করুন →",
+      "home.cta.button": "কথা শুরু করুন",
       "explorer.pill": "আরও ঘুরে দেখুন",
       "explorer.title": "এবার কোথায় যেতে চান?",
       "explorer.sub": "সব পেজ এখানেই রয়েছে—আপনার প্রয়োজনীয় তথ্য বেছে নিন।",
@@ -147,20 +260,20 @@
       "hero.title1": "আমরা তৈরি করি",
       "hero.title2": "ব্যবসার জন্য",
       "hero.title3": "ডিজিটাল সমাধান",
-      "hero.im": "NYM TECH —",
+      "hero.im": "NYM TECH",
       "hero.desc": "ব্যবসার ওয়েবসাইট, ই-কমার্স প্ল্যাটফর্ম এবং কাস্টম ওয়েব অ্যাপ্লিকেশনের মাধ্যমে আপনার ব্যবসার ডিজিটাল কার্যক্রমকে আরও কার্যকর করতে সাহায্য করি।",
       "hero.cta1": "আমাদের সঙ্গে যোগাযোগ করুন",
-      "hero.cta2": "পোর্টফোলিও দেখুন",
-      "hero.cta3": "সব পেজ ঘুরে দেখুন ↓",
+      "hero.cta2": "কাজ দেখুন",
+      "hero.cta3": "সব পেজ ঘুরে দেখুন",
 
       "about.pill": "NYM TECH সম্পর্কে",
       "about.model.pill": "স্বতন্ত্রভাবে পরিচালিত",
-      "about.model.title": "সরাসরি যোগাযোগ। স্পষ্ট দায়িত্ব।",
+      "about.model.title": "সরাসরি সহযোগিতা, স্পষ্ট দায়িত্ব।",
       "about.model.desc": "NYM TECH বর্তমানে প্রতিষ্ঠাতার নেতৃত্বে পরিচালিত হয়, তাই যোগাযোগ সরাসরি এবং দায়িত্ব পরিষ্কার। প্রতিটি প্রজেক্ট সম্মত কাজের পরিধি ও বাস্তবসম্মত সক্ষমতা অনুযায়ী পরিকল্পনা করা হয়। স্টুডিও বড় হলে প্রয়োজন অনুযায়ী বিশেষজ্ঞ যুক্ত হতে পারেন—এ ধরনের সহযোগিতার পরিবর্তন ক্লায়েন্টকে আগে থেকেই জানানো হবে।",
-      "about.model.point1": "✓ সরাসরি একজনের সঙ্গে যোগাযোগ",
-      "about.model.point2": "✓ কাজের পরিধি ও প্রত্যাশা পরিষ্কার",
-      "about.model.point3": "✓ নিয়মিত অগ্রগতি ও হস্তান্তর",
-      "about.model.cta": "প্রজেক্ট নিয়ে কথা বলুন ↗",
+      "about.model.point1": "সরাসরি একজনের সঙ্গে যোগাযোগ",
+      "about.model.point2": "কাজের পরিধি ও প্রত্যাশা পরিষ্কার",
+      "about.model.point3": "নিয়মিত অগ্রগতি ও হস্তান্তর",
+      "about.model.cta": "প্রজেক্ট নিয়ে কথা বলুন",
 
       "about.title1": "আইডিয়াকে নিয়ে আসি",
       "about.title2": "বাস্তবতায়।",
@@ -174,9 +287,9 @@
       "about.f3.desc": "হালকা ও কার্যকর অ্যাপ্লিকেশন।",
       "about.f4.title": "ক্রিয়েটিভ চিন্তা",
       "about.f4.desc": "আইডিয়াকে কাজের ডিজিটাল প্রোডাক্টে রূপান্তর।",
-      "about.mission.title": "🎯 আমাদের লক্ষ্য",
+      "about.mission.title": "আমাদের লক্ষ্য",
       "about.mission.desc": "সৃজনশীল ও বাস্তবসম্মত ডিজিটাল সমাধানের মাধ্যমে আধুনিক প্রযুক্তিকে সবার জন্য সহজলভ্য করা।",
-      "about.vision.title": "👁️ আমাদের ভিশন",
+      "about.vision.title": "আমাদের ভিশন",
       "about.vision.desc": "এমন কাজের ডিজিটাল অভিজ্ঞতা তৈরি করা যা দৈনন্দিন কাজকে সহজ করে।",
 
       "services.pill": "আমাদের সার্ভিস",
@@ -213,7 +326,7 @@
       "portfolio.p5.desc": "রেস্টুরেন্ট ও খাবার-সংক্রান্ত অভিজ্ঞতাকে সহজ ও গোছানো করার উদ্দেশ্যে তৈরি একটি ডিজিটাল অ্যাপ প্রজেক্ট।",
       "portfolio.p6.title": "NYM Store",
       "portfolio.p6.desc": "ব্র্যান্ডেড অনলাইন শপিং অভিজ্ঞতায় পণ্য দেখার জন্য তৈরি একটি অনলাইন স্টোর প্রজেক্ট।",
-      "portfolio.live": "লাইভ ডেমো",
+      "portfolio.live": "লাইভ প্রিভিউ",
       "portfolio.details": "বিস্তারিত দেখুন",
       "portfolio.filter.all": "সব প্রজেক্ট",
       "portfolio.filter.web": "ওয়েবসাইট",
@@ -239,15 +352,15 @@
       "process.title": "আইডিয়া থেকে লঞ্চ।",
       "process.sub": "আপনার আইডিয়াকে বাস্তবসম্মত ডিজিটাল সমাধানে রূপ দিতে আমরা একটি সহজ প্রক্রিয়া অনুসরণ করি।",
       "process.s1.title": "আইডিয়া",
-      "process.s1.desc": "আপনার লক্ষ্য ও চাহিদা বোঝা।",
+      "process.s1.desc": "আপনার লক্ষ্য, প্রস্তাবিত স্কোপ, ফি ও সময়সীমার লিখিত সারাংশ পাবেন, তাই কিসে সম্মত হচ্ছেন তা জানা থাকবে।",
       "process.s2.title": "ডিজাইন",
-      "process.s2.desc": "স্ট্রাকচার, UI ও ইউজার এক্সপেরিয়েন্স পরিকল্পনা।",
+      "process.s2.desc": "পেজ কাঠামো ও ইন্টারফেস লেআউট দেখে মতামত দেবেন, তাই কোডিং শুরুর আগেই পরিবর্তন করা যায়।",
       "process.s3.title": "ডেভেলপমেন্ট",
-      "process.s3.desc": "আধুনিক ওয়েব প্রযুক্তি দিয়ে সমাধান নির্মাণ।",
+      "process.s3.desc": "নির্ধারিত ধাপে চালু প্রিভিউ পাবেন, তাই তৈরি হওয়ার সময়ই ব্যবহার করে দেখতে পারবেন।",
       "process.s4.title": "টেস্টিং",
-      "process.s4.desc": "পারফরম্যান্স, রেসপন্সিভনেস ও বাগ পরীক্ষা।",
+      "process.s4.desc": "মোবাইল ও ডেস্কটপে যাচাই করা সংস্করণ পাবেন, মূল ফর্ম ও ফিচার পরীক্ষা করে পাওয়া সমস্যা ঠিক করা হয়।",
       "process.s5.title": "ডেলিভারি",
-      "process.s5.desc": "চূড়ান্ত প্রোডাক্ট লঞ্চ ও সাপোর্ট প্রদান।",
+      "process.s5.desc": "চালু প্রজেক্ট, সম্মত অ্যাক্সেস ও ব্যবহার নির্দেশনা পাবেন; সাপোর্ট থাকবে চুক্তি অনুযায়ী।",
 
       "contact.pill": "যোগাযোগ — আপনার প্রজেক্ট নিয়ে কথা বলি",
       "contact.title": "চলুন যুক্ত হই",
@@ -284,6 +397,111 @@
       "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
     },
     en: {
+      "nf.home": "Back to homepage",
+      "nf.text": "The link may be wrong, or the page may have moved.",
+      "nf.title": "This page could not be found.",
+      "nf.label": "Page not found",
+      "o.50": "Need advice? Talk on WhatsApp",
+      "o.49": "The final price is confirmed once the scope is clear.",
+      "o.48": "Open to discussion",
+      "o.47": "Starting price",
+      "o.46": "Select a service to see your order summary here.",
+      "o.45": "Order summary",
+      "o.44": "Send order on WhatsApp",
+      "o.43": "Next step",
+      "o.42": "Previous step",
+      "o.41": "Choosing “Send order on WhatsApp” opens WhatsApp with your details. You still need to press Send there.",
+      "o.40": "Last step:",
+      "o.39": "Check your order details before sending on WhatsApp. You can go back to make changes.",
+      "o.38": "Any extra instructions (optional)",
+      "o.37": "Link to a website you like (optional)",
+      "o.36": "Urgent",
+      "o.35": "Within 1–2 months",
+      "o.34": "Within 3–4 weeks",
+      "o.33": "Within 1–2 weeks",
+      "o.32": "No fixed rush",
+      "o.31": "When do you need it?",
+      "o.30": "Open to discussion",
+      "o.29": "BDT 50,000+",
+      "o.28": "BDT 20,000 – 50,000",
+      "o.27": "BDT 10,000 – 20,000",
+      "o.26": "BDT 5,000 – 10,000",
+      "o.25": "BDT 3,000 – 5,000",
+      "o.24": "Not decided yet",
+      "o.23": "Your estimated budget",
+      "o.22": "Email (optional)",
+      "o.21": "WhatsApp number",
+      "o.20": "Business / organisation name",
+      "o.19": "Your name",
+      "o.18": "Your budget and timing help us plan the project. It is fine if you are not sure of the exact budget.",
+      "o.17": "Choose a package and features for each service. Picking a package selects its suggested features.",
+      "o.16": "Updates and upkeep for an existing website",
+      "o.15": "A custom web app for your specific work",
+      "o.14": "Manage daily work, accounts and information",
+      "o.13": "Websites for schools, coaching centres and institutions",
+      "o.12": "Show products online and take orders",
+      "o.11": "An introductory website for a business or organisation",
+      "o.10": "You can select more than one service. Only the services you pick are detailed in the next step.",
+      "o.9": "25%",
+      "o.8": "Choose the services you need",
+      "o.7": "Step 1 of 4",
+      "o.6": "Order on WhatsApp",
+      "o.5": "Customise your way",
+      "o.4": "Easy selection",
+      "o.3": "Choose the services you need. We will show the relevant questions and options based on your choice.",
+      "o.2": "our digital solution",
+      "o.1": "Your idea,",
+      "f.t4": "Flexible",
+      "f.t3": "1–3 months",
+      "f.t2": "2–4 weeks",
+      "f.t1": "Within 1 week",
+      "f.t0": "Select a timeline",
+      "f.b1": "Not decided yet",
+      "f.b0": "Select a budget range",
+      "f.timeline": "Expected Timeline",
+      "f.budget": "Estimated Budget",
+      "cs.sh.s": "An educational web platform that organises school information in a user-friendly layout.",
+      "cs.sh.p": "School-related information is harder to use when it is not organised in one place.",
+      "cs.stack": "Tech Stack",
+      "cs.tr.s": "A browser-based translation tool that connects to a translation API, with a deliberately simple interface.",
+      "cs.solution": "Technical Solution",
+      "cs.tr.p": "People who work across languages need a quick, simple way to translate text.",
+      "cs.problem": "Business Problem",
+      "cs.moniria": "A business management project. The full case study is being prepared.",
+      "ab.founder": "NYM TECH is currently led by its founder, so responsibility is clear. If a project needs specialist support, that change is communicated to you.",
+      "ab.how": "How a project moves",
+      "ab.intro": "NYM TECH is an independent digital engineering studio. The work rests on a simple idea: software should be easy to understand, both for the people who use it and for whoever maintains it next.",
+      "ab.title": "Built carefully. Explained clearly.",
+      "ab.s04.d": "Key flows are checked, then delivery is documented and handed over.",
+      "ab.s04.t": "Test and hand over",
+      "ab.s03.d": "You review progress at each stage and give feedback while changes are still easy.",
+      "ab.s03.t": "Build in milestones",
+      "ab.s02.d": "Deliverables, fees, milestones and timeline are written down before work begins.",
+      "ab.s02.t": "Agree the scope",
+      "ab.s01.d": "We start with the business problem and the people who will use the product.",
+      "ab.s01.t": "Understand",
+      "ab.p.d": "Interfaces are planned for small screens first and kept lightweight.",
+      "ab.p.t": "Mobile-First Performance",
+      "ab.d.d": "Timelines are agreed in writing around a realistic scope. If something threatens a date, you are told before it passes.",
+      "ab.d.t": "On-Time Delivery",
+      "ab.m.d": "You deal directly with the person building your project, and hear about risks and changes early.",
+      "ab.m.t": "Transparent Communication",
+      "ab.c.d": "Readable, organised code with clear separation of concerns, so it can be maintained and extended.",
+      "ab.c.t": "Clean Code Architecture",
+      "std.c4.text": "Ownership transfer and the support period are set out in your written agreement.",
+      "std.c4.title": "Full Ownership & Post-Launch Support",
+      "std.c3.text": "Layouts are designed for phones first, with attention to loading speed.",
+      "std.c3.title": "Performance & Mobile-First",
+      "std.c2.text": "Payments are tied to agreed stages, so you can review progress before the next one.",
+      "std.c2.title": "Milestone-Based Payments",
+      "std.c1.text": "Deliverables, fees and timeline are agreed in writing before work begins.",
+      "std.c1.title": "Written Scope & Fixed Timeline",
+      "std.sub": "How every project is run, so you know what to expect.",
+      "std.title": "Client Protection & Standards",
+      "metric.m4": "Risk-Free Payments",
+      "metric.m3": "Direct Response Time",
+      "metric.m2": "Custom-Engineered Code",
+      "metric.m1": "Selected Web Projects",
       "splash.tagline": "Building Digital Experiences...",
       "nav.home": "Home",
       "nav.about": "About",
@@ -319,8 +537,8 @@
       "pricing.note": "Final scope, timeline and pricing are confirmed after discussing your project.",
       "nav.process": "Process",
       "nav.contact": "Contact",
-      "nav.order": "Order Now",
-      "hero.order": "Start Order",
+      "nav.order": "Start a Project",
+      "hero.order": "Start a Project",
       "nav.cta": "Let's Talk",
 
       "home.discover.pill": "Explore NYM TECH",
@@ -339,13 +557,13 @@
       "home.services.s1": "A professional online home for your brand, products and services.",
       "home.services.s2": "Showcase products and make it easier for customers to place orders.",
       "home.services.s3": "Purpose-built tools and systems designed for your workflow.",
-      "home.learn": "Explore service →",
+      "home.learn": "Explore service",
       "home.services.all": "View all services",
       "home.projects.pill": "Selected work",
       "home.projects.title": "Ideas turned into useful products.",
       "home.projects.sub": "A few projects that reflect our focus on practical digital experiences.",
       "home.projects.all": "View portfolio",
-      "home.project.open": "View project details ↗",
+      "home.project.open": "View project details",
       "home.process.pill": "A clear process",
       "home.process.title": "From first conversation to final launch.",
       "home.process.sub": "You stay informed at every stage. We plan, build, test and hand over with clarity.",
@@ -353,7 +571,7 @@
       "home.cta.pill": "Have an idea?",
       "home.cta.title": "Let's build something meaningful.",
       "home.cta.sub": "Tell us what you have in mind. We'll help you find the right digital direction.",
-      "home.cta.button": "Start a conversation →",
+      "home.cta.button": "Start a conversation",
       "explorer.pill": "Explore more",
       "explorer.title": "Where would you like to go next?",
       "explorer.sub": "All pages are available here—choose the information you need.",
@@ -364,20 +582,20 @@
       "hero.title1": "We Build Digital Solutions for",
       "hero.title2": "Growing Businesses",
       "hero.title3": "That Need to Move Forward",
-      "hero.im": "NYM TECH —",
+      "hero.im": "NYM TECH",
       "hero.desc": "We build business websites, e-commerce experiences and custom web applications that help teams serve customers, manage work and grow online.",
       "hero.cta1": "Contact Us",
-      "hero.cta2": "View Portfolio",
-      "hero.cta3": "Explore Pages ↓",
+      "hero.cta2": "Explore Work",
+      "hero.cta3": "Explore Pages",
 
       "about.pill": "About NYM TECH",
       "about.model.pill": "Independent & founder-led",
       "about.model.title": "Direct collaboration. Clear ownership.",
       "about.model.desc": "NYM TECH is currently led by its founder, keeping communication direct and responsibility clear. Each project is planned around an agreed scope and realistic capacity. As the studio grows, specialist roles can be added when needed—with any change in project collaboration communicated clearly.",
-      "about.model.point1": "✓ One direct point of contact",
-      "about.model.point2": "✓ Clear scope and expectations",
-      "about.model.point3": "✓ Progress updates and handover",
-      "about.model.cta": "Discuss your project ↗",
+      "about.model.point1": "One direct point of contact",
+      "about.model.point2": "Clear scope and expectations",
+      "about.model.point3": "Progress updates and handover",
+      "about.model.cta": "Discuss your project",
 
       "about.title1": "Bringing ideas to",
       "about.title2": "reality.",
@@ -391,9 +609,9 @@
       "about.f3.desc": "Lightweight and efficient applications.",
       "about.f4.title": "Creative Thinking",
       "about.f4.desc": "Turning ideas into useful digital products.",
-      "about.mission.title": "🎯 Our Mission",
+      "about.mission.title": "Our Mission",
       "about.mission.desc": "Making modern technology accessible through creative and practical digital solutions.",
-      "about.vision.title": "👁️ Our Vision",
+      "about.vision.title": "Our Vision",
       "about.vision.desc": "Building useful digital experiences that make everyday tasks easier.",
 
       "services.pill": "Our Services",
@@ -430,7 +648,7 @@
       "portfolio.p5.desc": "A restaurant-focused digital app concept created to offer a smooth and organized dining experience.",
       "portfolio.p6.title": "NYM Store",
       "portfolio.p6.desc": "An online store project showcasing a branded shopping experience for browsing products.",
-      "portfolio.live": "Live Demo",
+      "portfolio.live": "Live Preview",
       "portfolio.details": "View details",
       "portfolio.filter.all": "All projects",
       "portfolio.filter.web": "Websites",
@@ -456,15 +674,15 @@
       "process.title": "From Idea to Launch.",
       "process.sub": "We follow a simple process to turn your ideas into practical digital solutions.",
       "process.s1.title": "Idea",
-      "process.s1.desc": "Understanding your goals and requirements.",
+      "process.s1.desc": "You get a written summary of your goals, the proposed scope, fees and timeline, so you know what you are agreeing to.",
       "process.s2.title": "Design",
-      "process.s2.desc": "Planning the structure, UI and user experience.",
+      "process.s2.desc": "You get a page structure and interface layout to review, so changes are made before coding starts.",
       "process.s3.title": "Development",
-      "process.s3.desc": "Building the solution with modern web technologies.",
+      "process.s3.desc": "You get a working preview at agreed milestones, so you can try the product as it takes shape.",
       "process.s4.title": "Testing",
-      "process.s4.desc": "Checking performance, responsiveness and fixing bugs.",
+      "process.s4.desc": "You get a build checked on mobile and desktop, with key forms and flows tested and found issues fixed.",
       "process.s5.title": "Delivery",
-      "process.s5.desc": "Launching the final product and providing support.",
+      "process.s5.desc": "You get the launched project, the agreed access and usage guidance, with support as set out in your agreement.",
 
       "contact.pill": "Contact — Let's Talk About Your Project",
       "contact.title": "Let's Connect",
@@ -502,8 +720,14 @@
     }
   };
 
-  let currentLang = (localStorage.getItem("nym_lang") || "bn");
-  if (!translations[currentLang]) currentLang = "bn";
+  // Bangla is used only if the visitor picked it with the toggle. Older versions
+  // saved "bn" automatically, so a saved value alone is not treated as a choice.
+  let currentLang = "en";
+  try {
+    if (localStorage.getItem("nym_lang_chosen") === "1" && localStorage.getItem("nym_lang") === "bn") {
+      currentLang = "bn";
+    }
+  } catch (e) {}
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -530,11 +754,9 @@
     // Keep language and theme controls localized too.
     const langToggle = $("langToggle");
     if (langToggle) langToggle.textContent = lang === "bn" ? "EN" : "BN";
-    if (mobileLangToggle) mobileLangToggle.textContent = lang === "bn" ? "🌐 English" : "🌐 বাংলা";
+    if (mobileLangToggle) mobileLangToggle.innerHTML = ICON_GLOBE + (lang === "bn" ? " EN" : " BN");
     const activeTheme = document.documentElement.getAttribute("data-theme") || "light";
-    if (mobileThemeToggle) mobileThemeToggle.textContent = activeTheme === "dark"
-      ? (lang === "bn" ? "☀️ লাইট" : "☀️ Light")
-      : (lang === "bn" ? "🌙 ডার্ক" : "🌙 Dark");
+    if (mobileThemeToggle) setThemeLabel(activeTheme, lang === "bn");
 
     // Update typing words
     typingWords = lang === "bn"
@@ -545,8 +767,12 @@
 
   const langToggle = $("langToggle");
   const mobileLangToggle = $("mobileLangToggle");
-  langToggle?.addEventListener("click", () => applyLanguage(currentLang === "bn" ? "en" : "bn"));
-  mobileLangToggle?.addEventListener("click", () => applyLanguage(currentLang === "bn" ? "en" : "bn"));
+  function toggleLanguage() {
+    try { localStorage.setItem("nym_lang_chosen", "1"); } catch (e) {}
+    applyLanguage(currentLang === "bn" ? "en" : "bn");
+  }
+  langToggle?.addEventListener("click", toggleLanguage);
+  mobileLangToggle?.addEventListener("click", toggleLanguage);
 
   // =========================================================
   //  3. MOBILE FULL-SCREEN MENU
@@ -738,8 +964,14 @@
   // =========================================================
   //  8. FLOATING WHATSAPP + CHANNEL LINKS
   // =========================================================
-  const defaultWaMsg = "আসসালামু আলাইকুম! আমি NYM TECH-এর সার্ভিস সম্পর্কে জানতে চাই।";
-  const waChannelUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultWaMsg)}`;
+  const waChannelUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+  // Prefill the greeting in the language shown at the moment of the click.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("#whatsappFloat, #whatsappChannel, #whatsappFooter");
+    if (!link) return;
+    const text = currentLang === "bn" ? "আসসালামু আলাইকুম! আমি NYM TECH-এর সার্ভিস সম্পর্কে জানতে চাই।" : "Hello NYM TECH, I would like to know about your services.";
+    link.href = `${waChannelUrl}?text=${encodeURIComponent(text)}`;
+  }, true);
 
   // Add one consistent floating WhatsApp action on every app page.
   if (!$("whatsappFloat")) {
@@ -854,7 +1086,22 @@
   }
 
   function buildWaMessage(d) {
-    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n📦 প্যাকেজ: ${d.package || "নির্বাচন করা হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n💰 বাজেট: ${d.budget || "নির্ধারিত নয়"}\n🗓️ সময়সীমা: ${d.timeline || "নির্ধারিত নয়"}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
+    const L = (bn, en) => (currentLang === "bn" ? bn : en);
+    const na = L("দেওয়া হয়নি", "Not provided");
+    return [
+      L("নতুন প্রজেক্ট ইনকোয়ারি", "New project inquiry"),
+      "",
+      `${L("নাম", "Name")}: ${d.name}`,
+      `${L("ইমেইল", "Email")}: ${d.email}`,
+      `${L("ফোন", "Phone")}: ${d.phone || na}`,
+      `${L("প্যাকেজ", "Package")}: ${d.package || na}`,
+      `${L("সার্ভিস", "Service")}: ${d.service}`,
+      `${L("বাজেট", "Budget")}: ${d.budget || na}`,
+      `${L("সময়সীমা", "Timeline")}: ${d.timeline || na}`,
+      `${L("বার্তা", "Message")}: ${d.message}`,
+      "",
+      L("NYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।", "Sent from the NYM TECH website.")
+    ].join("\n");
   }
 
   inquiryForm?.addEventListener("submit", async (e) => {
@@ -869,7 +1116,7 @@
     // Time check (form must be open at least 2.5s)
     const loadedAt = Number(formLoadedAt?.value || 0);
     if (loadedAt && Date.now() - loadedAt < 2500) {
-      toast(currentLang === "bn" ? "⚠️ অনুগ্রহ করে একটু অপেক্ষা করে জমা দিন।" : "⚠️ Please wait a moment before submitting.");
+      toast(currentLang === "bn" ? "অনুগ্রহ করে একটু অপেক্ষা করে জমা দিন।" : "Please wait a moment before submitting.");
       return;
     }
 
@@ -917,9 +1164,9 @@
 
     // Success toast
     if (saved) {
-      toast(currentLang === "bn" ? "✅ ইনকোয়ারি ডেটাবেসে সেভ হয়েছে। WhatsApp-এও পাঠাতে পারেন।" : "✅ Inquiry saved to the database. You can also send it via WhatsApp.");
+      toast(currentLang === "bn" ? "ইনকোয়ারি ডেটাবেসে সেভ হয়েছে। WhatsApp-এও পাঠাতে পারেন।" : "Inquiry saved to the database. You can also send it via WhatsApp.");
     } else {
-      toast(currentLang === "bn" ? "⚠️ ডেটাবেসে সেভ হয়নি — WhatsApp-এ পাঠানোর জন্য খুলছি।" : "⚠️ Database save failed — opening WhatsApp to send your inquiry.");
+      toast(currentLang === "bn" ? "ডেটাবেসে সেভ হয়নি — WhatsApp-এ পাঠানোর জন্য খুলছি।" : "Database save failed — opening WhatsApp to send your inquiry.");
     }
 
     // Reset form

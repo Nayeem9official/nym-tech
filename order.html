@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6366F1">
 
 <!-- SEO Meta Tags -->
-<title>অর্ডার করুন — NYM TECH</title>
-<meta name="description" content="NYM TECH-এর সার্ভিস বেছে নিয়ে নিজের প্রয়োজন অনুযায়ী অর্ডার তৈরি করুন।">
+<title>Start a Project — NYM TECH</title>
+<meta name="description" content="Choose NYM TECH services and build a project request to suit your needs.">
 <meta name="keywords" content="NYM TECH, web developer, web design, PWA, Firebase, Nayeem, Bangladesh web developer, custom web app">
 <meta name="author" content="NYM TECH">
 
 <!-- Open Graph / Social -->
-<meta property="og:title" content="অর্ডার করুন — NYM TECH">
-<meta property="og:description" content="NYM TECH-এর সার্ভিস বেছে নিয়ে নিজের প্রয়োজন অনুযায়ী অর্ডার তৈরি করুন।">
+<meta property="og:title" content="Start a Project — NYM TECH">
+<meta property="og:description" content="Choose NYM TECH services and build a project request to suit your needs.">
 <meta property="og:image" content="./icons/og-cover.png">
 <meta property="og:url" content="https://nayeem9official.github.io/nym-tech/order.html">
 <meta property="og:type" content="website">
@@ -41,7 +41,7 @@
     } catch (e) {}
     // Apply stored language
     try {
-      var l = localStorage.getItem('nym_lang') || 'bn';
+      var l = localStorage.getItem('nym_lang') || 'en';
       document.documentElement.setAttribute('lang', l);
     } catch (e) {}
   })();
@@ -74,15 +74,15 @@
       <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
       <a href="pricing.html" data-i18n="nav.pricing">Packages</a>
       <a href="process.html" data-i18n="nav.process">Process</a>
-      <a class="active" aria-current="page" href="order.html" data-i18n="nav.order">অর্ডার</a>
+      <a class="active" aria-current="page" href="order.html" data-i18n="nav.order">Start a Project</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <div class="header-actions">
       <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">BN</button>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">🌙</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
-      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -94,22 +94,22 @@
       <div class="brand-logo">N</div>
       <span class="brand-name" style="color:#fff;">NYM TECH</span>
     </div>
-    <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Close menu">✕</button>
+    <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Close menu"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <nav class="mobile-menu-links">
-    <a href="index.html"><span data-i18n="nav.home">Home</span> <span>›</span></a>
-    <a href="about.html"><span data-i18n="nav.about">About</span> <span>›</span></a>
-    <a href="services.html"><span data-i18n="nav.services">Services</span> <span>›</span></a>
-    <a href="portfolio.html"><span data-i18n="nav.portfolio">Portfolio</span> <span>›</span></a>
-    <a href="pricing.html"><span data-i18n="nav.pricing">Packages</span> <span>›</span></a>
-    <a href="process.html"><span data-i18n="nav.process">Process</span> <span>›</span></a>
-    <a class="active" aria-current="page" href="order.html"><span>অর্ডার করুন</span> <span>›</span></a>
-    <a href="contact.html"><span data-i18n="nav.contact">Contact</span> <span>›</span></a>
+    <a href="index.html"><span data-i18n="nav.home">Home</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="about.html"><span data-i18n="nav.about">About</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="services.html"><span data-i18n="nav.services">Services</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="portfolio.html"><span data-i18n="nav.portfolio">Portfolio</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="pricing.html"><span data-i18n="nav.pricing">Packages</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="process.html"><span data-i18n="nav.process">Process</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a class="active" aria-current="page" href="order.html"><span data-i18n="nav.order">Start a Project</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="contact.html"><span data-i18n="nav.contact">Contact</span> <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
   </nav>
   <div class="mobile-menu-footer">
     <div class="mobile-menu-toggle-row">
-      <button class="btn btn-outline" id="mobileLangToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌐 বাংলা/EN</button>
-      <button class="btn btn-outline" id="mobileThemeToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);">🌙 Theme</button>
+      <button class="btn btn-outline" id="mobileLangToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg> BN</button>
+      <button class="btn btn-outline" id="mobileThemeToggle" type="button" style="flex:1;color:#fff;border-color:rgba(255,255,255,0.2);"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Theme</button>
     </div>
     <a href="contact.html" class="btn btn-primary" data-i18n="nav.cta">Let's Talk</a>
   </div>
@@ -118,10 +118,10 @@
 <main class="order-page">
   <section class="order-hero">
     <div class="container">
-      <span class="section-pill">NYM TECH · PROJECT REQUEST</span>
-      <h1>আপনার আইডিয়া, <span>আমাদের ডিজিটাল সমাধান</span></h1>
-      <p>আপনার প্রয়োজনীয় সার্ভিস বেছে নিন। আমরা আপনার নির্বাচনের ভিত্তিতে প্রয়োজনীয় প্রশ্ন ও অপশন দেখাব।</p>
-      <div class="order-trust"><span>✓ সহজ নির্বাচন</span><span>✓ নিজের মতো কাস্টমাইজ</span><span>✓ WhatsApp-এ অর্ডার</span></div>
+      <span class="section-pill">Project request</span>
+      <h1><span data-i18n="o.1">Your idea,</span> <span><span data-i18n="o.2">our digital solution</span></span></h1>
+      <p><span data-i18n="o.3">Choose the services you need. We will show the relevant questions and options based on your choice.</span></p>
+      <div class="order-trust"><span><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="o.4">Easy selection</span></span><span><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="o.5">Customise your way</span></span><span><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="o.6">Order on WhatsApp</span></span></div>
     </div>
   </section>
 
@@ -129,68 +129,68 @@
     <div class="container order-layout">
       <div class="order-main-card">
         <div class="order-progress-head">
-          <div><small id="stepKicker">ধাপ ১ / ৪</small><h2 id="stepHeading">আপনার প্রয়োজনীয় সার্ভিস বেছে নিন</h2></div>
-          <strong id="stepPercent">২৫%</strong>
+          <div><small id="stepKicker"><span data-i18n="o.7">Step 1 of 4</span></small><h2 id="stepHeading"><span data-i18n="o.8">Choose the services you need</span></h2></div>
+          <strong id="stepPercent"><span data-i18n="o.9">25%</span></strong>
         </div>
         <div class="order-progress"><span id="progressFill"></span></div>
 
         <form id="smartOrderForm" novalidate>
           <section class="order-step active" data-step="1">
-            <p class="order-help">একাধিক সার্ভিসও নির্বাচন করতে পারবেন। যেগুলো নির্বাচন করবেন, শুধু সেগুলোর বিস্তারিত পরের ধাপে দেখানো হবে।</p>
+            <p class="order-help"><span data-i18n="o.10">You can select more than one service. Only the services you pick are detailed in the next step.</span></p>
             <div class="service-choice-grid" id="serviceChoices">
-              <label class="service-choice"><input type="checkbox" name="service" value="business"><span class="choice-check">✓</span><span class="choice-icon">🌐</span><strong>Business Website</strong><small>ব্যবসা বা প্রতিষ্ঠানের পরিচিতিমূলক ওয়েবসাইট</small></label>
-              <label class="service-choice"><input type="checkbox" name="service" value="ecommerce"><span class="choice-check">✓</span><span class="choice-icon">🛒</span><strong>E-commerce Website</strong><small>অনলাইনে পণ্য প্রদর্শন ও অর্ডার গ্রহণ</small></label>
-              <label class="service-choice"><input type="checkbox" name="service" value="education"><span class="choice-check">✓</span><span class="choice-icon">🎓</span><strong>Education Website</strong><small>স্কুল, কোচিং ও শিক্ষা প্রতিষ্ঠানের ওয়েবসাইট</small></label>
-              <label class="service-choice"><input type="checkbox" name="service" value="management"><span class="choice-check">✓</span><span class="choice-icon">📊</span><strong>Management System</strong><small>দৈনন্দিন কাজ, হিসাব ও তথ্য ব্যবস্থাপনা</small></label>
-              <label class="service-choice"><input type="checkbox" name="service" value="custom"><span class="choice-check">✓</span><span class="choice-icon">⚙️</span><strong>Custom Web App</strong><small>আপনার নির্দিষ্ট কাজের জন্য কাস্টম ওয়েব অ্যাপ</small></label>
-              <label class="service-choice"><input type="checkbox" name="service" value="maintenance"><span class="choice-check">✓</span><span class="choice-icon">🛠️</span><strong>Website Maintenance</strong><small>বিদ্যমান ওয়েবসাইটের আপডেট ও রক্ষণাবেক্ষণ</small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="business"><span class="choice-check"><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="choice-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span><strong>Business Website</strong><small><span data-i18n="o.11">An introductory website for a business or organisation</span></small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="ecommerce"><span class="choice-check"><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="choice-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><strong>E-commerce Website</strong><small><span data-i18n="o.12">Show products online and take orders</span></small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="education"><span class="choice-check"><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="choice-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><strong>Education Website</strong><small><span data-i18n="o.13">Websites for schools, coaching centres and institutions</span></small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="management"><span class="choice-check"><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="choice-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-4M13 17V8M18 17v-6"/></svg></span><strong>Management System</strong><small><span data-i18n="o.14">Manage daily work, accounts and information</span></small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="custom"><span class="choice-check"><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="choice-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><strong>Custom Web App</strong><small><span data-i18n="o.15">A custom web app for your specific work</span></small></label>
+              <label class="service-choice"><input type="checkbox" name="service" value="maintenance"><span class="choice-check"><svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="choice-icon"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-3-3Z"/></svg></span><strong>Website Maintenance</strong><small><span data-i18n="o.16">Updates and upkeep for an existing website</span></small></label>
             </div>
             <p class="inline-error" id="serviceError" aria-live="polite"></p>
           </section>
 
           <section class="order-step" data-step="2">
-            <p class="order-help">প্রতিটি সার্ভিসের জন্য আলাদা প্যাকেজ ও ফিচার নির্বাচন করতে পারবেন। প্যাকেজ বেছে নিলে প্রস্তাবিত ফিচারগুলো নিজে থেকেই সিলেক্ট হবে।</p>
+            <p class="order-help"><span data-i18n="o.17">Choose a package and features for each service. Picking a package selects its suggested features.</span></p>
             <div id="serviceDetails" class="service-details"></div>
           </section>
 
           <section class="order-step" data-step="3">
-            <p class="order-help">আপনার বাজেট ও সময় জানালে প্রজেক্টের উপযুক্ত পরিকল্পনা করতে সুবিধা হবে। সঠিক বাজেট না জানলেও সমস্যা নেই।</p>
+            <p class="order-help"><span data-i18n="o.18">Your budget and timing help us plan the project. It is fine if you are not sure of the exact budget.</span></p>
             <div class="form-row">
-              <div class="form-group"><label for="clientName">আপনার নাম <span class="req">*</span></label><input class="form-input" id="clientName" name="clientName" autocomplete="name" placeholder="আপনার নাম" required></div>
-              <div class="form-group"><label for="orgName">ব্যবসা / প্রতিষ্ঠানের নাম</label><input class="form-input" id="orgName" name="orgName" placeholder="প্রযোজ্য হলে লিখুন"></div>
+              <div class="form-group"><label for="clientName"><span data-i18n="o.19">Your name</span> <span class="req">*</span></label><input class="form-input" id="clientName" name="clientName" autocomplete="name" placeholder="Your name" data-ph-bn="আপনার নাম" data-ph-en="Your name" required></div>
+              <div class="form-group"><label for="orgName"><span data-i18n="o.20">Business / organisation name</span></label><input class="form-input" id="orgName" name="orgName" placeholder="Enter if applicable" data-ph-bn="প্রযোজ্য হলে লিখুন" data-ph-en="Enter if applicable"></div>
             </div>
             <div class="form-row">
-              <div class="form-group"><label for="clientPhone">WhatsApp নম্বর <span class="req">*</span></label><input class="form-input" id="clientPhone" name="clientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required></div>
-              <div class="form-group"><label for="clientEmail">ইমেইল (ঐচ্ছিক)</label><input class="form-input" id="clientEmail" name="clientEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+              <div class="form-group"><label for="clientPhone"><span data-i18n="o.21">WhatsApp number</span> <span class="req">*</span></label><input class="form-input" id="clientPhone" name="clientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required></div>
+              <div class="form-group"><label for="clientEmail"><span data-i18n="o.22">Email (optional)</span></label><input class="form-input" id="clientEmail" name="clientEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
             </div>
             <div class="form-row">
-              <div class="form-group"><label for="budget">আপনার আনুমানিক বাজেট</label><select class="form-input" id="budget" name="budget"><option value="নির্ধারণ করিনি">এখনো নির্ধারণ করিনি</option><option>৳ ৩,০০০ – ৫,০০০</option><option>৳ ৫,০০০ – ১০,০০০</option><option>৳ ১০,০০০ – ২০,০০০</option><option>৳ ২০,০০০ – ৫০,০০০</option><option>৳ ৫০,০০০+</option><option>আলোচনা সাপেক্ষে</option></select></div>
-              <div class="form-group"><label for="timeline">কখনের মধ্যে প্রয়োজন?</label><select class="form-input" id="timeline" name="timeline"><option>সময় নিয়ে করা যাবে</option><option>১–২ সপ্তাহের মধ্যে</option><option>৩–৪ সপ্তাহের মধ্যে</option><option>১–২ মাসের মধ্যে</option><option>জরুরি</option></select></div>
+              <div class="form-group"><label for="budget"><span data-i18n="o.23">Your estimated budget</span></label><select class="form-input" id="budget" name="budget"><option value="নির্ধারণ করিনি" data-i18n="o.24">Not decided yet</option><option value="৳ ৩,০০০ – ৫,০০০" data-i18n="o.25">BDT 3,000 – 5,000</option><option value="৳ ৫,০০০ – ১০,০০০" data-i18n="o.26">BDT 5,000 – 10,000</option><option value="৳ ১০,০০০ – ২০,০০০" data-i18n="o.27">BDT 10,000 – 20,000</option><option value="৳ ২০,০০০ – ৫০,০০০" data-i18n="o.28">BDT 20,000 – 50,000</option><option value="৳ ৫০,০০০+" data-i18n="o.29">BDT 50,000+</option><option value="আলোচনা সাপেক্ষে" data-i18n="o.30">Open to discussion</option></select></div>
+              <div class="form-group"><label for="timeline"><span data-i18n="o.31">When do you need it?</span></label><select class="form-input" id="timeline" name="timeline"><option value="সময় নিয়ে করা যাবে" data-i18n="o.32">No fixed rush</option><option value="১–২ সপ্তাহের মধ্যে" data-i18n="o.33">Within 1–2 weeks</option><option value="৩–৪ সপ্তাহের মধ্যে" data-i18n="o.34">Within 3–4 weeks</option><option value="১–২ মাসের মধ্যে" data-i18n="o.35">Within 1–2 months</option><option value="জরুরি" data-i18n="o.36">Urgent</option></select></div>
             </div>
-            <div class="form-group"><label for="referenceUrl">পছন্দের ওয়েবসাইটের লিংক (ঐচ্ছিক)</label><input class="form-input" id="referenceUrl" name="referenceUrl" type="url" placeholder="https://example.com"></div>
-            <div class="form-group"><label for="extraNote">অতিরিক্ত কোনো নির্দেশনা (ঐচ্ছিক)</label><textarea class="form-input" id="extraNote" name="extraNote" rows="3" placeholder="বিশেষ কোনো প্রয়োজন থাকলে সংক্ষেপে লিখুন..."></textarea></div>
+            <div class="form-group"><label for="referenceUrl"><span data-i18n="o.37">Link to a website you like (optional)</span></label><input class="form-input" id="referenceUrl" name="referenceUrl" type="url" placeholder="https://example.com"></div>
+            <div class="form-group"><label for="extraNote"><span data-i18n="o.38">Any extra instructions (optional)</span></label><textarea class="form-input" id="extraNote" name="extraNote" rows="3" placeholder="Briefly describe any special requirement..." data-ph-bn="বিশেষ কোনো প্রয়োজন থাকলে সংক্ষেপে লিখুন..." data-ph-en="Briefly describe any special requirement..."></textarea></div>
             <p class="inline-error" id="contactError" aria-live="polite"></p>
           </section>
 
           <section class="order-step" data-step="4">
-            <p class="order-help">WhatsApp-এ পাঠানোর আগে আপনার অর্ডারের তথ্য ভালোভাবে দেখে নিন। কোনো পরিবর্তন করতে চাইলে আগের ধাপে ফিরে যেতে পারবেন।</p>
+            <p class="order-help"><span data-i18n="o.39">Check your order details before sending on WhatsApp. You can go back to make changes.</span></p>
             <div class="final-summary" id="finalSummary"></div>
-            <div class="whatsapp-note"><span>💬</span><p><strong>শেষ ধাপ:</strong> “WhatsApp-এ অর্ডার পাঠান” চাপলে আপনার তথ্যসহ WhatsApp খুলবে। সেখানে আপনাকে নিজে Send চাপতে হবে।</p></div>
+            <div class="whatsapp-note"><span><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><p><strong><span data-i18n="o.40">Last step:</span></strong> <span data-i18n="o.41">Choosing “Send order on WhatsApp” opens WhatsApp with your details. You still need to press Send there.</span></p></div>
           </section>
 
           <div class="order-actions">
-            <button type="button" class="btn btn-outline" id="backStep" disabled>← আগের ধাপ</button>
-            <button type="button" class="btn btn-primary" id="nextStep">পরবর্তী ধাপ <span>→</span></button>
-            <button type="submit" class="btn btn-primary" id="sendOrder" hidden>WhatsApp-এ অর্ডার পাঠান <span>↗</span></button>
+            <button type="button" class="btn btn-outline" id="backStep" disabled><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> <span data-i18n="o.42">Previous step</span></button>
+            <button type="button" class="btn btn-primary" id="nextStep"><span data-i18n="o.43">Next step</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            <button type="submit" class="btn btn-primary" id="sendOrder" hidden><span data-i18n="o.44">Send order on WhatsApp</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
           </div>
         </form>
       </div>
 
       <aside class="order-side-card">
-        <div class="side-card-top"><span>✦</span><div><small>YOUR PROJECT</small><h3>অর্ডার সারাংশ</h3></div></div>
-        <div id="liveSummary" class="live-summary"><p class="summary-empty">সার্ভিস নির্বাচন করলে আপনার অর্ডারের সারাংশ এখানে দেখা যাবে।</p></div>
-        <div class="side-card-foot"><span>প্রাথমিক মূল্য</span><strong>আলোচনা সাপেক্ষে</strong><small>চূড়ান্ত মূল্য কাজের পরিধি বুঝে জানানো হবে।</small></div>
-        <a class="side-help" href="https://wa.me/8801806240910?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A7%8D%E0%A6%AE%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%AA%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%B6%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">পরামর্শ প্রয়োজন? WhatsApp-এ কথা বলুন ↗</a>
+        <div class="side-card-top"><span><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8"/></svg></span><div><small>YOUR PROJECT</small><h3><span data-i18n="o.45">Order summary</span></h3></div></div>
+        <div id="liveSummary" class="live-summary"><p class="summary-empty"><span data-i18n="o.46">Select a service to see your order summary here.</span></p></div>
+        <div class="side-card-foot"><span><span data-i18n="o.47">Starting price</span></span><strong><span data-i18n="o.48">Open to discussion</span></strong><small><span data-i18n="o.49">The final price is confirmed once the scope is clear.</span></small></div>
+        <a class="side-help" href="https://wa.me/8801806240910?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%AB%E0%A6%B0%E0%A7%8D%E0%A6%AE%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%AA%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%B6%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><span data-i18n="o.50">Need advice? Talk on WhatsApp</span></a>
       </aside>
     </div>
   </section>
@@ -204,7 +204,7 @@
         <span class="brand-name">NYM TECH</span>
       </a>
       <p class="strong" data-i18n="footer.tag1">We Build Digital Experiences.</p>
-      <p data-i18n="footer.tag2">Turning Ideas Into Powerful Digital Solutions.</p>
+      <p data-i18n="footer.tag2">Business websites, e-commerce platforms and custom web applications built around real business needs.</p>
     </div>
 
     <div class="footer-col">
@@ -216,7 +216,7 @@
         <li><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
         <li><a href="pricing.html" data-i18n="nav.pricing">Packages</a></li>
         <li><a href="process.html" data-i18n="nav.process">Process</a></li>
-        <li><a href="order.html" data-i18n="nav.order">অর্ডার করুন</a></li>
+        <li><a href="order.html" data-i18n="nav.order">Start a Project</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </div>
@@ -233,20 +233,19 @@
     <div class="footer-col">
       <h4 data-i18n="footer.contact">Contact</h4>
       <ul class="footer-contact">
-        <li><span aria-hidden="true">✉</span> <a href="mailto:nymtech.official@gmail.com">nymtech.official@gmail.com</a></li>
-        <li><span aria-hidden="true">◉</span> <a href="https://wa.me/8801806240910" id="whatsappFooter" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><span aria-hidden="true">⌘</span> <a href="https://github.com/Nayeem9official" target="_blank" rel="noopener">GitHub</a></li>
+        <li><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:nymtech.official@gmail.com">nymtech.official@gmail.com</a></li>
+        <li><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> <a href="https://wa.me/8801806240910" id="whatsappFooter" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span data-i18n="footer.copy">© 2026 NYM TECH. All Rights Reserved.</span>
+    <span id="footerCopyright" data-i18n="footer.copy">© 2026 NYM TECH. All Rights Reserved.</span>
     <nav class="footer-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
   </div>
 </footer>
 
-<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="./app.js"></script>
