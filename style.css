@@ -434,6 +434,9 @@
   .thumb-business-khata { background: linear-gradient(135deg, #059669, #0D9488); }
   .thumb-translator { background: linear-gradient(135deg, #1E3A8A, #6D28D9); }
   .thumb-school { background: linear-gradient(135deg, #2563EB, #38BDF8); }
+  .thumb-marketflow { background: linear-gradient(135deg, #0F766E, #22C55E); }
+  .thumb-dineflow { background: linear-gradient(135deg, #EA580C, #F59E0B); }
+  .thumb-nym-store { background: linear-gradient(135deg, #7C3AED, #DB2777); }
   .project-thumb::after {
     content: ""; position: absolute; inset: 0;
     background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%);
