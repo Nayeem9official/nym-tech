@@ -50,3 +50,15 @@ The site uses Firebase for inquiry storage when the configured Firebase project 
 - Added a bilingual project-clarity section covering written scope, milestone approvals, progress updates, QA and handover.
 - Clarified that NYM TECH is currently founder-led while allowing future specialist roles without implying a current staffed team.
 - No client testimonials, team members, office details, certifications, ratings or performance statistics were invented.
+
+
+## Agency Upgrade — 26 December 2026
+
+- Refined the homepage positioning around business websites, e-commerce and custom web applications.
+- Added transparent portfolio/service indicators without inventing client satisfaction or years-of-experience claims.
+- Added an honest delivery-approach section instead of fabricated team member profiles.
+- Expanded project inquiries with optional budget and timeline fields; both are included in Firestore records and the WhatsApp message.
+- Added Privacy Policy and Terms of Service pages and linked them in the footer.
+- Updated the service-worker cache version and sitemap for the new legal pages.
+
+Before publishing, review the legal text against the actual data handling and project contracts, and test the inquiry flow with the live Firebase configuration.

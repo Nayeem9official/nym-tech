@@ -143,12 +143,12 @@
       "explorer.home": "হোমপেজে ফিরে যান",
 
 
-      "hero.tag": "স্বতন্ত্র ডিজিটাল স্টুডিও",
-      "hero.title1": "আমি রূপ দিই",
-      "hero.title2": "আপনার আইডিয়াকে",
-      "hero.title3": "বাস্তবতায়",
+      "hero.tag": "ব্যবসার জন্য ডিজিটাল সলিউশন",
+      "hero.title1": "আমরা তৈরি করি",
+      "hero.title2": "ব্যবসার জন্য",
+      "hero.title3": "ডিজিটাল সমাধান",
       "hero.im": "NYM TECH —",
-      "hero.desc": "আপনার কোনো আইডিয়া আছে? আমি সেটিকে পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানে রূপ দিতে সাহায্য করি।",
+      "hero.desc": "ব্যবসার ওয়েবসাইট, ই-কমার্স প্ল্যাটফর্ম এবং কাস্টম ওয়েব অ্যাপ্লিকেশনের মাধ্যমে আপনার ব্যবসার ডিজিটাল কার্যক্রমকে আরও কার্যকর করতে সাহায্য করি।",
       "hero.cta1": "আমাদের সঙ্গে যোগাযোগ করুন",
       "hero.cta2": "পোর্টফোলিও দেখুন",
       "hero.cta3": "সব পেজ ঘুরে দেখুন ↓",
@@ -280,7 +280,7 @@
       "footer.quick": "কুইক লিংক",
       "footer.services": "সার্ভিস",
       "footer.contact": "যোগাযোগ",
-      "footer.copy": "© NYM TECH। সর্বস্বত্ব সংরক্ষিত।",
+      "footer.copy": "© 2026 NYM TECH. All Rights Reserved.",
       "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
     },
     en: {
@@ -360,12 +360,12 @@
       "explorer.home": "Back to homepage",
 
 
-      "hero.tag": "Independent Digital Studio",
-      "hero.title1": "I Turn",
-      "hero.title2": "Your Ideas",
-      "hero.title3": "into Reality",
+      "hero.tag": "DIGITAL SOLUTIONS FOR GROWING BUSINESSES",
+      "hero.title1": "We Build Digital Solutions for",
+      "hero.title2": "Growing Businesses",
+      "hero.title3": "That Need to Move Forward",
       "hero.im": "NYM TECH —",
-      "hero.desc": "Have an idea? I help turn it into a clean, fast, and modern digital solution.",
+      "hero.desc": "We build business websites, e-commerce experiences and custom web applications that help teams serve customers, manage work and grow online.",
       "hero.cta1": "Contact Us",
       "hero.cta2": "View Portfolio",
       "hero.cta3": "Explore Pages ↓",
@@ -497,7 +497,7 @@
       "footer.quick": "Quick Links",
       "footer.services": "Services",
       "footer.contact": "Contact",
-      "footer.copy": "© NYM TECH. All Rights Reserved.",
+      "footer.copy": "© 2026 NYM TECH. All Rights Reserved.",
       "footer.credit": "Designed & Developed with Passion."
     }
   };
@@ -800,6 +800,8 @@
       package: data.package || "",
       service: data.service,
       message: data.message,
+      budget: data.budget || "",
+      timeline: data.timeline || "",
       status: "new",
       source: "portfolio-website",
       createdAt: serverTimestamp()
@@ -852,7 +854,7 @@
   }
 
   function buildWaMessage(d) {
-    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n📦 প্যাকেজ: ${d.package || "নির্বাচন করা হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
+    return `নতুন প্রজেক্ট ইনকুইরি 📩\n━━━━━━━━━━━━━━━\n👤 নাম: ${d.name}\n📧 ইমেইল: ${d.email}\n📞 ফোন: ${d.phone || "দেওয়া হয়নি"}\n📦 প্যাকেজ: ${d.package || "নির্বাচন করা হয়নি"}\n🛠️ সার্ভিস: ${d.service}\n💰 বাজেট: ${d.budget || "নির্ধারিত নয়"}\n🗓️ সময়সীমা: ${d.timeline || "নির্ধারিত নয়"}\n📝 বার্তা: ${d.message}\n━━━━━━━━━━━━━━━\nNYM TECH-এর ওয়েবসাইট থেকে পাঠানো হয়েছে।`;
   }
 
   inquiryForm?.addEventListener("submit", async (e) => {
@@ -878,6 +880,8 @@
     const selectedPackageId = (packageSelect?.value || "").trim();
     const selectedPackage = packageLabels[selectedPackageId] || "";
     const message = ($("message")?.value || "").trim();
+    const budget = ($("budget")?.value || "").trim();
+    const timeline = ($("timeline")?.value || "").trim();
 
     // Validation
     if (name.length < 2) {
@@ -893,7 +897,7 @@
       return toast(currentLang === "bn" ? "বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে।" : "Message must be at least 10 characters.");
     }
 
-    const payload = { name, email, phone, package: selectedPackage, service, message };
+    const payload = { name, email, phone, package: selectedPackage, service, budget, timeline, message };
 
     // Button loading state
     if (submitBtn) {
