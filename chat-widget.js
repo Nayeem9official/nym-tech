@@ -23,7 +23,7 @@
     box-shadow: 0 0 0 1px rgba(124,58,237,.5), 0 14px 36px rgba(37,99,235,.55), 0 0 55px rgba(124,58,237,.5);
   }
   #nym-chat-box {
-    display: none; position: fixed; bottom: 92px; right: 20px;
+    display: none; position: fixed; bottom: 20px; left: 20px;
     width: 360px; max-width: calc(100vw - 40px);
     height: 500px; max-height: calc(100vh - 130px);
     background: linear-gradient(160deg, #0a1128 0%, #0f172a 45%, #101a3a 100%);
