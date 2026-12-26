@@ -143,17 +143,25 @@
       "explorer.home": "হোমপেজে ফিরে যান",
 
 
-      "hero.tag": "ডিজিটাল এজেন্সি",
-      "hero.title1": "আমরা রূপান্তর করি",
+      "hero.tag": "স্বতন্ত্র ডিজিটাল স্টুডিও",
+      "hero.title1": "আমি রূপ দিই",
       "hero.title2": "আপনার আইডিয়াকে",
       "hero.title3": "বাস্তবতায়",
       "hero.im": "NYM TECH —",
-      "hero.desc": "কোনো আইডিয়া আছে? চলুন সেটিকে বাস্তবায়ন করি — পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানের মাধ্যমে।",
+      "hero.desc": "আপনার কোনো আইডিয়া আছে? আমি সেটিকে পরিচ্ছন্ন, দ্রুত ও আধুনিক ডিজিটাল সমাধানে রূপ দিতে সাহায্য করি।",
       "hero.cta1": "আমাদের সঙ্গে যোগাযোগ করুন",
       "hero.cta2": "পোর্টফোলিও দেখুন",
       "hero.cta3": "সব পেজ ঘুরে দেখুন ↓",
 
       "about.pill": "NYM TECH সম্পর্কে",
+      "about.model.pill": "স্বতন্ত্রভাবে পরিচালিত",
+      "about.model.title": "সরাসরি যোগাযোগ। স্পষ্ট দায়িত্ব।",
+      "about.model.desc": "NYM TECH বর্তমানে প্রতিষ্ঠাতার নেতৃত্বে পরিচালিত হয়, তাই যোগাযোগ সরাসরি এবং দায়িত্ব পরিষ্কার। প্রতিটি প্রজেক্ট সম্মত কাজের পরিধি ও বাস্তবসম্মত সক্ষমতা অনুযায়ী পরিকল্পনা করা হয়। স্টুডিও বড় হলে প্রয়োজন অনুযায়ী বিশেষজ্ঞ যুক্ত হতে পারেন—এ ধরনের সহযোগিতার পরিবর্তন ক্লায়েন্টকে আগে থেকেই জানানো হবে।",
+      "about.model.point1": "✓ সরাসরি একজনের সঙ্গে যোগাযোগ",
+      "about.model.point2": "✓ কাজের পরিধি ও প্রত্যাশা পরিষ্কার",
+      "about.model.point3": "✓ নিয়মিত অগ্রগতি ও হস্তান্তর",
+      "about.model.cta": "প্রজেক্ট নিয়ে কথা বলুন ↗",
+
       "about.title1": "আইডিয়াকে নিয়ে আসি",
       "about.title2": "বাস্তবতায়।",
       "about.subtitle": "আমরা আধুনিক ডিজিটাল সমাধান তৈরি করি যা আইডিয়াকে অর্থবহ অভিজ্ঞতায় রূপ দেয়।",
@@ -199,7 +207,33 @@
       "portfolio.p2.desc": "বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।",
       "portfolio.p3.title": "SchoolHub",
       "portfolio.p3.desc": "স্কুল-সংশ্লিষ্ট তথ্য গোছানো ও ব্যবহারকারী-বান্ধব অভিজ্ঞতা দেওয়ার শিক্ষামূলক ওয়েব প্ল্যাটফর্ম।",
+      "portfolio.p4.title": "MarketFlow",
+      "portfolio.p4.desc": "পণ্য ব্রাউজ করা ও অফার খুঁজে পাওয়ার অভিজ্ঞতা সহজ করতে তৈরি একটি আধুনিক মার্কেটপ্লেস প্রজেক্ট।",
+      "portfolio.p5.title": "DineFlow App",
+      "portfolio.p5.desc": "রেস্টুরেন্ট ও খাবার-সংক্রান্ত অভিজ্ঞতাকে সহজ ও গোছানো করার উদ্দেশ্যে তৈরি একটি ডিজিটাল অ্যাপ প্রজেক্ট।",
+      "portfolio.p6.title": "NYM Store",
+      "portfolio.p6.desc": "ব্র্যান্ডেড অনলাইন শপিং অভিজ্ঞতায় পণ্য দেখার জন্য তৈরি একটি অনলাইন স্টোর প্রজেক্ট।",
       "portfolio.live": "লাইভ ডেমো",
+      "portfolio.details": "বিস্তারিত দেখুন",
+      "portfolio.filter.all": "সব প্রজেক্ট",
+      "portfolio.filter.web": "ওয়েবসাইট",
+      "portfolio.filter.app": "ওয়েব অ্যাপ",
+      "portfolio.filter.store": "ই-কমার্স",
+      "portfolio.modal.close": "বন্ধ করুন",
+
+
+      "trust.pill": "কাজের স্বচ্ছতা",
+      "trust.title": "প্রতিটি ধাপে পরিষ্কার ধারণা।",
+      "trust.sub": "ভরসা তৈরি হয় স্পষ্ট যোগাযোগ, সম্মত পরিকল্পনা এবং কাজের প্রমাণ থেকে।",
+      "trust.s1.title": "শুরুতেই লিখিত পরিধি",
+      "trust.s1.desc": "কাজ শুরুর আগে ফিচার, ডেলিভারেবল, সময় ও খরচ নিয়ে একমত হওয়া হবে।",
+      "trust.s2.title": "ধাপে ধাপে অনুমোদন",
+      "trust.s2.desc": "গুরুত্বপূর্ণ পর্যায়ে আপনার মতামত ও অনুমোদন নিয়ে পরের ধাপে এগোনো হবে।",
+      "trust.s3.title": "দৃশ্যমান অগ্রগতি",
+      "trust.s3.desc": "প্রজেক্টের অগ্রগতি, পরিবর্তন এবং প্রয়োজনীয় সিদ্ধান্ত আপনাকে জানানো হবে।",
+      "trust.s4.title": "পরীক্ষা ও হস্তান্তর",
+      "trust.s4.desc": "চুক্তিতে থাকা কাজ পরীক্ষা করে প্রয়োজনীয় অ্যাক্সেস ও ব্যবহার নির্দেশনা বুঝিয়ে দেওয়া হবে।",
+      "trust.note": "অতিরিক্ত ফিচার, তৃতীয় পক্ষের সার্ভিস বা চলমান মেইনটেন্যান্সের শর্ত আলাদাভাবে আলোচনা করে নিশ্চিত করা হবে.",
 
       "process.pill": "আমরা যেভাবে কাজ করি",
       "process.title": "আইডিয়া থেকে লঞ্চ।",
@@ -326,17 +360,25 @@
       "explorer.home": "Back to homepage",
 
 
-      "hero.tag": "Digital Agency",
-      "hero.title1": "We Transform",
+      "hero.tag": "Independent Digital Studio",
+      "hero.title1": "I Turn",
       "hero.title2": "Your Ideas",
       "hero.title3": "into Reality",
       "hero.im": "NYM TECH —",
-      "hero.desc": "Have an idea? Let's turn it into reality with clean, fast, and modern digital solutions.",
+      "hero.desc": "Have an idea? I help turn it into a clean, fast, and modern digital solution.",
       "hero.cta1": "Contact Us",
       "hero.cta2": "View Portfolio",
       "hero.cta3": "Explore Pages ↓",
 
       "about.pill": "About NYM TECH",
+      "about.model.pill": "Independent & founder-led",
+      "about.model.title": "Direct collaboration. Clear ownership.",
+      "about.model.desc": "NYM TECH is currently led by its founder, keeping communication direct and responsibility clear. Each project is planned around an agreed scope and realistic capacity. As the studio grows, specialist roles can be added when needed—with any change in project collaboration communicated clearly.",
+      "about.model.point1": "✓ One direct point of contact",
+      "about.model.point2": "✓ Clear scope and expectations",
+      "about.model.point3": "✓ Progress updates and handover",
+      "about.model.cta": "Discuss your project ↗",
+
       "about.title1": "Bringing ideas to",
       "about.title2": "reality.",
       "about.subtitle": "We create modern digital solutions that help ideas grow into meaningful experiences.",
@@ -382,7 +424,33 @@
       "portfolio.p2.desc": "A multilingual translation project focused on accessible language tools and a simple user experience.",
       "portfolio.p3.title": "SchoolHub",
       "portfolio.p3.desc": "An educational web platform designed to organize school-related information and provide a user-friendly experience.",
+      "portfolio.p4.title": "MarketFlow",
+      "portfolio.p4.desc": "A modern marketplace project designed to make browsing products and discovering offers simple and convenient.",
+      "portfolio.p5.title": "DineFlow App",
+      "portfolio.p5.desc": "A restaurant-focused digital app concept created to offer a smooth and organized dining experience.",
+      "portfolio.p6.title": "NYM Store",
+      "portfolio.p6.desc": "An online store project showcasing a branded shopping experience for browsing products.",
       "portfolio.live": "Live Demo",
+      "portfolio.details": "View details",
+      "portfolio.filter.all": "All projects",
+      "portfolio.filter.web": "Websites",
+      "portfolio.filter.app": "Web apps",
+      "portfolio.filter.store": "E-commerce",
+      "portfolio.modal.close": "Close",
+
+
+      "trust.pill": "Project Clarity",
+      "trust.title": "Clarity at every stage.",
+      "trust.sub": "Trust is built through clear communication, agreed plans and visible work.",
+      "trust.s1.title": "Written scope first",
+      "trust.s1.desc": "Features, deliverables, timeline and cost are agreed before work begins.",
+      "trust.s2.title": "Milestone approvals",
+      "trust.s2.desc": "Your feedback and approval are collected at key stages before moving forward.",
+      "trust.s3.title": "Visible progress",
+      "trust.s3.desc": "You are kept informed about progress, changes and decisions that need your input.",
+      "trust.s4.title": "QA and handover",
+      "trust.s4.desc": "Included work is checked, then relevant access and usage guidance are handed over.",
+      "trust.note": "Additional features, third-party services and ongoing maintenance are discussed and confirmed separately.",
 
       "process.pill": "How We Work",
       "process.title": "From Idea to Launch.",
@@ -899,4 +967,62 @@
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
+  });
+
+
+  // =========================================================
+  //  13. PORTFOLIO FILTERS & SAME-PAGE PROJECT DETAILS
+  // =========================================================
+  const portfolioCards = [...document.querySelectorAll(".project-card[data-category]")];
+  const portfolioFilters = [...document.querySelectorAll(".portfolio-filter[data-filter]")];
+  portfolioFilters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      portfolioFilters.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      portfolioCards.forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      });
+    });
+  });
+
+  const projectModal = $("projectModal");
+  const modalTitle = $("projectModalTitle");
+  const modalDescription = $("projectModalDescription");
+  const modalTech = $("projectModalTech");
+  const modalLive = $("projectModalLive");
+  let lastProjectTrigger = null;
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove("is-open");
+    projectModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    lastProjectTrigger?.focus();
+  }
+  document.querySelectorAll("[data-project-details]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".project-card");
+      if (!card || !projectModal) return;
+      lastProjectTrigger = button;
+      modalTitle.textContent = card.querySelector("h3")?.textContent.trim() || "Project";
+      modalDescription.textContent = card.querySelector(".project-body p")?.textContent.trim() || "";
+      modalTech.replaceChildren();
+      card.querySelectorAll(".tech-badge").forEach((badge) => {
+        const item = document.createElement("span");
+        item.className = "tech-badge"; item.textContent = badge.textContent; modalTech.append(item);
+      });
+      const live = card.querySelector(".project-cta[href]");
+      if (live) modalLive.href = live.href;
+      projectModal.classList.add("is-open");
+      projectModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      projectModal.querySelector(".project-modal-close")?.focus();
+    });
+  });
+  projectModal?.querySelectorAll("[data-modal-close]").forEach((el) => el.addEventListener("click", closeProjectModal));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && projectModal?.classList.contains("is-open")) closeProjectModal();
   });
