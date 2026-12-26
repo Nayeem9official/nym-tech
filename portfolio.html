@@ -125,110 +125,120 @@
         <p class="section-sub" data-i18n="portfolio.sub">Explore some of the digital projects we've built with creativity and modern technology.</p>
       </div>
 
-      <div class="portfolio-grid">
-        <!-- Business Khata Demo -->
-        <article class="project-card reveal">
+      <div class="portfolio-filters" role="group" aria-label="Filter projects">
+        <button class="portfolio-filter active" type="button" data-filter="all" aria-pressed="true"><span data-bn="সব" data-en="All">সব</span></button>
+        <button class="portfolio-filter" type="button" data-filter="business" aria-pressed="false"><span data-bn="বিজনেস" data-en="Business">বিজনেস</span></button>
+        <button class="portfolio-filter" type="button" data-filter="tools" aria-pressed="false"><span data-bn="টুলস" data-en="Tools">টুলস</span></button>
+        <button class="portfolio-filter" type="button" data-filter="education" aria-pressed="false"><span data-bn="এডুকেশন" data-en="Education">এডুকেশন</span></button>
+        <button class="portfolio-filter" type="button" data-filter="ecommerce" aria-pressed="false"><span data-bn="ই-কমার্স" data-en="E-commerce">ই-কমার্স</span></button>
+      </div>
+
+      <div class="portfolio-grid" id="projectGrid">
+        <article class="project-card reveal" data-category="business" data-project="khata">
           <div class="project-thumb thumb-business-khata">BUSINESS KHATA</div>
           <div class="project-body">
-            <h3 data-i18n="portfolio.p1.title">Business Khata Demo</h3>
-            <p data-i18n="portfolio.p1.desc">A demo web app for managing daily business accounts, income, expenses and records.</p>
-            <div class="tech-badges">
-              <span class="tech-badge">Web App</span>
-              <span class="tech-badge">PWA</span>
-              <span class="tech-badge">Demo Data</span>
-            </div>
-            <a class="project-cta" href="https://nayeem9official.github.io/business-khata-demo/" target="_blank" rel="noopener">
-              <span data-i18n="portfolio.live">Live Demo</span> ↗
-            </a>
+            <span class="project-category" data-bn="বিজনেস" data-en="Business">বিজনেস</span>
+            <h3>Business Khata Demo</h3>
+            <p data-bn="ব্যবসার দৈনন্দিন হিসাব, আয়-ব্যয় ও রেকর্ড ব্যবস্থাপনার জন্য একটি ডেমো ওয়েব অ্যাপ।" data-en="A demo web app for managing daily business accounts, income, expenses and records.">ব্যবসার দৈনন্দিন হিসাব, আয়-ব্যয় ও রেকর্ড ব্যবস্থাপনার জন্য একটি ডেমো ওয়েব অ্যাপ।</p>
+            <div class="tech-badges"><span class="tech-badge">Web App</span><span class="tech-badge">PWA</span><span class="tech-badge">Demo Data</span></div>
+            <div class="project-actions"><button class="project-details" type="button" data-open-details="khata" data-bn="বিস্তারিত" data-en="Details">বিস্তারিত</button><a class="project-cta" href="https://nayeem9official.github.io/business-khata-demo/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">লাইভ ডেমো</span> ↗</a></div>
           </div>
         </article>
-
-        <!-- Translator -->
-        <article class="project-card reveal reveal-delay-1">
+        <article class="project-card reveal reveal-delay-1" data-category="tools" data-project="translator">
           <div class="project-thumb thumb-translator">TRANSLATOR</div>
           <div class="project-body">
-            <h3 data-i18n="portfolio.p2.title">Global Translator Pro MAX</h3>
-            <p data-i18n="portfolio.p2.desc">A multilingual translation project focused on accessible language tools and a simple user experience.</p>
-            <div class="tech-badges">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">JavaScript</span>
-              <span class="tech-badge">API Integration</span>
-            </div>
-            <a class="project-cta" href="https://world-translator-pro-lite.netlify.app/" target="_blank" rel="noopener">
-              <span data-i18n="portfolio.live">Live Demo</span> ↗
-            </a>
+            <span class="project-category" data-bn="টুলস" data-en="Tools">টুলস</span>
+            <h3>Global Translator Pro MAX</h3>
+            <p data-bn="বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।" data-en="A multilingual translation project focused on accessible language tools and a simple user experience.">বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।</p>
+            <div class="tech-badges"><span class="tech-badge">HTML</span><span class="tech-badge">CSS</span><span class="tech-badge">JavaScript</span><span class="tech-badge">API Integration</span></div>
+            <div class="project-actions"><button class="project-details" type="button" data-open-details="translator" data-bn="বিস্তারিত" data-en="Details">বিস্তারিত</button><a class="project-cta" href="https://world-translator-pro-lite.netlify.app/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">লাইভ ডেমো</span> ↗</a></div>
           </div>
         </article>
-
-        <!-- SchoolHub -->
-        <article class="project-card reveal reveal-delay-2">
+        <article class="project-card reveal reveal-delay-2" data-category="education" data-project="schoolhub">
           <div class="project-thumb thumb-school">SCHOOLHUB</div>
           <div class="project-body">
-            <h3 data-i18n="portfolio.p3.title">SchoolHub</h3>
-            <p data-i18n="portfolio.p3.desc">An educational web platform designed to organize school-related information and provide a user-friendly experience.</p>
-            <div class="tech-badges">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">JavaScript</span>
-            </div>
-            <a class="project-cta" href="https://nayeem9official.github.io/SchoolHub/" target="_blank" rel="noopener">
-              <span data-i18n="portfolio.live">Live Demo</span> ↗
-            </a>
+            <span class="project-category" data-bn="এডুকেশন" data-en="Education">এডুকেশন</span>
+            <h3>SchoolHub</h3>
+            <p data-bn="স্কুল-সংশ্লিষ্ট তথ্য গোছানো ও ব্যবহারকারী-বান্ধব অভিজ্ঞতা দেওয়ার শিক্ষামূলক ওয়েব প্ল্যাটফর্ম।" data-en="An educational web platform designed to organize school-related information and provide a user-friendly experience.">স্কুল-সংশ্লিষ্ট তথ্য গোছানো ও ব্যবহারকারী-বান্ধব অভিজ্ঞতা দেওয়ার শিক্ষামূলক ওয়েব প্ল্যাটফর্ম।</p>
+            <div class="tech-badges"><span class="tech-badge">HTML</span><span class="tech-badge">CSS</span><span class="tech-badge">JavaScript</span></div>
+            <div class="project-actions"><button class="project-details" type="button" data-open-details="schoolhub" data-bn="বিস্তারিত" data-en="Details">বিস্তারিত</button><a class="project-cta" href="https://nayeem9official.github.io/SchoolHub/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">লাইভ ডেমো</span> ↗</a></div>
           </div>
         </article>
-
-        <!-- MarketFlow -->
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-category="business" data-project="marketflow">
           <div class="project-thumb thumb-marketflow">MARKETFLOW</div>
-          <div class="project-body">
-            <h3 data-i18n="portfolio.p4.title">MarketFlow</h3>
-            <p data-i18n="portfolio.p4.desc">A modern marketplace project designed to make browsing products and discovering offers simple and convenient.</p>
-            <div class="tech-badges">
-              <span class="tech-badge">Web App</span>
-              <span class="tech-badge">Marketplace</span>
-              <span class="tech-badge">E-commerce</span>
-            </div>
-            <a class="project-cta" href="https://nayeem9official.github.io/MarketFlow/" target="_blank" rel="noopener">
-              <span data-i18n="portfolio.live">Live Demo</span> ↗
-            </a>
+          <div class="project-body"><span class="project-category" data-bn="বিজনেস" data-en="Business">বিজনেস</span><h3>MarketFlow</h3>
+            <p data-bn="MarketFlow প্রজেক্টের লাইভ প্রিভিউ।" data-en="Explore the live MarketFlow project.">MarketFlow প্রজেক্টের লাইভ প্রিভিউ।</p>
+            <div class="tech-badges"><span class="tech-badge">Web Project</span></div>
+            <div class="project-actions"><button class="project-details" type="button" data-open-details="marketflow" data-bn="বিস্তারিত" data-en="Details">বিস্তারিত</button><a class="project-cta" href="https://nayeem9official.github.io/MarketFlow/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">লাইভ ডেমো</span> ↗</a></div>
           </div>
         </article>
-
-        <!-- DineFlow App -->
-        <article class="project-card reveal reveal-delay-1">
-          <div class="project-thumb thumb-dineflow">DINEFLOW</div>
-          <div class="project-body">
-            <h3 data-i18n="portfolio.p5.title">DineFlow App</h3>
-            <p data-i18n="portfolio.p5.desc">A restaurant-focused digital app concept created to offer a smooth and organized dining experience.</p>
-            <div class="tech-badges">
-              <span class="tech-badge">Web App</span>
-              <span class="tech-badge">Food & Dining</span>
-              <span class="tech-badge">UI/UX</span>
-            </div>
-            <a class="project-cta" href="https://nayeem9official.github.io/DineFlow-App/" target="_blank" rel="noopener">
-              <span data-i18n="portfolio.live">Live Demo</span> ↗
-            </a>
+        <article class="project-card reveal reveal-delay-1" data-category="business" data-project="dineflow">
+          <div class="project-thumb thumb-dineflow">DINEFLOW APP</div>
+          <div class="project-body"><span class="project-category" data-bn="বিজনেস" data-en="Business">বিজনেস</span><h3>DineFlow App</h3>
+            <p data-bn="DineFlow App প্রজেক্টের লাইভ প্রিভিউ।" data-en="Explore the live DineFlow App project.">DineFlow App প্রজেক্টের লাইভ প্রিভিউ।</p>
+            <div class="tech-badges"><span class="tech-badge">Web App</span></div>
+            <div class="project-actions"><button class="project-details" type="button" data-open-details="dineflow" data-bn="বিস্তারিত" data-en="Details">বিস্তারিত</button><a class="project-cta" href="https://nayeem9official.github.io/DineFlow-App/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">লাইভ ডেমো</span> ↗</a></div>
           </div>
         </article>
-
-        <!-- NYM Store -->
-        <article class="project-card reveal reveal-delay-2">
-          <div class="project-thumb thumb-nym-store">NYM STORE</div>
-          <div class="project-body">
-            <h3 data-i18n="portfolio.p6.title">NYM Store</h3>
-            <p data-i18n="portfolio.p6.desc">An online store project showcasing a branded shopping experience for browsing products.</p>
-            <div class="tech-badges">
-              <span class="tech-badge">Online Store</span>
-              <span class="tech-badge">E-commerce</span>
-              <span class="tech-badge">Web Design</span>
-            </div>
-            <a class="project-cta" href="https://nayeem9official.github.io/nym-store/" target="_blank" rel="noopener">
-              <span data-i18n="portfolio.live">Live Demo</span> ↗
-            </a>
+        <article class="project-card reveal reveal-delay-2" data-category="ecommerce" data-project="nymstore">
+          <div class="project-thumb thumb-nymstore">NYM STORE</div>
+          <div class="project-body"><span class="project-category" data-bn="ই-কমার্স" data-en="E-commerce">ই-কমার্স</span><h3>NYM Store</h3>
+            <p data-bn="NYM Store প্রজেক্টের লাইভ প্রিভিউ।" data-en="Explore the live NYM Store project.">NYM Store প্রজেক্টের লাইভ প্রিভিউ।</p>
+            <div class="tech-badges"><span class="tech-badge">Web Project</span></div>
+            <div class="project-actions"><button class="project-details" type="button" data-open-details="nymstore" data-bn="বিস্তারিত" data-en="Details">বিস্তারিত</button><a class="project-cta" href="https://nayeem9official.github.io/nym-store/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">লাইভ ডেমো</span> ↗</a></div>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <div class="project-modal" id="projectModal" hidden aria-hidden="true">
+    <div class="project-modal-backdrop" data-close-modal></div>
+    <section class="project-modal-panel" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <button class="project-modal-close" type="button" aria-label="Close details" data-close-modal>×</button>
+      <span class="section-pill" id="projectModalCategory">Project details</span>
+      <h2 id="projectModalTitle"></h2>
+      <p id="projectModalDescription"></p>
+      <div class="tech-badges" id="projectModalTags"></div>
+      <a class="btn btn-primary" id="projectModalLive" href="#" target="_blank" rel="noopener"><span data-bn="লাইভ ডেমো দেখুন" data-en="Open Live Demo">লাইভ ডেমো দেখুন</span> ↗</a>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    const projects = {
+      khata: {title:'Business Khata Demo',category:{bn:'বিজনেস',en:'Business'},desc:{bn:'ব্যবসার দৈনন্দিন হিসাব, আয়-ব্যয় ও রেকর্ড ব্যবস্থাপনার জন্য একটি ডেমো ওয়েব অ্যাপ।',en:'A demo web app for managing daily business accounts, income, expenses and records.'},tags:['Web App','PWA','Demo Data'],url:'https://nayeem9official.github.io/business-khata-demo/'},
+      translator: {title:'Global Translator Pro MAX',category:{bn:'টুলস',en:'Tools'},desc:{bn:'বহুভাষিক অনুবাদ প্রকল্প—সহজলভ্য ভাষা টুল ও সরল ব্যবহারকারী অভিজ্ঞতায় মনোযোগী।',en:'A multilingual translation project focused on accessible language tools and a simple user experience.'},tags:['HTML','CSS','JavaScript','API Integration'],url:'https://world-translator-pro-lite.netlify.app/'},
+      schoolhub: {title:'SchoolHub',category:{bn:'এডুকেশন',en:'Education'},desc:{bn:'স্কুল-সংশ্লিষ্ট তথ্য গোছানো ও ব্যবহারকারী-বান্ধব অভিজ্ঞতা দেওয়ার শিক্ষামূলক ওয়েব প্ল্যাটফর্ম।',en:'An educational web platform designed to organize school-related information and provide a user-friendly experience.'},tags:['HTML','CSS','JavaScript'],url:'https://nayeem9official.github.io/SchoolHub/'},
+      marketflow: {title:'MarketFlow',category:{bn:'বিজনেস',en:'Business'},desc:{bn:'MarketFlow প্রজেক্টের লাইভ প্রিভিউ।',en:'Explore the live MarketFlow project.'},tags:['Web Project'],url:'https://nayeem9official.github.io/MarketFlow/'},
+      dineflow: {title:'DineFlow App',category:{bn:'বিজনেস',en:'Business'},desc:{bn:'DineFlow App প্রজেক্টের লাইভ প্রিভিউ।',en:'Explore the live DineFlow App project.'},tags:['Web App'],url:'https://nayeem9official.github.io/DineFlow-App/'},
+      nymstore: {title:'NYM Store',category:{bn:'ই-কমার্স',en:'E-commerce'},desc:{bn:'NYM Store প্রজেক্টের লাইভ প্রিভিউ।',en:'Explore the live NYM Store project.'},tags:['Web Project'],url:'https://nayeem9official.github.io/nym-store/'}
+    };
+    const lang = () => document.documentElement.lang === 'en' ? 'en' : 'bn';
+    const modal = document.getElementById('projectModal');
+    const close = () => { modal.hidden = true; modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); };
+    document.querySelectorAll('.portfolio-filter').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.portfolio-filter').forEach(b => {b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', String(b === btn));});
+      document.querySelectorAll('.project-card').forEach(card => {card.hidden = btn.dataset.filter !== 'all' && card.dataset.category !== btn.dataset.filter;});
+    }));
+    document.querySelectorAll('[data-open-details]').forEach(btn => btn.addEventListener('click', () => {
+      const item = projects[btn.dataset.openDetails]; if (!item) return;
+      const l = lang();
+      document.getElementById('projectModalTitle').textContent = item.title;
+      document.getElementById('projectModalCategory').textContent = item.category[l];
+      document.getElementById('projectModalDescription').textContent = item.desc[l];
+      document.getElementById('projectModalTags').innerHTML = item.tags.map(t => `<span class="tech-badge">${t}</span>`).join('');
+      document.getElementById('projectModalLive').href = item.url;
+      document.getElementById('projectModalLive').querySelector('span').textContent = l === 'bn' ? 'লাইভ ডেমো দেখুন' : 'Open Live Demo';
+      modal.hidden = false; modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
+      document.querySelector('.project-modal-close').focus();
+    }));
+    document.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', close));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    const updateLanguage = () => document.querySelectorAll('[data-bn][data-en]').forEach(el => {el.textContent = el.dataset[lang()];});
+    updateLanguage(); new MutationObserver(updateLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  })();
+  </script>
     </div>
   </section>
 
