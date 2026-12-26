@@ -7,11 +7,11 @@
   // ---------- CSS (Dark + Gradient + Soft Glow) ----------
   const css = `
   #nym-chat-widget {
-    position: fixed; bottom: 20px; left: 20px; z-index: 9999;
+    position: fixed; bottom: 85px; right: 22px; z-index: 9999;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'DM Sans', sans-serif;
   }
   #nym-chat-toggle {
-    width: 60px; height: 60px; border-radius: 50%;
+    width: 48px; height: 60px; border-radius: 50%;
     background: linear-gradient(135deg, #0a1128 0%, #1e40af 55%, #7c3aed 100%);
     color: #fff; border: 1px solid rgba(124,58,237,.45);
     box-shadow: 0 0 0 1px rgba(37,99,235,.25), 0 10px 30px rgba(37,99,235,.45), 0 0 40px rgba(124,58,237,.35);
@@ -23,7 +23,7 @@
     box-shadow: 0 0 0 1px rgba(124,58,237,.5), 0 14px 36px rgba(37,99,235,.55), 0 0 55px rgba(124,58,237,.5);
   }
   #nym-chat-box {
-    display: none; position: fixed; bottom: 20px; left: 20px;
+    display: none; position: fixed; bottom: 145px; right: 20px;
     width: 360px; max-width: calc(100vw - 40px);
     height: 500px; max-height: calc(100vh - 130px);
     background: linear-gradient(160deg, #0a1128 0%, #0f172a 45%, #101a3a 100%);
