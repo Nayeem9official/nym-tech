@@ -1,6 +1,6 @@
 # NYM TECH Website
 
-A multi-page digital agency website built with HTML, CSS and vanilla JavaScript.
+A multi-page, founder-led digital studio website built with HTML, CSS and vanilla JavaScript. The site presents NYM TECH as an independently run studio; it does not imply a staffed agency team.
 
 ## Pages
 - `index.html` — Home
@@ -36,3 +36,17 @@ The site uses Firebase for inquiry storage when the configured Firebase project 
 - Service worker cache version updated to refresh the revised assets.
 - Added a Bengali smart order flow for all six services listed on the Services page.
 - Order details are prepared locally in the browser and handed off to WhatsApp; no new database collection is used.
+
+
+## Professional studio refinement
+- Clarified NYM TECH's positioning as an independent, founder-led digital studio.
+- Added transparent founder-led collaboration information to the About page in Bengali and English.
+- Added portfolio category filters and same-page project detail modals.
+- Added basic Organization structured data without fabricated address, ratings, clients, or team information.
+- Updated the service-worker cache version so deployed browsers can refresh the revised assets.
+
+
+## Client confidence refinement
+- Added a bilingual project-clarity section covering written scope, milestone approvals, progress updates, QA and handover.
+- Clarified that NYM TECH is currently founder-led while allowing future specialist roles without implying a current staffed team.
+- No client testimonials, team members, office details, certifications, ratings or performance statistics were invented.
