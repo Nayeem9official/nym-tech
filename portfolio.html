@@ -32,12 +32,14 @@
 <link rel="stylesheet" href="./style.css">
 
 <script>
+  // Prevent theme flash: apply stored theme immediately
   (function() {
     try {
       var t = localStorage.getItem('nym_theme');
       if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
+    // Apply stored language
     try {
       var l = localStorage.getItem('nym_lang') || 'en';
       document.documentElement.setAttribute('lang', l);
@@ -134,7 +136,9 @@
         <article class="project-card case-study" data-category="app">
           <div class="project-body">
             <h3>Moniria Enterprise</h3>
-            <p data-i18n="cs.moniria">A business management project. The full case study is being prepared.</p>
+            <h4 data-i18n="cs.problem">Business Problem</h4><p data-i18n="cs.mon.p">A poultry business needs to track daily buying and selling, customer dues, expenses and a 50/50 partnership account.</p><h4 data-i18n="cs.solution">Technical Solution</h4><p data-i18n="cs.mon.s">A web ledger with a dashboard, sales and purchase entries, a due book, expense tracking, partner shares, profit and loss reports, backup and cloud sync. A login is required.</p><h4 data-i18n="cs.stack">Tech Stack</h4>
+            <div class="tech-badges"><span class="tech-badge">Web App</span><span class="tech-badge">Cloud Sync</span><span class="tech-badge">Login</span></div>
+            <a class="project-cta" href="https://nayeem9official.github.io/moniria-enterprise/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">Live Preview</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
           </div>
         </article>
         <article class="project-card case-study" data-category="app">
@@ -153,7 +157,7 @@
             <a class="project-cta" href="https://nayeem9official.github.io/SchoolHub/" target="_blank" rel="noopener"><span data-i18n="portfolio.live">Live Preview</span> <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
           </div>
         </article>
-
+        <!-- Business Khata Demo -->
         <article class="project-card reveal" data-category="app">
           <div class="project-thumb thumb-business-khata">BUSINESS KHATA</div>
           <div class="project-body">
@@ -171,6 +175,7 @@
           </div>
         </article>
 
+        <!-- MarketFlow -->
         <article class="project-card reveal" data-category="store">
           <div class="project-thumb thumb-marketflow">MARKETFLOW</div>
           <div class="project-body">
@@ -188,6 +193,7 @@
           </div>
         </article>
 
+        <!-- DineFlow App -->
         <article class="project-card reveal reveal-delay-1" data-category="app">
           <div class="project-thumb thumb-dineflow">DINEFLOW</div>
           <div class="project-body">
@@ -205,6 +211,7 @@
           </div>
         </article>
 
+        <!-- NYM Store -->
         <article class="project-card reveal reveal-delay-2" data-category="store">
           <div class="project-thumb thumb-nym-store">NYM STORE</div>
           <div class="project-body">
@@ -311,6 +318,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="./app.js"></script>
-<script src="chat-widget.js"></script>
+ <script src="chat-widget.js"></script>
 </body>
 </html>

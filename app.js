@@ -75,6 +75,8 @@
   // =========================================================
   const translations = {
     bn: {
+      "cs.mon.s": "ড্যাশবোর্ড, কেনা-বেচা, বাকির খাতা, খরচ, পার্টনার হিসাব, লাভ-ক্ষতি, ব্যাকআপ ও ক্লাউড সিঙ্কসহ ওয়েব খাতা। ব্যবহার করতে লগইন লাগে।",
+      "cs.mon.p": "একটি পোল্ট্রি ব্যবসার দৈনিক কেনা-বেচা, বাকি, খরচ ও ৫০-৫০ পার্টনারশিপ হিসাব রাখা প্রয়োজন।",
       "nf.home": "হোমপেজে ফিরে যান",
       "nf.text": "লিংকটি ভুল হতে পারে অথবা পেজটি সরানো হয়েছে।",
       "nf.title": "এই পেজটি খুঁজে পাওয়া যায়নি।",
@@ -397,6 +399,8 @@
       "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
     },
     en: {
+      "cs.mon.s": "A web ledger with a dashboard, sales and purchase entries, a due book, expense tracking, partner shares, profit and loss reports, backup and cloud sync. A login is required.",
+      "cs.mon.p": "A poultry business needs to track daily buying and selling, customer dues, expenses and a 50/50 partnership account.",
       "nf.home": "Back to homepage",
       "nf.text": "The link may be wrong, or the page may have moved.",
       "nf.title": "This page could not be found.",
