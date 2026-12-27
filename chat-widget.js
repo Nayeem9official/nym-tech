@@ -173,12 +173,28 @@
   .nym-md li { margin: 2px 0; }
   .nym-md > :last-child { margin-bottom: 0; }
   .nym-md a { overflow-wrap: anywhere; }
-  .nym-typing { display: inline-flex; gap: 5px; align-items: center; min-height: 20px; }
-  .nym-typing i { width: 7px; height: 7px; border-radius: 50%; background: #93c5fd; animation: nym-dot 1.2s infinite ease-in-out; }
-  .nym-typing i:nth-child(2) { animation-delay: .15s; }
-  .nym-typing i:nth-child(3) { animation-delay: .3s; }
-  @keyframes nym-dot { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
-  @media (prefers-reduced-motion: reduce) { .nym-typing i { animation: none; opacity: .7; } }
+  @property --nym-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .nym-msg.nym-loading {
+    padding: 1.5px; border: 0; white-space: normal; flex-shrink: 0;
+    border-radius: 15px 15px 15px 6px;
+    background: conic-gradient(from var(--nym-angle), #22d3ee, #3b82f6, #8b5cf6, #ec4899, #22d3ee);
+    box-shadow: 0 0 14px rgba(99, 102, 241, .45);
+    animation: nym-spin 2.8s linear infinite;
+  }
+  .nym-typing { display: flex; gap: 5px; align-items: center; padding: 10px 14px; background: #11172e; border-radius: 14px 14px 14px 5px; }
+  .nym-typing svg { width: 14px; height: 14px; margin-right: 3px; color: #a5b4fc; animation: nym-spark 1.8s ease-in-out infinite; }
+  .nym-typing i { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #8b5cf6); animation: nym-dot 1.2s infinite ease-in-out; }
+  .nym-typing i:nth-of-type(2) { animation-delay: .15s; }
+  .nym-typing i:nth-of-type(3) { animation-delay: .3s; }
+  .nym-msg:not(.nym-loading) { animation: nym-fade .28s ease-out; }
+  @keyframes nym-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .nym-msg:not(.nym-loading) { animation: none; } }
+  @keyframes nym-spin { to { --nym-angle: 360deg; } }
+  @keyframes nym-spark { 50% { transform: rotate(90deg) scale(.8); } }
+  @keyframes nym-dot { 0%, 60%, 100% { opacity: .4; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .nym-msg.nym-loading, .nym-typing i, .nym-typing svg { animation: none; }
+  }
   `;
 
   // ---------- HTML ----------
@@ -340,7 +356,8 @@
     dots.className = "nym-typing";
     dots.setAttribute("role", "status");
     dots.setAttribute("aria-label", TEXT[lang()].typing);
-    dots.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+    dots.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/></svg><i></i><i></i><i></i>';
+    div.classList.add("nym-loading");
     div.append(dots);
     scrollDown();
     return div;
@@ -413,6 +430,7 @@
       loadingMsg.setAttribute("data-chat", "netError");
       paint(loadingMsg);
     } finally {
+      loadingMsg.classList.remove("nym-loading");
       busy = false;
       sendBtn.disabled = false;
       scrollDown();
