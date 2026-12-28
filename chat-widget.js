@@ -1,7 +1,7 @@
 /* NYM AI Assistant Widget — Premium Dark + Gradient + Soft Glow
    NYM TECH | Midnight Navy · Electric Blue · Electric Purple */
 (function () {
-  const WORKER_URL = "https://nym-tech-ai.md-nayeem9official-cd2.workers.dev/";
+  const WORKER_URL = "https://nym-tech-ai.nym-tech.workers.dev/";
   const WHATSAPP_NUMBER = "8801806240910";
 
   // ---------- Text in both languages ----------
