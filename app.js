@@ -75,6 +75,10 @@
   // =========================================================
   const translations = {
     bn: {
+      "services.s8.desc": "একাধিক বিক্রেতা পণ্য তালিকাভুক্ত ও বিক্রি করতে পারেন এমন প্ল্যাটফর্ম।",
+      "services.s8.title": "মাল্টি-ভেন্ডর মার্কেটপ্লেস",
+      "services.s7.desc": "রেস্টুরেন্টের মেনু, অর্ডার ও দৈনন্দিন ব্যবস্থাপনার টুল।",
+      "services.s7.title": "রেস্টুরেন্ট সফটওয়্যার",
       "metric.v4": "ধাপভিত্তিক",
       "metric.v3": "সরাসরি",
       "cs.mon.s": "ড্যাশবোর্ড, কেনা-বেচা, বাকির খাতা, খরচ, পার্টনার হিসাব, লাভ-ক্ষতি, ব্যাকআপ ও ক্লাউড সিঙ্কসহ ওয়েব খাতা। ব্যবহার করতে লগইন লাগে।",
@@ -401,6 +405,10 @@
       "footer.credit": "ভালোবাসা ও দক্ষতা দিয়ে তৈরি।"
     },
     en: {
+      "services.s8.desc": "Platforms where several sellers list and sell their products.",
+      "services.s8.title": "Multi-Vendor Marketplace",
+      "services.s7.desc": "Menu, order and daily management tools for restaurants.",
+      "services.s7.title": "Restaurant Software",
       "metric.v4": "Milestone",
       "metric.v3": "Direct",
       "cs.mon.s": "A web ledger with a dashboard, sales and purchase entries, a due book, expense tracking, partner shares, profit and loss reports, backup and cloud sync. A login is required.",
@@ -755,7 +763,7 @@
       : String(year);
     $$('[data-i18n="footer.copy"]').forEach(el => {
       el.textContent = lang === "bn"
-        ? `© ${localizedYear} NYM TECH। সর্বস্বত্ব সংরক্ষিত।`
+        ? `© ${localizedYear} NYM TECH | সর্বস্বত্ব সংরক্ষিত।`
         : `© ${localizedYear} NYM TECH. All Rights Reserved.`;
     });
 

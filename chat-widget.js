@@ -18,7 +18,7 @@
     "close": "Close chat",
     "open": "Open NYM AI chat",
     "typing": "Typing...",
-    "aServices": "Our main services:\n1. Business Website\n2. E-commerce Website\n3. Education Website\n4. Management System\n5. Custom Web App\n6. Website Maintenance\n\nWhich kind of project are you interested in?",
+    "aServices": "Our main services:\n1. Business Website\n2. E-commerce Website\n3. Education Website\n4. Management System\n5. Custom Web App\n6. Website Maintenance\n7. Restaurant Software\n8. Multi-Vendor Marketplace\n\nWhich kind of project are you interested in?",
     "aPortfolio": "Live demo projects:\n- Moniria Enterprise\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nSee the Portfolio page for details.",
     "aQuote": "Briefly describe your idea: the type of website or app, the features you need and your approximate budget.",
     "aWhatsapp": "To talk directly or confirm an order, use this link:\n",
@@ -38,7 +38,7 @@
     "close": "চ্যাট বন্ধ করুন",
     "open": "NYM AI চ্যাট খুলুন",
     "typing": "টাইপ করছে...",
-    "aServices": "আমাদের প্রধান সার্ভিস:\n1. বিজনেস ওয়েবসাইট\n2. ই-কমার্স ওয়েবসাইট\n3. এডুকেশন ওয়েবসাইট\n4. ম্যানেজমেন্ট সিস্টেম\n5. কাস্টম ওয়েব অ্যাপ\n6. ওয়েবসাইট রক্ষণাবেক্ষণ\n\nকোন ধরনের প্রজেক্টে আগ্রহী?",
+    "aServices": "আমাদের প্রধান সার্ভিস:\n1. বিজনেস ওয়েবসাইট\n2. ই-কমার্স ওয়েবসাইট\n3. এডুকেশন ওয়েবসাইট\n4. ম্যানেজমেন্ট সিস্টেম\n5. কাস্টম ওয়েব অ্যাপ\n6. ওয়েবসাইট রক্ষণাবেক্ষণ\n7. রেস্টুরেন্ট সফটওয়্যার\n8. মাল্টি-ভেন্ডর মার্কেটপ্লেস\n\nকোন ধরনের প্রজেক্টে আগ্রহী?",
     "aPortfolio": "লাইভ ডেমো প্রজেক্ট:\n- Moniria Enterprise\n- Business Khata Demo\n- Global Translator Pro MAX\n- SchoolHub\n- MarketFlow\n- DineFlow App\n- NYM Store\n\nবিস্তারিত দেখতে Portfolio পেজ দেখুন।",
     "aQuote": "আপনার আইডিয়া সংক্ষেপে লিখুন: কী ধরনের ওয়েবসাইট বা অ্যাপ, কী ফিচার লাগবে এবং আনুমানিক বাজেট।",
     "aWhatsapp": "সরাসরি কথা বলতে বা অর্ডার কনফার্ম করতে এই লিংক ব্যবহার করুন:\n",
@@ -247,15 +247,9 @@
     const key = el.getAttribute("data-chat");
     const t = TEXT[lang()];
     if (key === "greet") el.innerHTML = t.greet;
-    else if (key === "aWhatsapp") {
-      el.textContent = t.aWhatsapp;
-      const link = document.createElement("a");
-      link.href = "https://wa.me/" + WHATSAPP_NUMBER;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = t.waLink;
-      el.appendChild(link);
-    } else el.textContent = t[key];
+    else if (key === "aWhatsapp") renderMarkdown(el, t.aWhatsapp + "[" + t.waLink + "](https://wa.me/" + WHATSAPP_NUMBER + ")");
+    else if (el.classList.contains("nym-bot")) renderMarkdown(el, t[key]);
+    else el.textContent = t[key];
   }
 
   function localise() {
@@ -277,7 +271,7 @@
 
   // Builds DOM nodes instead of HTML strings, so a reply can never inject markup.
   function addInline(parent, text) {
-    const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<>()]*[^\s<>().,!?:;"'*\u0964])|(\border\.html\b)/g;
+    const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<>()]*[^\s<>().,!?:;"'*\u0964])|(\border\.html\b)|(\bWhatsApp\b|হোয়াটসঅ্যাপ)/g;
     let last = 0;
     let match;
     while ((match = pattern.exec(text))) {
@@ -289,8 +283,8 @@
         parent.append(strong);
         continue;
       }
-      const url = match[3] || match[4] || match[5];
-      const label = match[2] || url;
+      const url = match[3] || match[4] || match[5] || "https://wa.me/" + WHATSAPP_NUMBER;
+      const label = match[2] || match[6] || url;
       // Only web links and the site's own pages become clickable.
       if (!/^(https?:\/\/|(\.\/)?[a-z0-9-]+\.html([?#].*)?$)/i.test(url)) {
         parent.append(label);
@@ -365,11 +359,38 @@
     return div;
   }
 
-  // Recent turns sent to the server. Kept in memory only, cleared on page reload.
+  // Recent turns sent to the server.
   const chatHistory = [];
   function remember(role, text) {
     chatHistory.push({ role, text: text.slice(0, 600) });
     if (chatHistory.length > 10) chatHistory.splice(0, chatHistory.length - 10);
+  }
+
+  // The conversation is kept for this browser tab only.
+  const STORE_KEY = "nym_chat";
+  function saveChat() {
+    const messages = Array.from(messagesDiv.querySelectorAll(".nym-msg:not(.nym-loading)")).slice(1).slice(-30).map(el => ({
+      user: el.classList.contains("nym-user"),
+      key: el.getAttribute("data-chat"),
+      text: el.dataset.raw || el.textContent
+    }));
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ messages, history: chatHistory })); } catch (e) {}
+  }
+
+  function restoreChat() {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(STORE_KEY)); } catch (e) {}
+    if (!saved || !Array.isArray(saved.messages)) return;
+    saved.messages.forEach(item => {
+      const el = appendMessage("", item.user ? "user" : "bot");
+      if (item.key) el.setAttribute("data-chat", item.key);
+      else if (item.user) el.textContent = item.text;
+      else {
+        el.dataset.raw = item.text;
+        renderMarkdown(el, item.text);
+      }
+    });
+    chatHistory.push(...(saved.history || []).slice(-10));
   }
 
   function appendFixed(key, sender) {
@@ -394,6 +415,7 @@
         const reply = appendFixed(answers[key], "bot");
         remember("user", btn.textContent);
         remember("model", reply.textContent);
+        saveChat();
         busy = false;
       }, 200);
     });
@@ -417,6 +439,7 @@
       });
       const data = await res.json();
       if (data.reply) {
+        loadingMsg.dataset.raw = data.reply;
         renderMarkdown(loadingMsg, data.reply);
         if (res.ok) {
           remember("user", text);
@@ -435,10 +458,12 @@
       loadingMsg.classList.remove("nym-loading");
       busy = false;
       sendBtn.disabled = false;
+      saveChat();
       scrollDown();
     }
   });
 
   new MutationObserver(localise).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  restoreChat();
   localise();
 })();
