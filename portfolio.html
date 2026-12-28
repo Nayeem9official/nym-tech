@@ -46,6 +46,17 @@
     } catch (e) {}
   })();
 </script>
+<style>
+.project-card .cover { position: relative; height: 140px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 125%, var(--accent), transparent 72%), linear-gradient(#131d36, #0e1526); }
+.project-card .cover::before { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 24px 24px; }
+.cover span { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; color: #fff;
+  border-radius: 18px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .25s ease; }
+.project-card:hover .cover span { transform: translateY(-4px); }
+.project-card.case-study { overflow: hidden; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .cover span { transition: none; } }
+</style>
 </head>
 <body>
 
@@ -134,6 +145,7 @@
 
       <div class="portfolio-grid">
         <article class="project-card case-study" data-category="app">
+          <div class="cover" style="--accent:#d97706" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span></div>
           <div class="project-body">
             <h3>Moniria Enterprise</h3>
             <h4 data-i18n="cs.problem">Business Problem</h4><p data-i18n="cs.mon.p">A poultry business needs to track daily buying and selling, customer dues, expenses and a 50/50 partnership account.</p><h4 data-i18n="cs.solution">Technical Solution</h4><p data-i18n="cs.mon.s">A web ledger with a dashboard, sales and purchase entries, a due book, expense tracking, partner shares, profit and loss reports, backup and cloud sync. A login is required.</p><h4 data-i18n="cs.stack">Tech Stack</h4>
@@ -142,6 +154,7 @@
           </div>
         </article>
         <article class="project-card case-study" data-category="app">
+          <div class="cover" style="--accent:#7c3aed" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span></div>
           <div class="project-body">
             <h3>Global Translator Pro MAX</h3>
             <h4 data-i18n="cs.problem">Business Problem</h4><p data-i18n="cs.tr.p">People who work across languages need a quick, simple way to translate text.</p><h4 data-i18n="cs.solution">Technical Solution</h4><p data-i18n="cs.tr.s">A browser-based translation tool that connects to a translation API, with a deliberately simple interface.</p><h4 data-i18n="cs.stack">Tech Stack</h4>
@@ -150,6 +163,7 @@
           </div>
         </article>
         <article class="project-card case-study" data-category="web">
+          <div class="cover" style="--accent:#2563eb" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 3 9 3 12 0v-5"/></svg></span></div>
           <div class="project-body">
             <h3>SchoolHub</h3>
             <h4 data-i18n="cs.problem">Business Problem</h4><p data-i18n="cs.sh.p">School-related information is harder to use when it is not organised in one place.</p><h4 data-i18n="cs.solution">Technical Solution</h4><p data-i18n="cs.sh.s">An educational web platform that organises school information in a user-friendly layout.</p><h4 data-i18n="cs.stack">Tech Stack</h4>
@@ -159,7 +173,7 @@
         </article>
         <!-- Business Khata Demo -->
         <article class="project-card reveal" data-category="app">
-          <div class="project-thumb thumb-business-khata">BUSINESS KHATA</div>
+          <div class="cover" style="--accent:#0d9488" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2Zm0 0a2 2 0 0 1 2-2h14M9 7h7M9 11h5"/></svg></span></div>
           <div class="project-body">
             <h3 data-i18n="portfolio.p1.title">Business Khata Demo</h3>
             <p data-i18n="portfolio.p1.desc">A demo web app for managing daily business accounts, income, expenses and records.</p>
@@ -177,7 +191,7 @@
 
         <!-- MarketFlow -->
         <article class="project-card reveal" data-category="store">
-          <div class="project-thumb thumb-marketflow">MARKETFLOW</div>
+          <div class="cover" style="--accent:#db2777" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 5 3h14l2 6M3 9h18M5 9v12h14V9M9 21v-7h6v7"/></svg></span></div>
           <div class="project-body">
             <h3 data-i18n="portfolio.p4.title">MarketFlow</h3>
             <p data-i18n="portfolio.p4.desc">A modern marketplace project designed to make browsing products and discovering offers simple and convenient.</p>
@@ -195,7 +209,7 @@
 
         <!-- DineFlow App -->
         <article class="project-card reveal reveal-delay-1" data-category="app">
-          <div class="project-thumb thumb-dineflow">DINEFLOW</div>
+          <div class="cover" style="--accent:#ea580c" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M21 15V2a5 5 0 0 0-5 5v8h5Zm0 0v7"/></svg></span></div>
           <div class="project-body">
             <h3 data-i18n="portfolio.p5.title">DineFlow App</h3>
             <p data-i18n="portfolio.p5.desc">A restaurant-focused digital app concept created to offer a smooth and organized dining experience.</p>
@@ -213,7 +227,7 @@
 
         <!-- NYM Store -->
         <article class="project-card reveal reveal-delay-2" data-category="store">
-          <div class="project-thumb thumb-nym-store">NYM STORE</div>
+          <div class="cover" style="--accent:#0891b2" aria-hidden="true"><span><svg class="lucide" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span></div>
           <div class="project-body">
             <h3 data-i18n="portfolio.p6.title">NYM Store</h3>
             <p data-i18n="portfolio.p6.desc">An online store project showcasing a branded shopping experience for browsing products.</p>
