@@ -160,7 +160,7 @@
   }
   #nym-chat-send:hover { filter: brightness(1.1); }
   @media (max-width: 480px) {
-    #nym-chat-box { width: calc(100vw - 24px); right: 12px; bottom: 155px; height: 70vh; max-height: calc(100vh - 170px); }
+    #nym-chat-box { width: calc(100vw - 24px); right: 12px; bottom: 155px; height: 70vh; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
     #nym-chat-toggle { right: 12px; bottom: 12px; }
   }
   `;
@@ -189,6 +189,8 @@
   .nym-msg:not(.nym-loading) { animation: nym-fade .28s ease-out; }
   @keyframes nym-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) { .nym-msg:not(.nym-loading) { animation: none; } }
+  #nym-chat-widget :has(> .nym-qbtn) { scrollbar-width: none; }
+  #nym-chat-widget :has(> .nym-qbtn)::-webkit-scrollbar { display: none; }
   @keyframes nym-spin { to { --nym-angle: 360deg; } }
   @keyframes nym-spark { 50% { transform: rotate(90deg) scale(.8); } }
   @keyframes nym-dot { 0%, 60%, 100% { opacity: .4; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
