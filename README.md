@@ -62,3 +62,29 @@ The site uses Firebase for inquiry storage when the configured Firebase project 
 - Updated the service-worker cache version and sitemap for the new legal pages.
 
 Before publishing, review the legal text against the actual data handling and project contracts, and test the inquiry flow with the live Firebase configuration.
+
+
+## Hosting and release notes — 29 December 2026
+
+- GitHub Pages remains the source repository / CV-friendly project link; Cloudflare Pages is the primary live deployment.
+- Both deployments should build from the same repository and branch. Do not maintain separate edited copies.
+- Canonical URLs and the sitemap currently point to the primary Cloudflare Workers site (`https://nym-tech.nym-tech.workers.dev/`). This keeps search engines from treating the GitHub Pages backup as a separate primary site.
+- The service worker now uses a versioned cache, tolerates individual asset fetch failures during installation, and serves `offline.html` when navigation fails offline.
+- The chatbot now validates HTTP success and the shape of the JSON reply before rendering or saving a response.
+
+### Before calling a release production-ready
+
+1. Test the Cloudflare deployment and GitHub Pages deployment separately, including all page routes and asset paths.
+2. Test the chatbot against its live Worker endpoint from both origins; confirm CORS allows both hostnames.
+3. Verify Firestore security rules in Firebase Console. The browser Firebase configuration is public by design; access control must be enforced by Firebase rules and any applicable App Check configuration.
+4. Test contact/order flows, WhatsApp handoff, language/theme controls, PWA install, service-worker update, and offline fallback on mobile.
+5. Confirm the Cloudflare primary domain and sitemap in Google Search Console.
+
+
+## Chatbot connection notes — 29 December 2026
+
+- The website host (`nym-tech.nym-tech.workers.dev`) and the AI API (`nym-tech-ai.nym-tech.workers.dev`) are separate Cloudflare Workers. Do not replace the API URL with the website URL.
+- The browser chatbot sends requests to the AI Worker configured as `WORKER_URL` in `chat-widget.js`.
+- The AI Worker must explicitly allow these browser origins through CORS: `https://nayeem9official.github.io` and `https://nym-tech.nym-tech.workers.dev`. The GitHub Pages project path is not part of the Origin header.
+- On a failed or empty API response, the chat now restores the user's text in the input so it can be retried without retyping.
+- The AI Worker source and its live CORS/response behavior were not included in this website archive, so backend connectivity still needs a separate check before release. Never publish API secrets or private keys in the website repository.

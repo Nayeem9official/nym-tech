@@ -455,20 +455,27 @@
       } finally {
         clearTimeout(timeoutId);
       }
-      const data = await res.json();
-      if (data.reply) {
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (_) {
+        data = null;
+      }
+      if (res.ok && data && typeof data.reply === "string" && data.reply.trim()) {
         loadingMsg.dataset.raw = data.reply;
         renderMarkdown(loadingMsg, data.reply);
-        if (res.ok) {
-          remember("user", text);
-          remember("model", data.reply);
-        }
+        remember("user", text);
+        remember("model", data.reply);
       } else {
+        // Keep the user's message available so they can retry without retyping.
+        chatInput.value = text;
         loadingMsg.textContent = "";
         loadingMsg.setAttribute("data-chat", "noReply");
         paint(loadingMsg);
       }
     } catch (err) {
+      // Network/CORS/timeout failures should never discard the user's message.
+      chatInput.value = text;
       loadingMsg.textContent = "";
       loadingMsg.setAttribute("data-chat", "netError");
       paint(loadingMsg);

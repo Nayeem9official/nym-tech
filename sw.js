@@ -1,7 +1,59 @@
-const CACHE_NAME = "nym-tech-v14-20261228";
-const CORE_ASSETS = ["./", "./index.html", "./about.html", "./services.html", "./portfolio.html", "./pricing.html", "./process.html", "./contact.html", "./order.html", "./privacy.html", "./terms.html", "./404.html", "./style.css", "./app.js", "./chat-widget.js", "./order.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
-// Browsers reject redirected responses for page loads, so store a plain copy.
-function clean(response) { return response.redirected ? new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers }) : response; }
-self.addEventListener("install", (event) => { event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.all(CORE_ASSETS.map((url) => fetch(url).then((response) => response.ok ? cache.put(url, clean(response)) : undefined)))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", (event) => { event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", (event) => { const request = event.request; if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return; event.respondWith(fetch(request).then((response) => { if (response && response.ok) { const copy = clean(response.clone()); caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)); } return response; }).catch(() => caches.match(request).then((cached) => cached || (request.mode === "navigate" ? caches.match("./404.html") : undefined)))); });
+const CACHE_NAME = "nym-tech-v15-20261229";
+const CORE_ASSETS = [
+  "./", "./index.html", "./about.html", "./services.html", "./portfolio.html",
+  "./pricing.html", "./process.html", "./contact.html", "./order.html",
+  "./privacy.html", "./terms.html", "./404.html", "./offline.html",
+  "./style.css", "./app.js", "./chat-widget.js", "./order.js",
+  "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
+  "./icons/logo.png", "./icons/og-cover.png"
+];
+
+function clean(response) {
+  return response.redirected
+    ? new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers })
+    : response;
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.allSettled(CORE_ASSETS.map(async (url) => {
+      const response = await fetch(url, { cache: "reload" });
+      if (response.ok) await cache.put(url, clean(response));
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key.startsWith("nym-tech-") && key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, clean(response.clone()));
+      }
+      return response;
+    } catch (_) {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      if (request.mode === "navigate") {
+        return (await caches.match("./offline.html")) || (await caches.match("./404.html"));
+      }
+      return new Response("Offline", { status: 503, statusText: "Service Unavailable", headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
+  })());
+});
