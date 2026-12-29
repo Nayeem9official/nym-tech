@@ -1,6 +1,7 @@
 /* NYM AI Assistant Widget — Premium Dark + Gradient + Soft Glow
    NYM TECH | Midnight Navy · Electric Blue · Electric Purple */
 (function () {
+  if (document.getElementById("nym-chat-widget")) return;
   const WORKER_URL = "https://nym-tech-ai.nym-tech.workers.dev/";
   const WHATSAPP_NUMBER = "8801806240910";
 
@@ -163,6 +164,9 @@
     #nym-chat-box { width: calc(100vw - 24px); right: 12px; bottom: 155px; height: 70vh; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
     #nym-chat-toggle { right: 12px; bottom: 12px; }
   }
+    #nym-chat-toggle:focus-visible, #nym-chat-close:focus-visible, #nym-chat-send:focus-visible, .nym-qbtn:focus-visible, #nym-chat-input:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
+    #nym-chat-send:disabled { opacity: .6; cursor: wait; }
+    @media (max-width: 480px) { #nym-chat-box { height: min(70dvh, 620px); } }
   `;
 
   // ---------- Formatted replies and typing dots ----------
@@ -210,7 +214,7 @@
         </div>
         <button id="nym-chat-close" aria-label="Close chat"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
-      <div id="nym-chat-messages">
+      <div id="nym-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
         <div class="nym-msg nym-bot" data-chat="greet"></div>
       </div>
       <div id="nym-quick-btns">
@@ -390,7 +394,13 @@
         renderMarkdown(el, item.text);
       }
     });
-    chatHistory.push(...(saved.history || []).slice(-10));
+    if (Array.isArray(saved.history)) {
+      saved.history.slice(-10).forEach(item => {
+        if (item && (item.role === "user" || item.role === "model") && typeof item.text === "string") {
+          chatHistory.push({ role: item.role, text: item.text.slice(0, 600) });
+        }
+      });
+    }
   }
 
   function appendFixed(key, sender) {
@@ -432,11 +442,19 @@
     const loadingMsg = appendTyping();
     const language = lang();
     try {
-      const res = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, language, greeted: true, history: chatHistory })
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 26000);
+      let res;
+      try {
+        res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, language, greeted: true, history: chatHistory }),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
       const data = await res.json();
       if (data.reply) {
         loadingMsg.dataset.raw = data.reply;
